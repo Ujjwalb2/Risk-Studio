@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Risk Studio v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#FFFFFF;--teal:#00C99A;--amber:#F0A04B;--red:#E05252;--blue:#3282E8;--indigo-500:#3F5BD9;--indigo-600:#3452C9;
+--slate-50:#F8FAFC;--slate-200:#CBD5E1;--slate-400:#8793A5;--slate-500:#7B8799;--slate-600:#63758F;--navy-600:#34445B;--navy-700:#252F3F;--navy-900:#101827;
+--canvas:var(--slate-50);--raised:var(--white);--t1:var(--navy-900);--t2:var(--navy-600);--bd:var(--slate-200);--bc:var(--slate-600);
+--teal-soft:rgba(0,201,154,.12);--slate-soft:rgba(123,135,153,.12);--amber-soft:rgba(240,160,75,.12);--indigo-soft:rgba(63,91,217,.12);--blue-soft:rgba(50,130,232,.12);
+--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--canvas);color:var(--t1);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{width:1280px;padding:24px 32px 32px}
+.bar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.bar h1{font:600 24px/1.25 var(--font);letter-spacing:-.3px;margin:0}
+.tabs{display:flex;gap:4px;margin-left:24px}.tabs span{font:500 14px/1.4 var(--font);padding:8px 16px;color:var(--t2);border-bottom:2px solid transparent}.tabs span.on{color:var(--t1);border-color:var(--indigo-500)}
+.rule{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--bd);border-radius:9999px;padding:6px 8px 6px 16px;font:500 14px/1.4 var(--font)}
+.rule .m{color:var(--t2);font-weight:400}.rule .e{background:var(--indigo-soft);color:var(--indigo-500);border-radius:9999px;padding:4px 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:440px 1fr;gap:24px;align-items:start}
+.card{background:var(--raised);border:1px solid var(--bd);border-radius:12px;padding:24px}
+.eb{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t2);margin-bottom:12px}
+.search{display:flex;align-items:center;gap:12px;border:1px solid var(--bc);border-radius:8px;padding:12px 16px}
+.search .nm{display:flex;flex-direction:column}.search b{font:600 18px/1.3 var(--font)}.search small{font:400 12px/1.4 var(--font);color:var(--t2)}
+.search .px{margin-left:auto;text-align:right}.search .px b{font:600 16px/1.3 var(--font)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#EEF1F5;border-radius:8px;padding:4px;margin-top:12px}
+.seg span{text-align:center;font:500 14px/1.4 var(--font);padding:8px;border-radius:6px;color:var(--t2)}.seg span.on{background:var(--white);color:var(--t1);box-shadow:0 1px 2px rgba(16,24,39,.1)}
+.seg span small{display:block;font:400 12px/1.4 var(--font);color:var(--t2)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.lbl{font:500 14px/1.4 var(--font);color:var(--t2);margin-bottom:8px;display:flex;justify-content:space-between}
+.inp{border:1px solid var(--bc);border-radius:8px;padding:12px 16px;font:500 18px/1.3 var(--font)}
+.inp.sug{border-color:var(--indigo-500);box-shadow:0 0 0 3px var(--indigo-soft)}
+.tagb{font:500 12px/1.4 var(--font);color:var(--indigo-500)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font:500 12px/1.4 var(--font);padding:6px 12px;border-radius:9999px;border:1px solid var(--bd);color:var(--t2)}.chip.on{background:var(--indigo-500);border-color:var(--indigo-500);color:var(--white)}
+.done{margin-top:24px;padding:12px 16px;border-radius:8px;background:var(--blue-soft);border-left:3px solid var(--blue);font:400 14px/1.5 var(--font);color:var(--t1)}
+.def{margin-top:16px;font:400 12px/1.4 var(--font);color:var(--t2)}.def a{color:var(--indigo-500);font-weight:600;text-decoration:none}
+.ans .ey{display:flex;justify-content:space-between;align-items:center}
+.pill{font:500 12px/1.4 var(--font);padding:4px 12px;border-radius:9999px;background:var(--teal-soft);color:var(--t1)}
+.hero{font:700 56px/1.1 var(--font);letter-spacing:-1.5px;margin:8px 0 8px}.hero span{font:600 24px/1.25 var(--font);letter-spacing:-.3px;color:var(--t2)}
+.sent{font:400 18px/1.5 var(--font);color:var(--t2);max-width:640px}.sent b{color:var(--t1);font-weight:600}
+.body2{display:grid;grid-template-columns:1fr 300px;gap:24px;margin-top:24px}
+.lad{position:relative;height:330px;border:1px solid var(--bd);border-radius:12px;padding:0}
+.zone{position:absolute;left:0;right:0}
+.lv{position:absolute;left:0;right:0;display:flex;align-items:center;gap:12px;padding:0 16px;transform:translateY(-50%)}
+.lv .ln{position:absolute;left:0;right:0;top:50%;border-top:2px solid}
+.lv .k{position:relative;z-index:1;background:var(--white);padding:4px 10px;border-radius:6px;border:1px solid var(--bd);font:500 12px/1.4 var(--font);color:var(--t2);display:flex;align-items:center;gap:6px}
+.lv .p{position:relative;z-index:1;background:var(--white);padding:2px 8px;border-radius:6px;font:600 18px/1.3 var(--font)}
+.lv .r{position:relative;z-index:1;margin-left:auto;background:var(--white);padding:4px 12px;border-radius:6px;border:1px solid var(--bd);text-align:right}
+.lv .r b{font:600 18px/1.3 var(--font)}.lv .r small{display:block;font:400 12px/1.4 var(--font);color:var(--t2)}
+.grip{width:10px;height:14px;background:radial-gradient(circle,var(--slate-400) 1.2px,transparent 1.4px) 0 0/5px 5px}
+.side .st{border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.st .l{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t2)}
+.st .v{font:600 24px/1.25 var(--font);letter-spacing:-.3px;margin-top:8px}.st .s{font:400 12px/1.4 var(--font);color:var(--t2);margin-top:4px}
+.bar2{height:6px;border-radius:3px;background:#EEF1F5;margin-top:12px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--indigo-500)}
+.why{margin-top:24px;border-top:1px solid var(--bd);padding-top:16px;display:flex;gap:12px;align-items:baseline;font:400 14px/1.5 var(--font);color:var(--t2)}
+.why b{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t1);white-space:nowrap}
+.warn{margin-top:12px;padding:12px 16px;border-radius:8px;background:var(--amber-soft);border-left:3px solid var(--amber);font:400 14px/1.5 var(--font);color:var(--t1)}
+.acts{display:flex;gap:12px;margin-top:24px;align-items:center}
+.btn{font:500 14px/1.4 var(--font);padding:12px 24px;border-radius:8px;border:1px solid var(--bc);color:var(--t1)}.btn.p{background:var(--indigo-500);border-color:var(--indigo-500);color:var(--white)}
+.ord{margin-left:auto;font:400 12px/1.4 var(--font);color:var(--t2)}
+.disc{margin-top:16px;font:400 12px/1.4 var(--font);color:var(--slate-500)}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const S={
+equity:{sym:'TCS',sub:'Tata Consultancy Services · NSE',px:'₹2,660.60',chg:'+4.50% today',
+ dir:['Buy','Sell / short'],exit:null,
+ eL:'Entry',e:'2,660.60',eT:'Live price',sL:'Stop loss',s:'2,600.00',sT:'Suggested · swing low',
+ chips:['Swing low','1× ATR','2% below','Custom'],
+ verb:'Buy',q:'74',u:'shares',pill:'Full 1% risk used',
+ sent:'If the stop hits you lose <b>₹4,935</b>. If the target hits you make <b>₹8,969</b>.',
+ lv:{t:['Target · 2R','2,781.80','+₹8,969','+4.6%'],e:['Entry','2,660.60','74 × ₹2,660.60',''],s:['Stop','2,600.00','−₹4,935','incl. ₹451 charges']},ghost:null,
+ s1:['Capital used','₹1,96,884','39% of ₹5,00,000',39],s2:['Risk : reward','1 : 2.0','1 : 1.7 after charges · win 37%+ to break even'],
+ why:'₹5,000 ÷ ₹66.69 a share (₹60.60 to stop + ₹6.09 charges) = 74. Your capital would allow 187, so risk decides.',
+ warn:null,ord:'BUY 74 TCS @ 2,660.60 · SL 2,600 · TGT 2,781.80',def:'Delivery · charges included · max 100% of capital'},
+futures:{sym:'NIFTY DEC FUT',sub:'Expires 29 Dec 2026 · lot 65',px:'₹25,900.00',chg:'+0.42% today',
+ dir:['Buy','Sell / short'],exit:null,
+ eL:'Entry',e:'25,900.00',eT:'Live price',sL:'Stop loss',s:'25,840.00',sT:'Suggested · swing low',
+ chips:['Swing low','0.5× ATR','Points','Custom'],
+ verb:'Buy',q:'1',u:'lot · 65 qty',pill:'0.88% risk used',
+ sent:'If the stop hits you lose <b>₹4,390</b>. If the target hits you make <b>₹7,800</b>.',
+ lv:{t:['Target · 2R','26,020.00','+₹7,800','+120 pts'],e:['Entry','25,900.00','1 lot × 65',''],s:['Stop','25,840.00','−₹4,390','incl. ₹490 charges']},ghost:null,
+ s1:['Margin blocked','≈ ₹2,02,000','40% of ₹5,00,000 · estimate',40],s2:['Risk : reward','1 : 2.0','1 : 1.7 after charges · win 37%+ to break even'],
+ why:'₹5,000 ÷ ₹4,390 a lot (60 pts × 65 + ₹490 charges) = 1 lot. 2 lots would risk ₹8,780, so we stop at 1.',
+ warn:null,ord:'BUY 1 lot NIFTY DEC FUT @ 25,900 · SL 25,840 · TGT 26,020',def:'Whole lots only · charges included · margin from SPAN + exposure'},
+options:{sym:'NIFTY 26000 CE',sub:'15 Dec 2026 · 6 days left · lot 65',px:'₹120.00',chg:'NIFTY 25,900',
+ dir:['Buy','Sell'],exit:true,
+ eL:'Entry premium',e:'120.00',eT:'Live price',sL:'Stop premium',s:'80.00',sT:'Suggested · 33% of premium',
+ chips:['25%','33%','50%','Custom'],
+ verb:'Buy',q:'1',u:'lot · 65 qty',pill:'0.53% risk used',
+ sent:'If the stop hits you lose <b>₹2,660</b>. If the premium reaches the target you make <b>₹5,200</b>.',
+ lv:{t:['Target · 2R','200.00','+₹5,200','+67% premium'],e:['Entry','120.00','1 lot × 65',''],s:['Stop','80.00','−₹2,660','incl. ₹60 charges']},ghost:['Expiry worth 0','0.00','−₹7,800','if you skip the stop'],
+ s1:['Premium paid','₹7,800','1.6% of ₹5,00,000',2],s2:['Risk : reward','1 : 2.0','1 : 1.9 after charges · win 34%+ to break even'],
+ why:'₹5,000 ÷ ₹2,660 a lot (₹40 × 65 + ₹60 charges) = 1 lot. 2 lots would risk ₹5,320.',
+ warn:'Only works if you actually exit at ₹80. Held to expiry, the full ₹7,800 can go, which is over your ₹5,000 rule.',
+ ord:'BUY 1 lot NIFTY 15 DEC 26000 CE @ 120 · SL 80 · TGT 200',def:'Buying only · selling and spreads in <a href="#">Option Studio</a>'}};
+const k=(location.hash||'#equity').slice(1),d=S[k];
+const tabs=['equity','futures','options'].map(x=>`<span class="${x===k?'on':''}">${x[0].toUpperCase()+x.slice(1)}</span>`).join('');
+const H=330, yT=d.ghost?50:60, yE=d.ghost?150:200, yS=d.ghost?200:260, yG=290;
+function row(v,y,col,kind){return `<div class="lv" style="top:${y}px"><span class="ln" style="border-color:${col};${kind==='e'?'border-top-style:solid':''}${kind==='g'?'border-top-style:dashed':''}"></span>
+ <span class="k">${kind!=='e'&&kind!=='g'?'<span class="grip"></span>':''}${v[0]}</span><span class="p">₹${v[1]}</span>
+ <span class="r"><b>${v[2]}</b>${v[3]?`<small>${v[3]}</small>`:''}</span></div>`}
+document.getElementById('app').innerHTML=`
+<div class="bar"><h1>Risk Studio</h1><div class="tabs">${tabs}</div>
+ <div class="rule"><span class="dot" style="background:var(--indigo-500)"></span>Your rule: risk 1% of ₹5,00,000 <span class="m">= ₹5,000 a trade</span><span class="e">Edit</span></div></div>
+<div class="grid"><div class="card">
+ <div class="eb">What are you trading</div>
+ <div class="search"><div class="nm"><b>${d.sym}</b><small>${d.sub}</small></div><div class="px"><b>${d.px}</b><br><small><span class="dot" style="background:var(--teal)"></span>${d.chg}</small></div></div>
+ <div class="seg">${d.dir.map((x,i)=>`<span class="${i?'':'on'}">${x}</span>`).join('')}</div>
+ ${d.exit?`<div class="eb" style="margin-top:24px">If it goes wrong</div><div class="seg" style="margin-top:0"><span class="on">Exit at a stop<small>Risk = stop distance</small></span><span>Hold to expiry<small>Risk = whole premium</small></span></div>`:''}
+ <div class="f2"><div><div class="lbl">${d.eL}</div><div class="inp">${d.e}</div><div class="tagb" style="color:var(--t2);margin-top:6px">${d.eT}</div></div>
+  <div><div class="lbl">${d.sL}</div><div class="inp sug">${d.s}</div><div class="tagb" style="margin-top:6px">${d.sT}</div></div></div>
+ <div class="chips">${d.chips.map((c,i)=>`<span class="chip ${i===(k==='options'?1:0)?'on':''}">${c}</span>`).join('')}</div>
+ <div class="done">Pick the instrument and you're done. We suggest a stop; change it if yours is different.</div>
+ <div class="def">Using: ${d.def} · <a href="#">Change</a></div>
+</div>
+<div class="card ans">
+ <div class="ey"><span class="eb" style="margin:0">Your size</span><span class="pill"><span class="dot" style="background:var(--teal)"></span>${d.pill}</span></div>
+ <div class="hero">${d.verb} ${d.q} <span>${d.u}</span></div>
+ <div class="sent">${d.sent}</div>
+ <div class="body2">
+  <div class="lad">
+   <div class="zone" style="top:${yT}px;height:${yE-yT}px;background:var(--teal-soft)"></div>
+   <div class="zone" style="top:${yE}px;height:${yS-yE}px;background:var(--slate-soft)"></div>
+   ${d.ghost?`<div class="zone" style="top:${yS}px;height:${yG-yS}px;background:repeating-linear-gradient(135deg,rgba(123,135,153,.10) 0 6px,transparent 6px 12px)"></div>`:''}
+   ${row(d.lv.t,yT,'var(--teal)','t')}${row(d.lv.e,yE,'var(--indigo-500)','e')}${row(d.lv.s,yS,'var(--slate-500)','s')}${d.ghost?row(d.ghost,yG,'var(--slate-400)','g'):''}
+  </div>
+  <div class="side">
+   <div class="st"><div class="l">${d.s1[0]}</div><div class="v">${d.s1[1]}</div><div class="s">${d.s1[2]}</div><div class="bar2"><i style="width:${d.s1[3]}%"></i></div></div>
+   <div class="st"><div class="l">${d.s2[0]}</div><div class="v">${d.s2[1]}</div><div class="s">${d.s2[2]}</div></div>
+   <div class="chips" style="margin-top:0"><span class="chip">1.5R</span><span class="chip on">2R</span><span class="chip">3R</span><span class="chip">Custom target</span></div>
+  </div></div>
+ <div class="why"><b>Why ${d.q}?</b><span>${d.why}</span></div>
+ ${d.warn?`<div class="warn">${d.warn}</div>`:''}
+ <div class="acts"><span class="btn p">Copy order</span><span class="btn">Save to journal</span><span class="ord">${d.ord}</span></div>
+ <div class="disc">Estimates. Charges, margin and fills depend on your broker. Analysis, not investment advice.</div>
+</div></div>`;
+</script></body></html>

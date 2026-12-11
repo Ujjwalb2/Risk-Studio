@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><title>Risk Studio v3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#FFFFFF;--teal:#00C99A;--amber:#F0A04B;--red:#E05252;--blue:#3282E8;--indigo-500:#3F5BD9;--indigo-600:#3452C9;
+--slate-50:#F8FAFC;--slate-200:#CBD5E1;--slate-400:#8793A5;--slate-500:#7B8799;--slate-600:#63758F;--navy-600:#34445B;--navy-900:#101827;
+--canvas:var(--slate-50);--raised:var(--white);--t1:var(--navy-900);--t2:var(--navy-600);--bd:var(--slate-200);--bc:var(--slate-600);
+--teal-soft:rgba(0,201,154,.12);--slate-soft:rgba(123,135,153,.12);--amber-soft:rgba(240,160,75,.12);--indigo-soft:rgba(63,91,217,.12);--blue-soft:rgba(50,130,232,.12);--red-soft:rgba(224,82,82,.12);
+--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--canvas);color:var(--t1);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{width:1280px;padding:24px 32px 32px}
+.bar{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.bar h1{font:600 24px/1.25 var(--font);letter-spacing:-.3px;margin:0}
+.tabs{display:flex;gap:4px;margin-left:24px}.tabs button{all:unset;cursor:pointer;font:500 14px/1.4 var(--font);padding:8px 16px;color:var(--t2);border-bottom:2px solid transparent}.tabs button.on{color:var(--t1);border-color:var(--indigo-500)}
+.grid{display:grid;grid-template-columns:440px 1fr;gap:24px;align-items:start}
+.card{background:var(--raised);border:1px solid var(--bd);border-radius:12px;padding:24px}
+.eb{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t2);margin-bottom:12px}
+.acct{background:#F3F5FA;border-radius:12px;padding:16px;margin-bottom:24px}
+.acct .f2{margin-top:0}
+.help{font:400 12px/1.4 var(--font);color:var(--t2);margin-top:6px}
+.search{display:flex;align-items:center;gap:12px;border:1px solid var(--bc);border-radius:8px;padding:12px 16px}
+.search .nm{display:flex;flex-direction:column}.search b{font:600 18px/1.3 var(--font)}.search small{font:400 12px/1.4 var(--font);color:var(--t2)}
+.search .px{margin-left:auto;text-align:right}.search .px b{font:600 16px/1.3 var(--font)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#EEF1F5;border-radius:8px;padding:4px;margin-top:12px}
+.seg button{all:unset;cursor:pointer;text-align:center;font:500 14px/1.4 var(--font);padding:8px;border-radius:6px;color:var(--t2)}.seg button.on{background:var(--white);color:var(--t1);box-shadow:0 1px 2px rgba(16,24,39,.1)}
+.seg button small{display:block;font:400 12px/1.4 var(--font);color:var(--t2)}
+.seg.mini{margin:0;padding:3px}.seg.mini button{padding:4px 10px;font-size:12px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+.lbl{font:500 14px/1.4 var(--font);color:var(--t2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.inp{display:flex;align-items:center;border:1px solid var(--bc);border-radius:8px;padding:0 12px;background:var(--white)}
+.inp i{font-style:normal;color:var(--t2);font:500 16px/1 var(--font);margin-right:4px}
+.inp input{all:unset;width:100%;padding:11px 0;font:500 17px/1.3 var(--font);color:var(--t1)}
+.inp:focus-within{border-color:var(--indigo-500);box-shadow:0 0 0 3px var(--indigo-soft)}
+.inp.s{border-color:var(--slate-500)}.inp.t{border-color:var(--teal)}.inp.bad{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.inp.dis{background:#F3F5FA}
+.cap{font:400 12px/1.4 var(--font);color:var(--t2);margin-top:6px;min-height:17px}.cap .dd{display:inline-block;font:600 13px/1.4 var(--font);color:var(--t1);background:#EEF1F5;border-radius:6px;padding:2px 8px;margin-bottom:4px}.cap .dd.s{background:var(--slate-soft)}.cap .dd.t{background:var(--teal-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{all:unset;cursor:pointer;font:500 12px/1.4 var(--font);padding:5px 11px;border-radius:9999px;border:1px solid var(--bd);color:var(--t2)}.chip.on{background:var(--indigo-500);border-color:var(--indigo-500);color:var(--white)}
+.crow{display:flex;align-items:center;gap:8px;margin-top:14px}.crow span{font:500 12px/1.4 var(--font);color:var(--t2);width:46px}
+.def{margin-top:20px;border-top:1px solid var(--bd);padding-top:14px;font:400 12px/1.4 var(--font);color:var(--t2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.def label{display:flex;align-items:center;gap:6px;color:var(--t1);font-weight:500;cursor:pointer}
+.def input{accent-color:var(--indigo-500)}
+.ey{display:flex;justify-content:space-between;align-items:center}
+.pill{font:500 12px/1.4 var(--font);padding:4px 12px;border-radius:9999px;background:var(--teal-soft);color:var(--t1)}.pill.w{background:var(--amber-soft)}.pill.e{background:var(--red-soft)}
+.hero{font:700 56px/1.1 var(--font);letter-spacing:-1.5px;margin:8px 0}.hero span{font:600 24px/1.25 var(--font);letter-spacing:-.3px;color:var(--t2)}
+.sent{font:400 18px/1.5 var(--font);color:var(--t2)}.sent b{color:var(--t1);font-weight:600}
+.body2{display:grid;grid-template-columns:1fr 290px;gap:24px;margin-top:20px}
+.lad{position:relative;height:340px;border:1px solid var(--bd);border-radius:12px;overflow:hidden;user-select:none;touch-action:none}
+.zone{position:absolute;left:0;right:0}
+.lv{position:absolute;left:0;right:0;height:0}
+.lv .ln{position:absolute;left:0;right:0;top:0;border-top:2px solid}
+.lv .row{position:absolute;left:12px;right:12px;top:0;transform:translateY(-50%);display:flex;align-items:center;gap:10px;pointer-events:none}
+.lv .k{background:var(--white);padding:4px 10px;border-radius:6px;border:1px solid var(--bd);font:500 12px/1.4 var(--font);color:var(--t2);display:flex;align-items:center;gap:6px;pointer-events:auto}
+.lv .p{background:var(--white);padding:2px 8px;border-radius:6px;font:600 17px/1.3 var(--font)}
+.lv .r{margin-left:auto;background:var(--white);padding:4px 12px;border-radius:6px;border:1px solid var(--bd);text-align:right}
+.lv .r b{font:600 17px/1.3 var(--font)}.lv .r small{display:block;font:400 12px/1.4 var(--font);color:var(--t2)}
+.lv.drag{cursor:ns-resize}.lv.drag .hit{position:absolute;left:0;right:0;top:-12px;height:24px;cursor:ns-resize}
+.lv.drag .k{cursor:ns-resize;border-color:var(--bc)}
+.lv.drag.act .k{background:var(--indigo-500);color:var(--white);border-color:var(--indigo-500)}
+.grip{width:10px;height:14px;background:radial-gradient(circle,currentColor 1.2px,transparent 1.4px) 0 0/5px 5px;opacity:.6}
+.ladhint{position:absolute;left:12px;bottom:8px;font:400 12px/1.4 var(--font);color:var(--t2)}
+.side .st{border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.st .l{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t2)}
+.st .v{font:600 24px/1.25 var(--font);letter-spacing:-.3px;margin-top:8px}.st .s{font:400 12px/1.4 var(--font);color:var(--t2);margin-top:4px}
+.bar2{height:6px;border-radius:3px;background:#EEF1F5;margin-top:12px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--indigo-500)}.bar2 i.o{background:var(--amber)}
+.why{margin-top:20px;border-top:1px solid var(--bd);padding-top:14px;display:flex;gap:12px;align-items:baseline;font:400 14px/1.5 var(--font);color:var(--t2)}
+.why b{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t1);white-space:nowrap}
+.nt{margin-top:12px;padding:12px 16px;border-radius:8px;font:400 14px/1.5 var(--font);color:var(--t1)}
+.nt.w{background:var(--amber-soft);border-left:3px solid var(--amber)}.nt.e{background:var(--red-soft);border-left:3px solid var(--red)}.nt.i{background:var(--blue-soft);border-left:3px solid var(--blue)}
+.acts{display:flex;gap:12px;margin-top:20px;align-items:center}
+.btn{all:unset;cursor:pointer;font:500 14px/1.4 var(--font);padding:12px 24px;border-radius:8px;border:1px solid var(--bc);color:var(--t1)}.btn.p{background:var(--indigo-500);border-color:var(--indigo-500);color:var(--white)}
+.ord{margin-left:auto;font:400 12px/1.4 var(--font);color:var(--t2)}
+.lotrow{display:flex;align-items:center;gap:14px;margin-top:14px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--bc);border-radius:8px;overflow:hidden}
+.stp button{all:unset;cursor:pointer;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font:600 18px/1 var(--font);color:var(--indigo-500)}
+.stp b{min-width:44px;text-align:center;font:600 18px/1 var(--font);border-left:1px solid var(--bd);border-right:1px solid var(--bd);padding:10px 0}
+.lotrow .lc{font:400 14px/1.4 var(--font);color:var(--t2)}.lotrow .lc b{color:var(--t1);font-weight:600}
+.ltab{width:100%;border-collapse:collapse;margin-top:16px;font:500 14px/1.4 var(--font)}
+.ltab th{font:600 12px/1.2 var(--font);letter-spacing:1.2px;text-transform:uppercase;color:var(--t2);text-align:right;padding:0 12px 8px;border-bottom:1px solid var(--bd)}
+.ltab th:first-child,.ltab td:first-child{text-align:left}.ltab td{text-align:right;padding:9px 12px;border-bottom:1px solid #EEF1F5}
+.ltab td small{color:var(--t2);font-weight:400;margin-left:4px}.ltab tr.cur td{background:var(--indigo-soft)}
+.ltab .ok,.ltab .bad{display:inline-flex;align-items:center;gap:6px;font-weight:500}.ltab td:last-child{text-align:left;width:170px}
+.perlot{display:flex;gap:16px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd);font:400 12px/1.4 var(--font);color:var(--t2)}.perlot b{color:var(--t1);font-weight:600}
+.meta3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ro{border:1px solid var(--bd);background:#F3F5FA;border-radius:8px;padding:11px 12px;font:500 15px/1.3 var(--font)}
+.ro small{display:block;font:400 12px/1.4 var(--font);color:var(--t2);margin-top:2px}
+.ccard{margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px}
+.ccard .h{grid-column:1/-1;font:600 14px/1.4 var(--font)}.ccard div small{display:block;font:400 12px/1.4 var(--font);color:var(--t2)}.ccard div b{font:600 14px/1.4 var(--font)}
+.fit{margin-top:8px;font:400 12px/1.4 var(--font);color:var(--t2)}.fit a{color:var(--indigo-500);font-weight:500;text-decoration:underline;cursor:pointer}
+.health{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.health .st{border:1px solid var(--bd);border-radius:12px;padding:14px 16px}.health .v{font-size:20px;margin-top:6px}
+.so{display:flex;align-items:center;gap:10px;margin-top:12px;font:400 14px/1.4 var(--font);color:var(--t2)}.so label{display:flex;align-items:center;gap:8px;color:var(--t1);font-weight:500}.so input{accent-color:var(--indigo-500)}
+.disc{margin-top:14px;font:400 12px/1.4 var(--font);color:var(--slate-500)}
+</style></head><body><div class="wrap">
+<div class="bar"><h1>Risk Studio</h1><div class="tabs" id="tabs"></div></div>
+<div class="grid"><div class="card" id="left"></div><div class="card" id="right"></div></div>
+</div>
+<script>
+/* ---------- instruments (sample data) ---------- */
+const SEG={
+ equity:{sym:'TCS',sub:'Tata Consultancy Services · NSE',ltp:2660.60,chg:'+4.50% today',lot:1,atr:78.86,swing:{L:2600,S:2712},
+   dirs:['Buy','Sell / short'],tgtR:2,
+   chg1:(e,intra)=>e*(intra?0.0006:0.00229),     /* est. round-trip charges per share */
+   needPer:(e,intra,lev)=>intra?e/lev:e,          /* capital needed per share */
+   needLbl:'Capital needed'},
+ futures:{sym:'NIFTY DEC FUT',sub:'NSE · index future',ltp:25900,chg:'+0.42% today',lot:65,atr:212,swing:{L:25840,S:25960},
+   dirs:['Buy','Sell / short'],tgtR:2,
+   chg1:(e)=>e*65*0.000291,                       /* est. round-trip charges per lot */
+   needPer:()=>193000,                            /* margin per lot (live estimate) */
+   needLbl:'Margin needed'},
+ options:{sym:'NIFTY 26000 CE',sub:'NSE · option on NIFTY',ltp:120,chg:'Premium · NIFTY 25,900',lot:65,spot:25900,strike:26000,iv:13.1,delta:0.38,
+   dirs:['Buy','Sell'],tgtR:2,
+   chg1:()=>60,
+   needPer:(e)=>e*65,
+   needLbl:'Premium needed'}};
+const H0=(location.hash||'#equity').slice(1).split('-');const st={seg:H0[0],cap:500000,riskMode:'pct',riskPct:1,riskRs:5000,alloc:(H0[1]||'').startsWith('alloc')?+H0[1].slice(5):100,charges:true,lev:5,lots:(H0[1]||'').startsWith('lots')?+H0[1].slice(4):null,
+  dir:1,exit:'stop',e:0,s:0,t:0,drag:null,frozen:null};
+if(!SEG[st.seg])st.seg='equity';
+const $=id=>document.getElementById(id);
+const inr=n=>(n<0?'−':'')+'₹'+Math.round(Math.abs(n)).toLocaleString('en-IN');
+const px=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const tick=v=>Math.round(v*20)/20;
+const R=()=>st.riskMode==='pct'?st.cap*st.riskPct/100:st.riskRs;
+
+function resetSeg(){const g=SEG[st.seg];st.dir=1;st.exit='stop';st.e=g.ltp;
+  st.s=st.seg==='options'?80:g.swing.L;st.t=tick(st.e+g.tgtR*(st.e-st.s));}
+
+/* ---------- core sizing ---------- */
+function calc(){const g=SEG[st.seg],d=st.dir,lot=g.lot,e=st.e;
+  const intra=st.seg==='equity'&&d<0;           /* equity short = intraday */
+  const s=(st.seg==='options'&&st.exit==='expiry')?0:st.s;
+  const dist=(e-s)*d,tdist=(st.t-e)*d,risk=R();
+  const out={g,intra,s,dist,tdist,risk,err:null,terr:null};
+  if(!(st.cap>0))out.err='Enter your trading capital.';
+  else if(!(st.alloc>0&&st.alloc<=100))out.err='Max per trade must be between 1% and 100% of capital.';
+  else if(!(risk>0)||risk>=st.cap)out.err='Risk per trade must be more than ₹0 and less than your capital.';
+  else if(!(e>0))out.err='Enter an entry price.';
+  else if(!(dist>0))out.err=`For a ${d>0?'buy':'short'}, the stop must be ${d>0?'below':'above'} the entry.`;
+  if(out.err)return out;
+  if(!(tdist>0))out.terr=`For a ${d>0?'buy':'short'}, the target must be ${d>0?'above':'below'} the entry.`;
+  const chg=st.charges?g.chg1(e,intra):0;                 /* per unit (share or lot) */
+  const perUnit=dist*lot+chg;                            /* loss per share / per lot incl. charges */
+  const lev=intra?st.lev:1, need1=g.needPer(e,intra,lev);
+  const qr=Math.floor(risk/perUnit), qc=Math.floor(st.cap*st.alloc/100/need1), auto=Math.max(0,Math.min(qr,qc)),q=(lot>1&&st.lots!=null)?st.lots:auto;
+  Object.assign(out,{chg,perUnit,need1,qr,qc,q,auto,lev,overRisk:q>qr,overCap:q>qc,
+    loss:q*perUnit,charges:q*chg,need:q*need1,reward:out.terr?0:q*tdist*lot,
+    rr:out.terr?0:tdist/dist,rrNet:out.terr||!q?0:(q*tdist*lot-q*chg)/(q*perUnit),
+    capLimited:qc<qr&&q===auto});
+  return out}
+
+/* ---------- left panel (built once per segment so typing keeps focus) ---------- */
+function buildLeft(){const g=SEG[st.seg],opt=st.seg==='options';
+  $('tabs').innerHTML=Object.keys(SEG).map(k=>`<button data-tab="${k}" class="${k===st.seg?'on':''}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+  $('left').innerHTML=`
+  <div class="acct"><div class="eb" style="display:flex;justify-content:space-between;align-items:center">Your account<span class="seg mini" id="rmode">
+     <button data-rm="pct" class="${st.riskMode==='pct'?'on':''}">%</button><button data-rm="rs" class="${st.riskMode==='rs'?'on':''}">₹</button></span></div>
+   <div><div class="lbl">Trading capital</div><div class="inp"><i>₹</i><input id="cap" inputmode="decimal" value="${st.cap.toLocaleString('en-IN')}"></div></div>
+   <div class="f2" style="margin-top:12px"><div><div class="lbl">Risk per trade</div><div class="inp">${st.riskMode==='rs'?'<i>₹</i>':''}<input id="risk" inputmode="decimal" value="${st.riskMode==='pct'?st.riskPct:st.riskRs}">${st.riskMode==='pct'?'<i style="margin:0 0 0 4px">%</i>':''}</div></div>
+    <div><div class="lbl">Max per trade</div><div class="inp"><input id="alloc" inputmode="decimal" value="${st.alloc}"><i style="margin:0 0 0 4px">%</i></div></div></div>
+   <div class="help" id="riskHelp"></div>
+   <div class="crow" style="margin-top:10px"><span style="width:auto">Quick risk</span><div class="chips" style="margin:0">${[0.5,1,1.5,2].map(v=>`<button class="chip ${st.riskMode==='pct'&&st.riskPct===v?'on':''}" data-qr="${v}">${v}%</button>`).join('')}</div></div></div>
+  <div class="eb">What are you trading</div>
+  <div class="search" style="flex-wrap:wrap"><div class="nm"><b>${g.sym}</b><small>${g.sub}</small></div><div class="px"><b>₹${px(g.ltp)}</b><br><small><span class="dot" style="background:var(--teal)"></span>${g.chg}</small></div>
+</div>
+  ${st.seg==='equity'?`<div class="meta3"><div class="ro">₹${px(g.atr)}<small>ATR (14 days)</small></div><div class="ro">₹${px(g.swing.L)}<small>Swing low</small></div><div class="ro">₹${px(g.swing.S)}<small>Swing high</small></div></div>`:''}
+  ${st.seg==='futures'?`<div class="meta3"><div><div class="lbl">Expiry</div><div class="ro">29 Dec 2026<small>19 days left</small></div></div><div><div class="lbl">Lot size</div><div class="inp"><input value="65"></div><div class="cap">Exchange lot · editable</div></div><div><div class="lbl">Margin / lot</div><div class="ro">₹1,93,000<small>Estimate, may vary</small></div></div></div>`:''}
+  ${opt?`<div class="meta3"><div><div class="lbl">Expiry</div><div class="ro">15 Dec 2026<small>5 days left</small></div></div><div><div class="lbl">Strike</div><div class="ro">26,000 CE<small>OTM by 100</small></div></div><div><div class="lbl">Right</div><div class="seg" style="margin:0;padding:3px"><button class="on" style="padding:7px">CE</button><button style="padding:7px">PE</button></div></div></div>
+   <div class="ccard" id="ccard"></div>`:''}
+  <div class="seg" id="dirs">${g.dirs.map((x,i)=>`<button data-dir="${i?-1:1}" class="${(i?-1:1)===st.dir?'on':''}">${x}</button>`).join('')}</div>
+  ${opt?`<div class="seg" id="exits"><button data-exit="stop" class="${st.exit==='stop'?'on':''}">Exit at a stop<small>Risk = stop distance</small></button><button data-exit="expiry" class="${st.exit==='expiry'?'on':''}">Hold to expiry<small>Risk = whole premium</small></button></div>`:''}
+  <div class="f3">
+   <div><div class="lbl">${opt?'Entry prem.':'Entry'}</div><div class="inp" id="eBox"><input id="e" inputmode="decimal"></div><div class="cap">Live price</div></div>
+   <div><div class="lbl">${opt?'Stop prem.':'Stop loss'}</div><div class="inp s" id="sBox"><input id="s" inputmode="decimal"></div><div class="cap" id="sCap"></div></div>
+   <div><div class="lbl">${opt?'Target prem.':'Target'}</div><div class="inp t" id="tBox"><input id="t" inputmode="decimal"></div><div class="cap" id="tCap"></div></div></div>
+  <div class="crow"><span>Stop</span><div class="chips" id="sChips" style="margin:0"></div></div>
+  ${opt?'<div class="fit" id="fit"></div>':''}
+  <div class="crow"><span>Target</span><div class="chips" id="tChips" style="margin:0">${[1,2,3].map(r=>`<button class="chip" data-r="${r}">${r}R</button>`).join('')}</div></div>
+  <div class="def"><label><input type="checkbox" id="chgBox" ${st.charges?'checked':''}> Include charges in risk</label>
+   <span>· ${st.seg==='equity'?'Delivery for buys, intraday for shorts':st.seg==='futures'?'Whole lots · margin is an estimate':'Buying here · selling sized in Option Studio'}</span></div>`;
+  syncInputs(true)}
+
+function stopChips(){const g=SEG[st.seg],e=st.e,d=st.dir;
+  if(st.seg==='options')return [['25%',tick(e*0.75)],['33%',tick(e*2/3)],['50%',tick(e*0.5)]];
+  const sw=d>0?g.swing.L:g.swing.S;
+  return st.seg==='equity'?[[d>0?'Swing low':'Swing high',sw],['1× ATR',tick(e-d*g.atr)],['1.5× ATR',tick(e-d*g.atr*1.5)],[`2% ${d>0?'below':'above'}`,tick(e*(1-0.02*d))]]
+    :[[d>0?'Swing low':'Swing high',sw],['0.5× ATR',tick(e-d*g.atr/2)],['1× ATR',tick(e-d*g.atr)],[`0.5% ${d>0?'below':'above'}`,tick(e*(1-0.005*d))]]}
+
+function syncInputs(force){
+  [['e',st.e],['s',st.seg==='options'&&st.exit==='expiry'?0:st.s],['t',st.t]].forEach(([k,v])=>{const el=$(k);if(force||document.activeElement!==el)el.value=px(v).replace(/,/g,'')});
+  $('s').disabled=st.seg==='options'&&st.exit==='expiry';$('sBox').classList.toggle('dis',$('s').disabled);
+  const ch=stopChips();$('sChips').innerHTML=ch.map(c=>`<button class="chip ${Math.abs(c[1]-st.s)<0.001?'on':''}" data-sv="${c[1]}">${c[0]}</button>`).join('');
+  const dist=(st.e-st.s)*st.dir,rr=dist>0?(st.t-st.e)*st.dir/dist:0;
+  document.querySelectorAll('#tChips .chip').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.r-rr)<0.01));
+  const hit=ch.find(c=>Math.abs(c[1]-st.s)<0.001);
+  const g=SEG[st.seg],sv=$('s').disabled?0:st.s,sd=Math.abs(st.e-sv),td=Math.abs(st.t-st.e),opt=st.seg==='options';
+  const f=v=>v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const sSub=opt?`${(sd/st.e*100).toFixed(0)}% of premium`:`${(sd/st.e*100).toFixed(2)}% · ${(sd/g.atr).toFixed(2)}× ATR`;
+  $('sCap').innerHTML=dist>0||$('s').disabled?`<span class="dd s">${st.dir>0?'−':'+'}${f(sd)} pts</span><br>${$('s').disabled?'Whole premium':sSub}`:'Wrong side of entry';
+  $('tCap').innerHTML=rr>0?`<span class="dd t">${st.dir>0?'+':'−'}${f(td)} pts</span><br>${opt?(td/st.e*100).toFixed(0)+'% of premium':(td/st.e*100).toFixed(2)+'%'} · ${rr.toFixed(1)}R`:'Wrong side of entry';
+  $('riskHelp').innerHTML=(st.riskMode==='pct'?`Lose at most ${inr(R())}`:`Lose at most ${(R()/st.cap*100).toFixed(2)}% of capital`)+` · put at most ${inr(st.cap*st.alloc/100)} in one trade`;}
+
+/* ---------- right panel ---------- */
+function render(){const c=calc(),g=SEG[st.seg],lotW=g.lot>1;syncInputs(false);
+  $('eBox').classList.toggle('bad',!!c.err&&/entry/.test(c.err)&&!/stop/.test(c.err));
+  $('sBox').classList.toggle('bad',!!c.err&&/stop/.test(c.err));$('tBox').classList.toggle('bad',!!c.terr);
+  if(c.err){$('right').innerHTML=`<div class="ey"><span class="eb" style="margin:0">Your size</span><span class="pill e"><span class="dot" style="background:var(--red)"></span>Check inputs</span></div><div class="hero">—</div><div class="nt e">${c.err}</div>`;return}
+  const qtxt=lotW?`${c.q} <span>lot${c.q===1?'':'s'} · ${c.q*g.lot} qty</span>`:`${c.q} <span>shares</span>`;
+  const verb=st.dir>0?'Buy':(st.seg==='options'?'Sell':'Short');
+  const usedPct=c.loss/st.cap*100;
+  const pill=c.overCap?['e',`Over your ${st.alloc<100?'max per trade':'capital'}`]:c.overRisk?['w',`Over your risk rule · ${usedPct.toFixed(2)}% risk`]:c.q===0?['e','Too risky for your rule']:c.capLimited?['w',`Limited by ${st.alloc<100?'max per trade':'capital'} · ${usedPct.toFixed(2)}% risk used`]:['',`Limited by your risk · ${usedPct.toFixed(2)}% used`];
+  const sent=c.q===0?`Even 1 ${lotW?'lot':'share'} would lose <b>${inr(c.perUnit)}</b> at the stop, above your <b>${inr(c.risk)}</b> limit.`
+     :`If the stop hits you lose <b>${inr(c.loss)}</b>.`+(c.terr?'':` If the target hits you make <b>${inr(c.reward)}</b>.`);
+  const unitW=lotW?'a lot':'a share',m=v=>lotW?inr(v):'₹'+px(v);
+  let why=c.q===0?`${inr(c.risk)} ÷ ${inr(c.perUnit)} ${unitW} is less than 1.`
+     :`${inr(c.risk)} ÷ ${m(c.perUnit)} ${unitW} (${lotW?px(c.dist)+' × '+g.lot:'₹'+px(c.dist)} to stop${st.charges?' + '+m(c.chg)+' charges':''}) = ${c.qr}. `+
+      (st.alloc<100?(c.capLimited?`Your ${st.alloc}% max per trade (${inr(st.cap*st.alloc/100)}) only covers ${c.qc}, so the allocation limit decides.`:`Your ${st.alloc}% max per trade would cover ${c.qc}, so risk decides.`):(c.capLimited?`Your capital only covers ${c.qc}, so capital decides.`:`Your capital would cover ${c.qc}, so risk decides.`));
+  const notes=[];
+  if(c.terr)notes.push(['e',c.terr]);
+  if(c.overRisk&&!c.overCap)notes.push(['w',`${c.q} lots would lose ${inr(c.loss)} (${usedPct.toFixed(2)}% of capital) at the stop, above your ${inr(c.risk)} rule.`]);
+  if(c.overCap)notes.push(['e',`${c.q} lots need ${inr(c.need)}, more than the ${inr(st.cap*st.alloc/100)} you allow in one trade.`]);
+  if(c.capLimited&&c.q>0)notes.push(['w',`You're risking ${usedPct.toFixed(2)}% (${inr(c.loss)}), not the ${inr(c.risk)} your rule allows. ${st.alloc<100?'Raise your max per trade or widen the stop':'Widen the stop or add capital'} to use the full amount.`]);
+  if(!c.terr&&c.q>0&&c.rr<1.5)notes.push(['w',`Reward is less than 1.5× risk. You'd need to win ${Math.ceil(100/(1+c.rrNet))}%+ of trades like this to break even.`]);
+  if(c.intra)notes.push(['i',`Equity shorts are intraday only, sized with ${st.lev}× broker margin. Profit and loss are on the full ${inr(c.q*st.e)} position, not the ${inr(c.need)} margin. A gap can fill beyond your stop, and the broker squares off before the close.`]);
+  if(st.seg==='options'&&st.exit==='stop'&&c.q>0){const full=c.q*st.e*g.lot;if(full>c.risk)notes.push(['w',`Only works if you actually exit at ₹${px(st.s)}. Held to expiry, the full ${inr(full)} premium can go, which is over your ${inr(c.risk)} rule.`])}
+  if(st.seg==='options'&&st.dir<0)notes.push(['i','Selling options needs margin and has open-ended risk. Size it with a hedge in Option Studio.']);
+  const needPct=c.need/st.cap*100;
+  const ord=c.q?`${verb.toUpperCase()} ${lotW?c.q+' lot'+(c.q>1?'s':''):c.q} ${g.sym} @ ${px(st.e)} · SL ${px(c.s)}${c.terr?'':' · TGT '+px(st.t)}`:'';
+  $('right').innerHTML=`
+   <div class="ey"><span class="eb" style="margin:0">Your size</span><span class="pill ${pill[0]}"><span class="dot" style="background:${pill[0]==='w'?'var(--amber)':pill[0]==='e'?'var(--red)':'var(--teal)'}"></span>${pill[1]}</span></div>
+   <div class="hero">${c.q?verb+' ':''}${qtxt}</div>
+   <div class="sent">${sent}</div>
+   ${lotW?`<div class="lotrow"><span class="stp"><button data-lot="-1" aria-label="One lot less">−</button><b>${c.q}</b><button data-lot="1" aria-label="One lot more">+</button></span>
+     <span class="lc">Lots you're taking · <b>max ${c.auto}</b> by your rules${c.q<c.auto?' · you chose fewer':''}</span></div>`:''}
+   <div class="body2"><div class="lad" id="lad"></div>
+    <div class="side">
+     <div class="st"><div class="l">${g.needLbl}</div><div class="v">${c.need>=1e5?'₹'+(c.need/1e5).toFixed(2)+' L':inr(c.need)}</div><div class="s">${needPct.toFixed(1)}% of your ${inr(st.cap)} · limit ${st.alloc}%${st.seg==='futures'?' · estimate':''}${c.intra?' · '+st.lev+'× margin':''}</div><div class="bar2" style="position:relative"><i class="${c.capLimited?'o':''}" style="width:${Math.min(needPct,100)}%"></i><span style="position:absolute;top:-3px;left:${st.alloc}%;width:2px;height:12px;background:var(--navy-900);${st.alloc>=100?'display:none':''}"></span></div></div>
+     <div class="st"><div class="l">Risk : reward</div><div class="v">${c.terr?'—':'1 : '+c.rr.toFixed(1)}</div><div class="s">${c.terr||!c.q?'Set a target on the right side of entry':'1 : '+c.rrNet.toFixed(1)+' after charges · win '+Math.ceil(100/(1+c.rrNet))+'%+ to break even'}</div></div>
+     ${st.seg==='futures'?`<div class="st"><div class="l">Leverage</div><div class="v">${(st.e*g.lot/c.need1).toFixed(1)}×</div><div class="s">A 1% move ≈ ${(st.e*g.lot/c.need1).toFixed(1)}% on margin. Min capital ${lakh(c.need1)} (1 lot) · ideal ${lakh(c.perUnit/(c.risk/st.cap))} at your ${(c.risk/st.cap*100).toFixed(1).replace('.0','')}%</div></div>`:''}
+    </div></div>
+   ${c.q?health(c):''}
+   ${lotW?lotTable(c):''}
+   <div class="why"><b>Why ${lotW?'max '+c.auto:c.q}?</b><span>${why}</span></div>
+   ${notes.map(n=>`<div class="nt ${n[0]}">${n[1]}</div>`).join('')}
+   <div class="acts"><button class="btn p">Copy order</button><button class="btn">Save to journal</button><span class="ord">${ord}</span></div>
+   <div class="disc">Estimates. Charges, margin and fills depend on your broker. Analysis, not investment advice.</div>`;
+  const cc=$('ccard');if(cc){const m=g.strike-g.spot,be=g.strike+st.e,q=Math.max(c.q,1);
+    cc.innerHTML=`<div class="h">NIFTY 26000 CE · ${st.dir>0?'buy':'sell'} ${q} lot${q>1?'s':''} (${q*g.lot})</div>
+    <div><small>Spot</small><b>₹${px(g.spot)}</b></div><div><small>Moneyness</small><b>OTM</b></div><div><small>Premium / lot</small><b>${inr(st.e*g.lot)}</b></div>
+    <div><small>Intrinsic · time value</small><b>₹0 · ₹${px(st.e)}</b></div><div><small>Breakeven at expiry</small><b>₹${px(be)}</b></div><div><small>Max loss, no stop</small><b>${inr(q*st.e*g.lot)}</b></div>
+    <div><small>IV</small><b>${g.iv}%</b></div><div><small>Delta</small><b>${g.delta}</b></div><div><small>Max profit</small><b>Unlimited</b></div>`}
+  const ft=$('fit');if(ft){const fs=tick(st.e-(c.risk-(st.charges?g.chg1():0))/g.lot);ft.innerHTML=fs>0?`1 lot uses your full ${inr(c.risk)} at a stop of ₹${px(fs)} · <a data-fs="${fs}">Use this stop</a>`:`Even a stop at ₹0 keeps 1 lot inside your ${inr(c.risk)}.`}
+  const rl=$('riskLot');if(rl)rl.innerHTML=`Risk <b>${inr(c.perUnit)}</b> a lot at this stop`;
+  drawLadder(c)}
+
+const lakh=v=>v>=1e5?'₹'+(v/1e5).toFixed(2)+' L':inr(v);
+function health(c){const g=SEG[st.seg],p=c.loss/st.cap,streak=Math.ceil(Math.log(0.9)/Math.log(1-p)),opt=st.seg==='options';
+  const vx=c.dist/g.atr,vol=opt?`${(c.dist/st.e*100).toFixed(0)}% of premium`:`${vx.toFixed(2)}× ATR`,vtag=opt?(c.dist/st.e>0.5?'wide':c.dist/st.e<0.2?'tight':'normal'):(vx<0.5?'tight · noise can hit it':vx>2?'wide':'normal');
+  const half=Math.floor(c.q/2),lock=half*c.dist*g.lot;
+  return `<div class="health">
+   <div class="st"><div class="l">Stop vs volatility</div><div class="v">${vol}</div><div class="s">${vtag}</div></div>
+   <div class="st"><div class="l">Round-trip charges</div><div class="v">${inr(c.q*(st.charges?c.chg:g.chg1(st.e,c.intra)))}</div><div class="s">${st.charges?'Inside your risk':'Not in your risk (turned off)'}</div></div>
+   <div class="st"><div class="l">Losses to −10%</div><div class="v">${streak} in a row</div><div class="s">at ${(p*100).toFixed(2)}% per stop-out</div></div></div>
+   <div class="so"><label><input type="checkbox" ${half?'checked':''} ${half?'':'disabled'}> Book 50% at 1R, trail the rest</label><span>${half?`· sell ${g.lot>1?half+' lot'+(half>1?'s':''):half+' shares'} at ₹${px(st.e+st.dir*c.dist)}, locks ${inr(lock)}`:'· needs 2 or more '+(g.lot>1?'lots':'shares')}</span></div>`}
+function lotTable(c){const g=SEG[st.seg],n=Math.max(c.auto+2,3),lim=st.cap*st.alloc/100,lbl=st.seg==='options'?'Premium':'Margin';
+  let rows='';for(let i=1;i<=n;i++){const L=i*c.perUnit,M=i*c.need1,oR=L>c.risk,oC=M>lim;
+    const stt=!oR&&!oC?'<span class="ok"><span class="dot" style="background:var(--teal)"></span>Fits your rules</span>':`<span class="bad"><span class="dot" style="background:${oC?'var(--red)':'var(--amber)'}"></span>Over ${oR&&oC?'risk and capital':oR?'risk':'capital'}</span>`;
+    rows+=`<tr class="${i===c.q?'cur':''}"><td>${i} lot${i>1?'s':''} <small>${i*g.lot} qty</small></td><td>${inr(L)}<small>${(L/st.cap*100).toFixed(2)}%</small></td><td>${M>=1e5?'₹'+(M/1e5).toFixed(2)+' L':inr(M)}<small>${(M/st.cap*100).toFixed(0)}%</small></td><td>${stt}</td></tr>`}
+  return `<table class="ltab"><thead><tr><th>Lots</th><th>Loss at stop</th><th>${lbl}${st.seg==='futures'?' (est.)':''}</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`}
+
+/* ---------- ladder: target / entry / stop to scale, target and stop draggable ---------- */
+const LH=340,PADY=34;
+function scale(){if(st.frozen)return st.frozen;const s=(st.seg==='options'&&st.exit==='expiry')?0:st.s;
+  const lo=Math.min(st.e,s,st.t),hi=Math.max(st.e,s,st.t),pad=(hi-lo||st.e*0.01)*0.08;return {lo:lo-pad,hi:hi+pad}}
+const yOf=(p,sc)=>PADY+(sc.hi-p)/(sc.hi-sc.lo)*(LH-2*PADY);
+const pOf=(y,sc)=>sc.hi-(y-PADY)/(LH-2*PADY)*(sc.hi-sc.lo);
+function drawLadder(c){const sc=scale(),L=$('lad');if(!L)return;const g=SEG[st.seg],lotW=g.lot>1;
+  const yE=yOf(st.e,sc),yS=yOf(c.s,sc),yT=yOf(st.t,sc),canS=!(st.seg==='options'&&st.exit==='expiry');
+  const z=(a,b,bg)=>`<div class="zone" style="top:${Math.min(a,b)}px;height:${Math.abs(a-b)}px;background:${bg}"></div>`;
+  const lv=(k,y,col,label,price,res,sub,drag)=>`<div class="lv ${drag?'drag':''} ${st.drag===k?'act':''}" data-lv="${k}" style="top:${y}px">
+     <span class="ln" style="border-color:${col}"></span>${drag?'<span class="hit"></span>':''}
+     <div class="row"><span class="k">${drag?'<span class="grip"></span>':''}${label}</span><span class="p">₹${px(price)}</span>
+     <span class="r"><b>${res}</b>${sub?`<small>${sub}</small>`:''}</span></div></div>`;
+  const pctT=((st.t-st.e)/st.e*100);
+  L.innerHTML=(c.terr?'':z(yE,yT,'var(--teal-soft)'))+z(yE,yS,'var(--slate-soft)')+
+   (c.terr?'':lv('t',yT,'var(--teal)',`Target · ${c.rr.toFixed(1)}R`,st.t,'+'+inr(c.reward).slice(0),`${pctT>0?'+':''}${pctT.toFixed(1)}%`,true))+
+   lv('e',yE,'var(--indigo-500)','Entry',st.e,lotW?`${c.q} lot${c.q===1?'':'s'} × ${g.lot}`:`${c.q} × ₹${px(st.e)}`,'',false)+
+   lv('s',yS,'var(--slate-500)',canS?'Stop':'Expiry worth 0',c.s,inr(-c.loss),st.charges?`incl. ${inr(c.charges)} charges`:'',canS)+
+   `<div class="ladhint">${canS?'Drag the target or stop line':'Drag the target line'}</div>`}
+
+/* ---------- events ---------- */
+document.addEventListener('pointerdown',ev=>{const lv=ev.target.closest('.lv.drag');if(!lv)return;
+  st.drag=lv.dataset.lv;st.frozen=scale();ev.preventDefault();render()});
+window.addEventListener('pointermove',ev=>{if(!st.drag)return;const L=$('lad'),r=L.getBoundingClientRect();
+  let p=tick(pOf(ev.clientY-r.top,st.frozen));const d=st.dir,step=st.seg==='options'?0.05:st.e*0.0005;
+  if(st.drag==='s'){p=d>0?Math.min(p,st.e-step):Math.max(p,st.e+step);if(st.seg==='options')p=Math.max(p,0.05);st.s=tick(p)}
+  else{p=d>0?Math.max(p,st.e+step):Math.min(p,st.e-step);st.t=tick(p)}
+  render()});
+window.addEventListener('pointerup',()=>{if(!st.drag)return;st.drag=null;st.frozen=null;render()});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.tab){st.seg=b.dataset.tab;st.lots=null;history.replaceState(null,'','#'+st.seg);resetSeg();buildLeft();render()}
+  else if(b.dataset.dir){const nd=+b.dataset.dir;if(nd!==st.dir){st.dir=nd;const g=SEG[st.seg];
+      st.s=st.seg==='options'?st.s:(nd>0?g.swing.L:g.swing.S);st.t=tick(st.e+g.tgtR*(st.e-st.s));buildLeft();render()}}
+  else if(b.dataset.exit){st.exit=b.dataset.exit;buildLeft();render()}
+  else if(b.dataset.rm){if(b.dataset.rm!==st.riskMode){const r=R();st.riskMode=b.dataset.rm;st.riskRs=Math.round(r);st.riskPct=+(r/st.cap*100).toFixed(2);buildLeft();render()}}
+  else if(b.dataset.sv){st.s=+b.dataset.sv;const dist=(st.e-st.s)*st.dir,rr=(st.t-st.e)*st.dir/dist;st.t=tick(st.e+st.dir*Math.max(rr||2,0.1)*dist);render()}
+  else if(b.dataset.qr){st.riskMode='pct';st.riskPct=+b.dataset.qr;buildLeft();render()}
+  else if(b.dataset.lot){const c=calc();st.lots=Math.max(1,Math.min(50,c.q+(+b.dataset.lot)));render()}
+  else if(b.dataset.r){st.t=tick(st.e+(+b.dataset.r)*(st.e-st.s));render()}});
+document.addEventListener('input',ev=>{const id=ev.target.id,v=parseFloat(String(ev.target.value).replace(/,/g,''));
+  if(id==='cap')st.cap=v;else if(id==='alloc')st.alloc=v;else if(id==='risk'){if(st.riskMode==='pct')st.riskPct=v;else st.riskRs=v}
+  else if(id==='e')st.e=v;else if(id==='s')st.s=v;else if(id==='t')st.t=v;
+  else if(id==='chgBox')st.charges=ev.target.checked;else return;render()});
+resetSeg();if(H0[1]==='drag')st.drag='t';buildLeft();render();
+</script></body></html>

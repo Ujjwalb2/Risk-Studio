@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Risk Studio prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f4;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:#151515;-webkit-font-smoothing:antialiased}
+.wrap{width:1280px;padding:28px 40px 36px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.ttl{display:flex;align-items:center;gap:10px}.ttl h1{font-size:26px;margin:0;font-weight:700}.ttl .tag{font-size:13px;background:#ececea;padding:4px 10px;border-radius:8px}
+.sub{color:#6b6b6b;font-size:15px;margin-top:6px}
+.seg{display:flex;background:#ececea;border-radius:12px;padding:4px}.seg span{padding:9px 20px;font-size:15px;font-weight:600;border-radius:9px;color:#444}.seg span.on{background:#fff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.prof{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e4e4e0;border-radius:14px;padding:12px 18px;margin-bottom:18px;font-size:15px}
+.prof .ic{width:34px;height:34px;border-radius:50%;background:#eef4ff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.prof b{font-weight:650}.prof .mut{color:#6b6b6b}.prof .ed{margin-left:auto;font-weight:600;border:1px solid #dcdcd8;border-radius:9px;padding:6px 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 470px;gap:20px;align-items:start}
+.card{background:#fff;border:1px solid #e4e4e0;border-radius:16px;padding:22px 24px}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#333;margin-bottom:14px}
+.step i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
+.inst{display:flex;align-items:center;gap:12px;border:1px solid #dcdcd8;border-radius:12px;padding:13px 16px;font-size:17px}
+.inst .q{color:#888}.inst b{font-weight:650}.inst .meta{margin-left:auto;font-size:14px;color:#6b6b6b;display:flex;gap:10px;white-space:nowrap}.inst .nm{display:flex;flex-direction:column;gap:2px}.inst .nm b{white-space:nowrap}.inst .nm span{font-size:13px;color:#6b6b6b}.inst .meta .u{color:#13895a;font-weight:600}
+.row{display:flex;gap:12px;margin-top:14px;align-items:center}
+.pill{border:1px solid #dcdcd8;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;color:#333}.pill.on{background:#111;color:#fff;border-color:#111}
+.lbl{font-size:14px;color:#6b6b6b;margin-bottom:6px}
+.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:4px}
+.inp{border:1px solid #dcdcd8;border-radius:12px;padding:12px 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.inp small{font-size:12px;color:#6b6b6b;background:#f1f1ee;padding:2px 8px;border-radius:6px}
+.inp.focus{border-color:#111;box-shadow:0 0 0 3px rgba(17,17,17,.08)}
+.ro{background:#f8f8f6;border:1px solid #ececea}
+.ro{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 14px}.ro .s{font-size:12px;color:#6b6b6b}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{font-size:14px;border:1px solid #dcdcd8;border-radius:999px;padding:6px 14px;font-weight:600;color:#333}.chip.on{background:#111;color:#fff;border-color:#111}
+.hint{margin-top:14px;font-size:14px;color:#6b6b6b;display:flex;gap:8px;align-items:center}
+.more{margin-top:18px;border-top:1px solid #efefec;padding-top:14px;display:flex;align-items:center;gap:10px;font-size:14px;color:#555;flex-wrap:wrap}
+.more .k{background:#f3f3f0;border-radius:8px;padding:5px 10px}.more .lnk{margin-left:auto;font-weight:600;color:#111}
+.res .h{font-size:14px;color:#6b6b6b}
+.qty{font-size:52px;font-weight:750;letter-spacing:-.02em;margin:2px 0 8px;line-height:1.05}.qty span{font-size:24px;font-weight:600;color:#555;letter-spacing:0}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;padding:5px 11px;border-radius:8px;background:#e7f6ee;color:#0f6b45}
+.badge.w{background:#fdf1dc;color:#8a5300}
+.why{font-size:14px;color:#6b6b6b;margin-left:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.tile{background:#f7f7f5;border-radius:12px;padding:14px 16px}.tile .l{font-size:13px;color:#6b6b6b}.tile .v{font-size:24px;font-weight:700;margin-top:4px}.tile .s{font-size:13px;color:#6b6b6b;margin-top:3px}
+.d{color:#c8263a}.u{color:#13895a}
+.tgt{margin-top:14px;border:1px solid #e4e4e0;border-radius:12px;padding:14px 16px}
+.tgt .tr{display:flex;align-items:center;justify-content:space-between}.tgt .tr .l{font-size:13px;color:#6b6b6b}
+.tgt .chips{margin-top:8px}.tgt .chip{padding:4px 11px;font-size:13px}
+.rr{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;margin-top:12px}.rr i{display:block}
+.note{margin-top:14px;font-size:14px;border-radius:12px;padding:12px 14px;background:#f3f3f0;color:#444;line-height:1.45}
+.note.w{background:#fdf6e7;color:#7a4b00}
+.ord{margin-top:16px;display:flex;gap:10px}
+.btn{flex:1;text-align:center;border-radius:12px;padding:13px;font-size:15px;font-weight:650;border:1px solid #dcdcd8}.btn.p{background:#111;color:#fff;border-color:#111}
+.ordl{margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#444;background:#f7f7f5;border-radius:10px;padding:10px 12px}
+.disc{margin-top:16px;font-size:12px;color:#888;line-height:1.5}
+.opt2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.optc{border:1px solid #dcdcd8;border-radius:12px;padding:12px 14px}.optc.on{border-color:#111;box-shadow:0 0 0 1px #111}.optc b{font-size:15px}.optc div{font-size:13px;color:#6b6b6b;margin-top:3px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const S={
+equity:{
+ inst:['TCS','TATA CONSULTANCY SERV LT · NSE'],meta:['LTP ₹2,660.60','<span class="u">+4.50%</span>','ATR ₹78.86'],
+ dir:['Long','Short'],dirOn:0,extraRow:'',
+ fields:[['Entry','2,660.60','Live LTP',''],['Stop loss','2,600','','focus']],
+ dist:['₹60.60','2.28% · 0.77× ATR'],
+ stopChips:['1× ATR','1.5× ATR','Swing low','% below entry','Manual'],stopOn:4,
+ more:['Delivery','Charges included','Max allocation 100%'],
+ verb:'buy',qty:'74',unit:'shares',badge:['Limited by your risk',''],why:'Capital would allow 187',
+ t1:['Max loss at stop','₹4,935','0.99% of capital · incl. ₹451 charges'],
+ t2:['Capital used','₹1,96,884','39.4% of capital'],
+ tgt:['₹2,781.80','+₹8,969','1 : 2.00'],
+ note:['','Everything fits: the full 1% risk, inside your capital.'],
+ ord:'BUY 74 TCS @ 2,660.60 · SL 2,600 · TGT 2,781.80'},
+futures:{
+ inst:['NIFTY DEC FUT','Expiry 29 Dec 2026 · Lot 65'],meta:['LTP ₹25,900.00','<span class="u">+0.42%</span>','ATR 212 pts'],
+ dir:['Long','Short'],dirOn:0,extraRow:'',
+ fields:[['Entry','25,900.00','Live LTP',''],['Stop loss','25,840','','focus']],
+ dist:['60 pts','₹3,900 a lot · 0.28× ATR'],
+ stopChips:['0.5× ATR','1× ATR','Swing low','Points','Manual'],stopOn:4,
+ more:['Lots of 65','Charges included','Margin from SPAN + exposure'],
+ verb:'buy',qty:'1',unit:'lot · 65 qty',badge:['Limited by your risk',''],why:'2 lots would risk ₹8,780',
+ t1:['Max loss at stop','₹4,390','0.88% of capital · incl. ₹490 charges'],
+ t2:['Margin blocked','≈ ₹2,02,000','40% of capital · estimate'],
+ tgt:['₹26,020.00','+₹7,800','1 : 2.00'],
+ note:['','Quantity is always whole lots. If even 1 lot is over your risk, we tell you instead of rounding up.'],
+ ord:'BUY 1 lot NIFTY DEC FUT @ 25,900 · SL 25,840 · TGT 26,020'},
+options:{
+ inst:['NIFTY 26000 CE','15 Dec 2026 · 6 days · Lot 65 · NIFTY 25,900'],meta:['LTP ₹120.00','<span class="u">+8.10%</span>','IV 12.6%'],
+ dir:['Buy','Sell'],dirOn:0,
+ extraRow:'<div class="lbl" style="margin-top:16px">How will you exit if it goes wrong?</div><div class="opt2"><div class="optc on"><b>Stop on premium</b><div>Exit if the option falls to your stop</div></div><div class="optc"><b>Hold to expiry</b><div>The whole premium is at risk</div></div></div>',
+ fields:[['Entry premium','120.00','Live LTP',''],['Stop premium','80','','focus']],
+ dist:['₹40','₹2,600 a lot · 33% of premium'],
+ stopChips:['25% of premium','33%','50%','Manual'],stopOn:3,
+ more:['Lots of 65','Charges included','Buying only · selling in Option Studio'],
+ verb:'buy',qty:'1',unit:'lot · 65 qty',badge:['Limited by your risk',''],why:'2 lots would risk ₹5,320',
+ t1:['Max loss at stop','₹2,660','0.53% of capital · incl. ₹60 charges'],
+ t2:['Premium paid','₹7,800','1.6% of capital'],
+ tgt:['₹200.00','+₹5,200','1 : 2.00'],
+ note:['w','If you hold to expiry instead, the full ₹7,800 premium is at risk. That is above your ₹5,000 limit, so the answer would be 0 lots.'],
+ ord:'BUY 1 lot NIFTY 15 DEC 26000 CE @ 120 · SL 80 · TGT 200'}};
+const seg=(location.hash||'#equity').slice(1),d=S[seg];
+const tabs=['equity','futures','options'].map(k=>`<span class="${k===seg?'on':''}">${k[0].toUpperCase()+k.slice(1)}</span>`).join('');
+document.getElementById('app').innerHTML=`
+<div class="top"><div><div class="ttl"><h1>Risk Studio</h1><span class="tag">Position sizer</span></div><div class="sub">Pick what you trade and where you'd get out. We work out the size.</div></div><div class="seg">${tabs}</div></div>
+<div class="prof"><div class="ic">₹</div><div><b>Your risk rule:</b> ₹5,00,000 capital · risk 1% a trade <span class="mut">= ₹5,000 max loss</span></div><div class="ed">Edit</div></div>
+<div class="grid"><div class="card">
+ <div class="step"><i>1</i>WHAT ARE YOU TRADING</div>
+ <div class="inst"><span class="q">⌕</span><span class="nm"><b>${d.inst[0]}</b><span>${d.inst[1]}</span></span><span class="meta">${d.meta.join('<span>·</span>')}</span></div>
+ <div class="row">${d.dir.map((x,i)=>`<span class="pill ${i===d.dirOn?'on':''}">${x}</span>`).join('')}</div>
+ ${d.extraRow}
+ <div class="step" style="margin-top:26px"><i>2</i>WHERE WILL YOU GET OUT</div>
+ <div class="fields">${d.fields.map(f=>`<div><div class="lbl">${f[0]}</div><div class="inp ${f[3]}"><span>${f[1]}</span>${f[2]?`<small>${f[2]}</small>`:''}</div></div>`).join('')}
+  <div><div class="lbl">Stop distance</div><div class="inp ro"><span>${d.dist[0]}</span><span class="s">${d.dist[1]}</span></div></div></div>
+ <div class="chips">${d.stopChips.map((c,i)=>`<span class="chip ${i===d.stopOn?'on':''}">${c}</span>`).join('')}</div>
+ <div class="hint">✓ That's all we need. Target, charges and limits use your defaults.</div>
+ <div class="more"><span>Using:</span>${d.more.map(m=>`<span class="k">${m}</span>`).join('')}<span class="lnk">More settings ›</span></div>
+</div>
+<div class="card res">
+ <div class="h">Quantity to ${d.verb}</div>
+ <div class="qty">${d.qty} <span>${d.unit}</span></div>
+ <div><span class="badge ${d.badge[1]}">● ${d.badge[0]}</span><span class="why">${d.why}</span></div>
+ <div class="tiles"><div class="tile"><div class="l">${d.t1[0]}</div><div class="v d">${d.t1[1]}</div><div class="s">${d.t1[2]}</div></div>
+  <div class="tile"><div class="l">${d.t2[0]}</div><div class="v">${d.t2[1]}</div><div class="s">${d.t2[2]}</div></div></div>
+ <div class="tgt"><div class="tr"><span class="l">Target</span><span class="chips" style="margin:0"><span class="chip">1.5R</span><span class="chip on">2R</span><span class="chip">3R</span><span class="chip">Custom</span></span></div>
+  <div class="tr" style="margin-top:10px"><span style="font-size:20px;font-weight:700">${d.tgt[0]}</span><span style="font-size:20px;font-weight:700" class="u">${d.tgt[1]}</span></div>
+  <div class="tr" style="margin-top:4px"><span class="l">Risk : reward</span><span style="font-size:14px;font-weight:650">${d.tgt[2]}</span></div>
+  <div class="rr"><i style="flex:1;background:#e0475a"></i><i style="flex:2;background:#1aa56b"></i></div></div>
+ <div class="note ${d.note[0]}">${d.note[1]}</div>
+ <div class="ordl">${d.ord}</div>
+ <div class="ord"><span class="btn">Save to journal</span><span class="btn p">Copy order</span></div>
+ <div class="disc">Estimates only. Charges, margin and fills depend on your broker. Not investment advice.</div>
+</div></div>`;
+</script></body></html>
