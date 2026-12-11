@@ -22,6 +22,7 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **Target input** added in the Trade card (Entry | Stop loss | Target). The read-only "SL distance" box is replaced by captions under each field:
   - Stop: `−60.60 pts · 2.28% · 0.76× ATR` (options: `% of premium`)
   - Target: `+121.20 pts · 4.56% · 2.0R`
+- **Stop presets move under the Stop loss field** ("Stop at 1× ATR · 1.5× ATR · Swing low · 2% below · Manual"), the same way "Target at 1R · 2R · 3R · Custom" sits under Target. They leave the Trade card header. Manual goes last, like Custom. Labels shortened ("2% below entry" → "2% below"). The inputs column is 260px so each row wraps to at most two lines.
 - **Target is optional** ("Optional" tag on the label). Blank target: sizing still works; reward, R:R and break-even show "—".
 - **Target at 1R / 2R / 3R / Custom** chips. Custom focuses the target box for your own price; typing or dragging a target selects Custom.
 - **Drag entry, stop or target** on the chart. Dragging entry with a preset stop (ATR, swing, %) moves the stop and an R target with it, the same as typing the entry. With a manual stop, entry can't cross the stop (or a custom target).
@@ -32,6 +33,12 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **"Book 50% at 1R, trail rest"** row is removed: today it is only a label shown when 1R·2R·3R is picked, and it changes no numbers.
 - **Reward at target** and **Risk : reward** tiles are added to the result card.
 - **Risk vs allocation line** under the quantity: two small boxes, "Risk allows N" (risk ÷ risk per lot/share) and "Allocation allows N" (max allocation ÷ capital per lot/share). The smaller is outlined and marked ✓ Used; when they are equal both are outlined. This replaces the "Limited by …" sentence. The "You chose N · your rules allow M" and 0-quantity sentences stay.
+- **Trade health moves to the left column, under the Trade card**, so it sits beside the result instead of below the fold in the right column (both columns now end level). It becomes a row of check cards, each with a coloured top edge (green good, amber watch, red bad, grey n/a), a big value and a one-line verdict. The header sums it up: "2 of 3 look good" / "All checks look good".
+  - Break-even win rate (after charges): ≤40% Good, ≤55% OK, above that Hard. No target: "Set a target to see it".
+  - Stop vs volatility: Normal (green) · Tight / Wide (amber), same live thresholds (<1×, 1–2×, >2× ATR; options use % of premium).
+  - Round-trip charges as % of max loss: <5% Low, <15% OK, else High. Charges toggle off: "Not counted in your risk" (grey).
+  - Futures only: Capital for this contract (1-lot margin), green if capital ≥ ideal capital at your risk %, amber if it covers 1 lot only, red if below 1 lot.
+- **Options: multi-leg link.** A quiet banner at the bottom of the Instrument card, options only: "Trading more than one leg? Spreads, straddles and iron condors are built and sized in Option Studio. Open Option Studio →" linking to `/option-studio` (new tab). Risk Studio stays single-leg. The "Consider a hedge in Option Studio" notes on option sells link there too.
 - **Futures:** Leverage tile in the result card. Minimum capital and ideal capital in Trade health.
 - **Options:** the instrument chip shows `NIFTY 25,900 CE · 15 Dec · Premium ₹153.05 · Spot ₹25,860` (today it shows the premium as "NIFTY LTP"). The contract breakdown is folded into one summary line (moneyness, IV, delta, breakeven) that opens to the full grid.
 - **Compare lot sizes** (F&O, folded by default): loss at SL, margin/premium and status (Fits / Over risk / Over alloc.) for 1 to max+2 lots.

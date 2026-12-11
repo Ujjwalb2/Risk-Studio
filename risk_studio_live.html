@@ -57,14 +57,14 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .step{display:flex;gap:6px}.step button{width:36px;height:36px;border:1px solid var(--bd);border-radius:6px;background:#fff;font-size:16px;cursor:pointer;color:var(--fg)}
 .step button:disabled{opacity:.4;cursor:default}.step .inp{text-align:center}
 .dist{font-size:12px;line-height:18px;color:var(--muted);margin-top:6px}.dist b{font-weight:600;color:var(--fg)}
-.trow{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}
+.trow{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--muted)}.trow.wrap{align-items:flex-start;gap:0}.trow.wrap .tl{flex:none;margin-right:8px;line-height:24px}.trow.wrap .tc{display:flex;flex-wrap:wrap;gap:6px}
 .warn{font-size:12px;color:#b45309;margin-top:6px}
 .cdet{margin-top:12px;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:12px}
 .cdet summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;color:var(--muted)}.cdet summary::-webkit-details-marker{display:none}
 .cdet summary b{color:var(--fg);font-weight:600}.cdet[open] summary .chev{transform:rotate(180deg)}
 .cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin-top:10px}.cg small{display:block;color:var(--muted);font-size:11px}.cg b{font-weight:600;font-size:13px}
 /* plan chart */
-.tsplit{display:grid;grid-template-columns:236px 1fr;gap:20px;align-items:stretch}
+.tsplit{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:stretch}
 .tin{display:flex;flex-direction:column;gap:14px}
 .tplan{border-left:1px solid var(--bd);padding-left:20px;display:flex;flex-direction:column;min-height:330px}
 .tph{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:2px}.tph span:first-child{font-weight:600;color:var(--fg);letter-spacing:.6px;text-transform:uppercase}
@@ -95,6 +95,15 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .mn .c.use{border-color:var(--fg2);color:var(--fg)}.mn .c.use b{color:var(--fg)}
 .mn .mh{display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.mn .mu{font-weight:600;color:var(--fg)}.mn .mf{font-size:10.5px;white-space:nowrap}
 .mn .o{align-self:center;font:500 11px var(--font);color:var(--muted)}
+.hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hsum{font-size:12px;color:var(--muted)}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.hc{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;border-top-width:3px}
+.hc.g{border-top-color:var(--green)}.hc.a{border-top-color:#f59e0b}.hc.r{border-top-color:var(--red)}.hc.n{border-top-color:var(--bd)}
+.hc .hk{font-size:11.5px;color:var(--muted)}.hc .hv{font:600 18px/26px var(--font);color:var(--fg);margin:2px 0}
+.hc .hs{font-size:11.5px;line-height:15px;color:var(--muted)}.hc .hs b{font-weight:600}
+.hc.g .hs b{color:var(--green)}.hc.a .hs b{color:#b45309}.hc.r .hs b{color:var(--red)}
+.ms{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sec);font-size:12px;line-height:16px;color:var(--muted);text-decoration:none}
+.ms b{color:var(--fg);font-weight:600}.ms svg{flex:none}.ms span:nth-of-type(1){flex:1}.ms .go{flex:none;font-weight:600;color:var(--fg);white-space:nowrap}.ms:hover{border-color:#d4d4d4}.ms:hover .go{text-decoration:underline}
 .v.red{color:var(--red)}.v.grn{color:var(--green)}
 .alloc{margin-top:14px}.alloc .h{display:flex;justify-content:space-between;font-size:12px}.alloc .h b{font-weight:600}
 .bar{position:relative;height:8px;border-radius:999px;background:var(--sec);margin:8px 0 6px;overflow:visible}
@@ -144,11 +153,10 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   <div class="tabs" id="tabs"><button data-seg="equity">Equity</button><button data-seg="futures">Futures</button><button data-seg="options">Options</button></div></div>
 </div>
 <div class="grid">
- <div class="col" id="left"></div>
+ <div class="col"><div class="col" id="left"></div><div class="card" id="health"></div></div>
  <div class="col right">
   <div class="card"><div class="k">Trading capital</div><input class="inp" id="cap" inputmode="numeric"><div class="ferr" id="capErr"></div></div>
   <div class="card" id="result"></div>
-  <div class="card" id="health"></div>
  </div>
 </div>
 <div class="card plans hide" id="plans" style="margin-top:16px"></div>
@@ -217,7 +225,7 @@ function atrNow(){const s=S();if(!s.inst)return null;if(st.seg==='equity')return
 
 /* stop presets per segment */
 function presets(){const s=S(),d=s.dir,i=s.inst,noI=!i,noA=noI||!i.atr,noS=noI||(d>0?!i.swL:!i.swH);
- if(st.seg==='equity')return [['manual','Manual'],['atr1','1× ATR',noA],['atr15','1.5× ATR',noA],['swing',d>0?'Swing low':'Swing high',noS],['pct',d>0?'2% below entry':'2% above entry']];
+ if(st.seg==='equity')return [['manual','Manual'],['atr1','1× ATR',noA],['atr15','1.5× ATR',noA],['swing',d>0?'Swing low':'Swing high',noS],['pct',d>0?'2% below':'2% above']];
  if(st.seg==='futures')return [['manual','Manual'],['atr05','0.5× ATR'],['atr1','1× ATR'],['swing',d>0?'Swing low':'Swing high'],['pct',d>0?'0.5% below':'0.5% above']];
  return [['manual','Manual'],['p25',d>0?'25% below':'25% above'],['p33',d>0?'33% below':'33% above'],['p50',d>0?'50% below':'50% above']]}
 function presetStop(k){const s=S(),e=s.e,d=s.dir,a=atrNow(),i=s.inst;
@@ -293,7 +301,8 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
   ${seg==='equity'&&s.dir<0?`<div class="help">Shorts are intraday (MIS) and square off before close. Leverage <input class="inp" id="lev" style="width:52px;height:24px;padding:0 6px;display:inline;font-size:12px" value="${st.lev}">× · charges at intraday rates.</div>`:''}
   ${fut?`<div class="row r2"><div><div class="lbl">Expiry</div>${expSel(FUT_EXP)}</div><div><div class="lbl">Lot size</div><input class="inp" id="lotSize" value="${s.lotSize}"><div class="help">Exchange lot for this expiry. You can edit it.</div></div></div>`:''}
   ${opt?`<div class="row r3"><div><div class="lbl">Expiry</div>${expSel(EXP)}</div><div><div class="lbl">Strike</div><select class="inp" id="strike">${strikes}</select></div><div><div class="lbl">Right</div><div class="pills"><button class="pill ${s.right==='CE'?'on':''}" data-right="CE">Call (CE)</button><button class="pill ${s.right==='PE'?'on':''}" data-right="PE">Put (PE)</button></div></div></div>
-   <div class="row r2" style="grid-template-columns:1fr 2fr"><div><div class="lbl">Lot size</div><input class="inp" id="lotSize" value="${s.lotSize}"></div><div><details class="cdet" id="cdet" style="margin-top:22px"></details></div></div>`:''}
+   <div class="row r2" style="grid-template-columns:1fr 2fr"><div><div class="lbl">Lot size</div><input class="inp" id="lotSize" value="${s.lotSize}"></div><div><details class="cdet" id="cdet" style="margin-top:22px"></details></div></div>
+   <a class="ms" href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg><span><b>Trading more than one leg?</b> Spreads, straddles and iron condors are built and sized in Option Studio.</span><span class="go">Open Option Studio →</span></a>`:''}
  </div>
  <div class="card"><div class="ch"><div class="ct"><span class="num">2</span>Risk</div><div class="chr">Quick risk ${[0.5,1,1.5,2].map(v=>`<button class="chip ${st.riskMode==='pct'&&st.riskPct===v?'on':''}" data-qr="${v}">${v}%</button>`).join('')}</div></div>
   <div class="row r2"><div><div class="lbl">Risk per trade<span class="mini"><button data-rm="pct" class="${st.riskMode==='pct'?'on':''}">%</button><button data-rm="rs" class="${st.riskMode==='rs'?'on':''}">₹</button></span></div>
@@ -302,12 +311,13 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
   ${isLot()?`<div class="row r2"><div><div class="lbl">Lots</div><div class="step"><button id="lm" aria-label="One lot fewer">−</button><input class="inp" id="lots" inputmode="numeric"><button id="lp" aria-label="One lot more">+</button></div><div class="help" id="lotHelp"></div></div>
    <div><div class="lbl">${fut?'Margin per lot':opt&&s.dir<0?'Margin per lot':'Premium per lot'}</div>${opt&&s.dir<0?`<input class="inp" id="smargin" value="${s.shortMargin}">`:`<input class="inp ro" id="perLot" readonly>`}<div class="help" id="perLotHelp"></div></div></div>`:''}
  </div>
- <div class="card"><div class="ch"><div class="ct"><span class="num">3</span>Trade</div><div class="chr">Set stop by ${presets().map(([k,l,dis])=>`<button class="chip ${s.stop===k?'on':''}" data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</div></div>
+ <div class="card"><div class="ch"><div class="ct"><span class="num">3</span>Trade</div></div>
   <div class="tsplit"><div class="tin">
    <div><div class="lbl">Entry price</div><input class="inp" id="e" inputmode="decimal"><div class="dist" id="eCap"></div></div>
    <div><div class="lbl">Stop loss</div><input class="inp" id="s" inputmode="decimal"><div class="dist" id="sCap"></div></div>
+   <div class="trow wrap" style="margin-top:-4px"><span class="tl">Stop at</span><span class="tc">${(()=>{const a=presets();return [...a.slice(1),a[0]]})().map(([k,l,dis])=>`<button class="chip ${s.stop===k?'on':''}" data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</span></div>
    <div><div class="lbl">Target<span class="opt">Optional</span></div><input class="inp" id="t" inputmode="decimal"><div class="dist" id="tCap"></div></div>
-   <div class="trow" style="margin-top:0">Target at ${[1,2,3].map(r=>`<button class="chip ${s.tgt===r?'on':''}" data-tgt="${r}">${r}R</button>`).join('')}<button class="chip ${s.tgt==null?'on':''}" data-tgt="c">Custom</button></div>
+   <div class="trow wrap" style="margin-top:-4px"><span class="tl">Target at</span><span class="tc">${[1,2,3].map(r=>`<button class="chip ${s.tgt===r?'on':''}" data-tgt="${r}">${r}R</button>`).join('')}<button class="chip ${s.tgt==null?'on':''}" data-tgt="c">Custom</button></span></div>
    <div id="optFit"></div><div class="help" id="atrMsg" style="margin:0"></div></div>
    <div class="tplan"><div class="tph"><span>Trade plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div></div></div>
  </div>`;
@@ -358,7 +368,7 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  document.querySelectorAll('[data-stop]').forEach(b=>b.classList.toggle('on',b.dataset.stop===s.stop));
  if(opt){const chg1=st.charges?CHG.opt(s.e||0,s.lotSize):0,fs=tick(s.e-s.dir*(R()-chg1)/s.lotSize);
   $('optFit').innerHTML=s.e>0?(s.dir>0?(fs>0?`<div class="help">1 lot uses your full ${inr(R())} at a stop of ₹${px(fs)}${st.charges?' (after charges)':''} · <a data-fs="${fs}">Use this stop</a></div>`:`<div class="help">Even losing the whole premium keeps 1 lot inside your ${inr(R())}.</div>`)+(s.e*s.lotSize>R()?`<div class="warn">One lot’s premium is ${inr(s.e*s.lotSize)}. Without this stop, max loss is the full premium.</div>`:'')
-   :`<div class="help">1 lot uses your full ${inr(R())} at a stop of ₹${px(fs)} · <a data-fs="${fs}">Use this stop</a></div><div class="warn">Selling options has open-ended risk beyond your stop. Consider a hedge in Option Studio.</div>`):''}
+   :`<div class="help">1 lot uses your full ${inr(R())} at a stop of ₹${px(fs)} · <a data-fs="${fs}">Use this stop</a></div><div class="warn">Selling options has open-ended risk beyond your stop. Consider a hedge in <a class="lnk" href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener">Option Studio</a>.</div>`):''}
  renderResult(c);renderHealth(c);drawPlan(c);
  $('foot').textContent=`Educational calculator for risk planning only — not a recommendation to buy or sell. Charges are estimates for NSE ${seg==='equity'?(s.dir<0?'equity intraday':'equity delivery'):seg}. Springpad Wealth Solutions Pvt Ltd · SEBI Registered Research Analyst INH000022950.`}
 
@@ -392,7 +402,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  c.warns.filter(w=>!/^Risk budget is below/.test(w)||c.q>0).forEach(w=>msgs.push(['w',w]));
  if(c.terr)msgs.push(['e',c.terr]);
  if(c.intra&&c.q>0)msgs.push(['i',`Intraday short at ${st.lev}× leverage. P&L is on the full ${inr(c.q*s.e)} position. A gap can fill beyond your stop, and the broker squares off before the close.`]);
- if(c.optShort&&c.q>0)msgs.push(['i','Selling options has open-ended risk. A gap can jump past your stop. Consider a hedge in Option Studio.']);
+ if(c.optShort&&c.q>0)msgs.push(['i','Selling options has open-ended risk. A gap can jump past your stop. Consider a hedge in <a class="lnk" href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener">Option Studio</a>.']);
  const lvl=fut&&c.q>0?`<div class="lvl ${c.fut.level}"><b>${c.fut.level==='ok'?`Within your ${rp.toFixed(2).replace(/\.?0+$/,'')}%`:c.fut.level==='el'?`Above your ${rp.toFixed(2).replace(/\.?0+$/,'')}%`:'High risk'}</b>One stop-out costs ${c.fut.lp.toFixed(2)}% of capital.${c.fut.level==='ok'?'':c.fut.level==='el'?' Step down a lot to stay inside your rule.':' Most traders keep it at 2% or less.'}</div>`:'';
  $('result').innerHTML=`<div class="ql">${lblQ} <span class="info" title="The smaller of what your risk allows and what your max allocation allows.">i</span></div>
   <div class="qv">${qtxt}</div>${why?`<div class="qs">${why}</div>`:''}${minLine}
@@ -416,14 +426,19 @@ function lotTable(c){const n=Math.max(c.auto+2,3),lim=st.cap*st.alloc/100;let ro
  return `<details class="cdet" style="margin-top:12px"><summary><span>Compare lot sizes</span><span class="chev">▾</span></summary><table class="ltab"><tr><th>Lots</th><th>Loss at SL</th><th>${st.seg==='futures'||c.optShort?'Margin':'Premium'}</th><th>Status</th></tr>${rows}</table></details>`}
 
 function renderHealth(c){const s=S(),fut=st.seg==='futures',opt=st.seg==='options';
- if(c.empty||c.errors.length||!c.q){$('health').innerHTML=`<div class="ct" style="margin-bottom:6px">♡ Trade health</div><div class="help">Fills in once the trade is sized.</div>`;return}
+ const head=sum=>`<div class="hh"><div class="ct"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Trade health</div><span class="hsum">${sum}</span></div>`;
+ if(c.empty||c.errors.length||!c.q){$('health').innerHTML=head('')+`<div class="help">Fills in once the trade is sized: break-even win rate, stop vs volatility and charges.</div>`;return}
  const g=atrNow(),vx=g?c.dist/g:null,vtag=vx==null?(c.dist/s.e>.5?'wide':c.dist/s.e<.2?'tight':'normal'):vx<1?'tight':vx<=2?'normal':'wide';
- const be=Math.ceil(100/(1+c.rrNet)),rows=[];
- if(!c.terr&&!c.tnone)rows.push([`Break-even win rate @${c.rr.toFixed(1)}R, after charges`,`${be}%`]);
- rows.push(['Stop vs volatility',vx==null?`${(c.dist/s.e*100).toFixed(0)}% of premium · ${vtag}`:`${vx.toFixed(2)}× ATR · ${vtag}`]);
- rows.push(['Est. round-trip charges',inr(c.q*c.chg)+(st.charges?'':' · not in risk')]);
- if(fut&&c.fut){rows.push(['Minimum capital (1 lot)',lakh(c.need1)]);rows.push([`Ideal capital at your ${(c.risk/st.cap*100).toFixed(2).replace(/\.?0+$/,'')}%`,lakh(c.fut.ideal)])}
- $('health').innerHTML=`<div class="ct" style="margin-bottom:4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Trade health</div>${rows.map(r=>`<div class="hl"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}`}
+ const cells=[];
+ if(!c.terr&&!c.tnone){const be=Math.ceil(100/(1+c.rrNet));
+   cells.push([be<=40?'g':be<=55?'a':'r','Break-even win rate',`${be}%`,(be<=40?`<b>Good</b> · win 1 in ${Math.max(2,Math.round(100/be))}`:be<=55?`<b>OK</b> · needs a solid hit rate`:`<b>Hard</b> · raise the target`)+` at ${c.rr.toFixed(1)}R, after charges`,''])}
+ else cells.push(['n','Break-even win rate','—','Set a target to see it',''] );
+ cells.push([vtag==='normal'?'g':'a','Stop vs volatility',vx==null?`${(c.dist/s.e*100).toFixed(0)}% of premium`:`${vx.toFixed(2)}× ATR`,vtag==='normal'?'<b>Normal</b> · room for usual swings':vtag==='tight'?'<b>Tight</b> · normal noise may hit it':'<b>Wide</b> · fine, size is smaller','']);
+ const ch=c.q*c.chg,cp=c.loss>0?ch/c.loss*100:0;
+ cells.push([!st.charges?'n':cp<5?'g':cp<15?'a':'r','Round-trip charges',inr(ch),!st.charges?'Not counted in your risk':`<b>${cp<5?'Low':cp<15?'OK':'High'}</b> · ${cp.toFixed(1)}% of max loss`,'']);
+ if(fut&&c.fut){const ok=st.cap>=c.fut.ideal;cells.push([ok?'g':st.cap>=c.need1?'a':'r','Capital for this contract',lakh(c.need1),ok?`<b>Enough</b> · ideal at your ${(c.risk/st.cap*100).toFixed(2).replace(/\.?0+$/,'')}% is ${lakh(c.fut.ideal)}`:`<b>Below ideal</b> · ${lakh(c.fut.ideal)} keeps 1 lot inside your rule`,''])}
+ const scored=cells.filter(x=>x[0]!=='n'),good=scored.filter(x=>x[0]==='g').length;
+ $('health').innerHTML=head(!scored.length?'':good===scored.length?'All checks look good':`${good} of ${scored.length} look good`)+`<div class="hg">${cells.map(([k,l,v,sub,ex])=>`<div class="hc ${k}"><div class="hk">${l}${ex?' <span style="opacity:.8">'+ex+'</span>':''}</div><div class="hv">${v}</div><div class="hs">${sub}</div></div>`).join('')}</div>`}
 
 /* ===================== trade plan chart (replaces the list; drag stop/target) ===================== */
 let PH=300;const PAD=20;
