@@ -51,7 +51,8 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .pill.on{background:var(--fg2);border-color:var(--fg2);color:#fafafa}
 .chip{height:24px;border:1px solid var(--bd);background:#fff;border-radius:999px;padding:0 8px;font:500 11px var(--font);cursor:pointer;color:var(--fg)}
 .chip.on{background:var(--fg2);border-color:var(--fg2);color:#fafafa}
-.mini{display:inline-flex;background:var(--sec);border-radius:6px;padding:2px}
+.mini{display:inline-flex;background:var(--sec);border-radius:6px;padding:2px;margin:-5px 0}
+.opt{font:400 12px/14px var(--font);color:var(--muted)}
 .mini button{border:0;background:transparent;font:500 11px/14px var(--font);padding:2px 8px;border-radius:4px;cursor:pointer;color:var(--muted)}.mini button.on{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .step{display:flex;gap:6px}.step button{width:36px;height:36px;border:1px solid var(--bd);border-radius:6px;background:#fff;font-size:16px;cursor:pointer;color:var(--fg)}
 .step button:disabled{opacity:.4;cursor:default}.step .inp{text-align:center}
@@ -299,10 +300,10 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
   <div class="tsplit"><div class="tin">
    <div><div class="lbl">Entry price</div><input class="inp" id="e" inputmode="decimal"><div class="dist" id="eCap"></div></div>
    <div><div class="lbl">Stop loss</div><input class="inp" id="s" inputmode="decimal"><div class="dist" id="sCap"></div></div>
-   <div><div class="lbl">Target</div><input class="inp" id="t" inputmode="decimal"><div class="dist" id="tCap"></div></div>
-   <div class="trow" style="margin-top:0">Target at ${[1,2,3].map(r=>`<button class="chip ${s.tgt===r?'on':''}" data-tgt="${r}">${r}R</button>`).join('')}</div>
+   <div><div class="lbl">Target<span class="opt">Optional</span></div><input class="inp" id="t" inputmode="decimal"><div class="dist" id="tCap"></div></div>
+   <div class="trow" style="margin-top:0">Target at ${[1,2,3].map(r=>`<button class="chip ${s.tgt===r?'on':''}" data-tgt="${r}">${r}R</button>`).join('')}<button class="chip ${s.tgt==null?'on':''}" data-tgt="c">Custom</button></div>
    <div id="optFit"></div><div class="help" id="atrMsg" style="margin:0"></div></div>
-   <div class="tplan"><div class="tph"><span>Trade plan</span><span>Drag the stop or target line</span></div><div class="plan" id="plan"></div></div></div>
+   <div class="tplan"><div class="tph"><span>Trade plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div></div></div>
  </div>`;
  syncInputs(true);update()}
 
@@ -346,8 +347,8 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  $('t').classList.toggle('bad',!!c.terr);
  if(c.dist>0&&!c.errors.length){const pct=c.dist/s.e*100;$('sCap').innerHTML=`<b>${s.dir>0?'−':'+'}${px(c.dist)} pts</b> · ${opt?pct.toFixed(0)+'% of premium':pct.toFixed(2)+'%'}${g?' · '+(c.dist/g).toFixed(2)+'× ATR':''}`}
  else{const se=c.errors?.find(m=>/^Stop-loss/.test(m));$('sCap').innerHTML=se?`<span class="dn">${se}</span>`:''}
- $('tCap').innerHTML=c.dist>0&&!c.terr&&!c.tnone?`<b>${s.dir>0?'+':'−'}${px(c.tdist)} pts</b> · ${opt?(c.tdist/s.e*100).toFixed(0)+'% of premium':(c.tdist/s.e*100).toFixed(2)+'%'} · ${c.rr.toFixed(1)}R`:c.terr?`<span class="dn">${c.terr}</span>`:c.tnone&&c.dist>0?'Optional · pick 1R, 2R or 3R':'';
- document.querySelectorAll('[data-tgt]').forEach(b=>b.classList.toggle('on',+b.dataset.tgt===s.tgt));
+ $('tCap').innerHTML=c.dist>0&&!c.terr&&!c.tnone?`<b>${s.dir>0?'+':'−'}${px(c.tdist)} pts</b> · ${opt?(c.tdist/s.e*100).toFixed(0)+'% of premium':(c.tdist/s.e*100).toFixed(2)+'%'} · ${c.rr.toFixed(1)}R`:c.terr?`<span class="dn">${c.terr}</span>`:c.tnone&&c.dist>0?'No target · sizing still works. Pick 1R–3R or type your own.':'';
+ document.querySelectorAll('[data-tgt]').forEach(b=>b.classList.toggle('on',b.dataset.tgt==='c'?s.tgt==null:+b.dataset.tgt===s.tgt));
  document.querySelectorAll('[data-stop]').forEach(b=>b.classList.toggle('on',b.dataset.stop===s.stop));
  if(opt){const chg1=st.charges?CHG.opt(s.e||0,s.lotSize):0,fs=tick(s.e-s.dir*(R()-chg1)/s.lotSize);
   $('optFit').innerHTML=s.e>0?(s.dir>0?(fs>0?`<div class="help">1 lot uses your full ${inr(R())} at a stop of ₹${px(fs)}${st.charges?' (after charges)':''} · <a data-fs="${fs}">Use this stop</a></div>`:`<div class="help">Even losing the whole premium keeps 1 lot inside your ${inr(R())}.</div>`)+(s.e*s.lotSize>R()?`<div class="warn">One lot’s premium is ${inr(s.e*s.lotSize)}. Without this stop, max loss is the full premium.</div>`:'')
@@ -390,7 +391,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
   <div class="tiles">
    <div class="tile"><div class="l">${fut||c.optShort?'Margin':opt?'Premium paid':'Capital deployed'}</div><div class="v">${inr(c.need)}</div><div class="s">${needPct.toFixed(1)}% of capital</div></div>
    <div class="tile"><div class="l">Max loss at SL <span class="info" title="${inr(c.q*c.dist*c.lot)} price + ${inr(c.charges)} charges">i</span></div><div class="v red">${inr(c.loss)}</div><div class="s">${lossPct.toFixed(2)}% of capital</div></div>
-   <div class="tile"><div class="l">Reward at target</div><div class="v grn">${noT||!c.q?'—':'+'+inr(c.reward-c.charges)}</div><div class="s">${noT?'Set a target':'after charges'}</div></div>
+   <div class="tile"><div class="l">Reward at target</div><div class="v ${noT||!c.q||c.reward-c.charges>=0?'grn':'red'}">${noT||!c.q?'—':(c.reward-c.charges>=0?'+'+inr(c.reward-c.charges):inr(c.reward-c.charges))}</div><div class="s">${noT?'Set a target':'after charges'}</div></div>
    <div class="tile"><div class="l">Risk : reward</div><div class="v">${noT?'—':'1 : '+c.rr.toFixed(1)}</div><div class="s">${noT?'':'1 : '+c.rrNet.toFixed(1)+' after charges'}</div></div>
    ${fut&&c.q>0?`<div class="tile" style="grid-column:1/-1"><div class="l">Leverage <span class="info" title="Notional ${inr(c.fut.notional)} ÷ margin ${inr(c.need)}">i</span></div><div class="v">${c.fut.lev.toFixed(1)}×</div><div class="s">A 1% price move is about ${c.fut.lev.toFixed(1)}% on your margin.</div></div>`:''}</div>
   ${lvl}
@@ -432,7 +433,7 @@ function drawPlan(c){const P=$('plan');if(!P)return;const s=S();if(!st.frozen)PH
  let h=(yT!=null?z(yE,yT,'rgba(22,163,74,.06)'):'')+z(yE,yS,'rgba(220,38,38,.06)');
  [1,2,3].forEach(k=>{const p=s.e+d*k*c.dist;if(st.seg==='options'&&p<=0){zeroNote=true;return}if(yT!=null&&Math.abs(yOf(p,sc)-yT)<14)return;h+=lv('r'+k,yOf(p,sc),'#d4d4d4',k+'R',p,'+'+inr(q*k*c.dist*lot),'r')});
  if(yT!=null)h+=lv('t',yT,'var(--green)',`Target · ${c.rr.toFixed(1)}R`,s.t,'+'+inr(c.reward),'',true);
- h+=lv('e',yE,'var(--fg2)',`Entry · ${isLot()?q+' lot'+(q===1?'':'s'):q.toLocaleString('en-IN')+' sh'}`,s.e,'','',false);
+ h+=lv('e',yE,'var(--fg2)',`Entry · ${isLot()?q+' lot'+(q===1?'':'s'):q.toLocaleString('en-IN')+' sh'}`,s.e,'','',true);
  h+=lv('s',yS,'var(--red)','Stop',s.s,inr(-c.loss),'',true);
  if(zeroNote)h+=`<div class="help" style="position:absolute;left:0;bottom:-4px;background:#fff">A premium cannot fall below ₹0, so some R levels are out of reach. Max gain on this short is the premium received, ${inr(q*s.e*lot)}.</div>`;
  P.innerHTML=h}
@@ -463,6 +464,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
  if(D.qr){st.riskMode='pct';st.riskPct=+D.qr;S().lots=null;buildLeft();return}
  if(D.rm){if(D.rm!==st.riskMode){const r=R();st.riskMode=D.rm;st.riskRs=Math.round(r);st.riskPct=+(r/st.cap*100).toFixed(2);buildLeft()}return}
  if(D.stop){s.stop=D.stop;applyStop();syncInputs(true);update();return}
+ if(D.tgt==='c'){s.tgt=null;update();const t=$('t');t.focus();t.select();return}
  if(D.tgt){s.tgt=+D.tgt;applyTarget();syncInputs(true);update();return}
  if(D.fs!==undefined){s.stop='manual';s.s=+D.fs;applyTarget();syncInputs(true);update();return}
  if(D.live!==undefined){s.e=ltp();applyStop();syncInputs(true);update();return}
@@ -496,7 +498,8 @@ document.addEventListener('focusin',ev=>{if(ev.target.id==='q'){ev.target.select
 /* dragging */
 document.addEventListener('pointerdown',ev=>{const lv=ev.target.closest('.lv.drag');if(!lv)return;st.drag=lv.dataset.lv;st.frozen=scale(calc());ev.preventDefault();update()});
 window.addEventListener('pointermove',ev=>{if(!st.drag)return;const s=S(),r=$('plan').getBoundingClientRect();let p=tick(pOf(ev.clientY-r.top,st.frozen));const d=s.dir,gap=s.e*.0005;
- if(st.drag==='s'){p=d>0?Math.min(p,s.e-gap):Math.max(p,s.e+gap);if(p<=0)p=.05;s.s=p;s.stop='manual';if(s.tgt)applyTarget()}else{p=d>0?Math.max(p,s.e+gap):Math.min(p,s.e-gap);s.t=p;s.tgt=null}
+ if(st.drag==='e'){if(p<=0)p=.05;if(s.stop==='manual'&&s.s!=null)p=d>0?Math.max(p,s.s+gap):Math.min(p,s.s-gap);if(s.tgt==null&&s.t!=null)p=d>0?Math.min(p,s.t-gap):Math.max(p,s.t+gap);s.e=p;if(s.stop!=='manual'){const v=presetStop(s.stop);if(v>0)s.s=v}applyTarget()}
+ else if(st.drag==='s'){p=d>0?Math.min(p,s.e-gap):Math.max(p,s.e+gap);if(p<=0)p=.05;s.s=p;s.stop='manual';if(s.tgt)applyTarget()}else{p=d>0?Math.max(p,s.e+gap):Math.min(p,s.e-gap);s.t=p;s.tgt=null}
  update()});
 window.addEventListener('pointerup',()=>{if(!st.drag)return;st.drag=null;st.frozen=null;update()});
 

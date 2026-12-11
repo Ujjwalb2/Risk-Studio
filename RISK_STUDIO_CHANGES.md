@@ -22,7 +22,11 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **Target input** added in the Trade card (Entry | Stop loss | Target). The read-only "SL distance" box is replaced by captions under each field:
   - Stop: `−60.60 pts · 2.28% · 0.76× ATR` (options: `% of premium`)
   - Target: `+121.20 pts · 4.56% · 2.0R`
-- **Target at 1R / 2R / 3R** chips set the target; typing or dragging a target clears the chip.
+- **Target is optional** ("Optional" tag on the label). Blank target: sizing still works; reward, R:R and break-even show "—".
+- **Target at 1R / 2R / 3R / Custom** chips. Custom focuses the target box for your own price; typing or dragging a target selects Custom.
+- **Drag entry, stop or target** on the chart. Dragging entry with a preset stop (ATR, swing, %) moves the stop and an R target with it, the same as typing the entry. With a manual stop, entry can't cross the stop (or a custom target).
+- **% / ₹ toggle sits inside the label row** so the Risk per trade and Max allocation labels line up.
+- **Reward at target can be negative after charges** (very tight stop): it shows as red −₹, never "+−₹".
 - **Trade plan becomes a chart inside the Trade card, beside the inputs** (inputs stacked on the left, chart on the right; the separate Trade plan card goes away). It has the same rows as today's list (3R, 2R, 1R, Entry, Stop), drawn to scale. **Stop and target lines can be dragged**, and everything recalculates. Remove the "CMP ₹0" row.
 - **Losses to −10%** moves from Trade health to the helper under Risk per trade: `= ₹10,000 at risk · 11 losses in a row = −10%`.
 - **"Book 50% at 1R, trail rest"** row is removed: today it is only a label shown when 1R·2R·3R is picked, and it changes no numbers.
