@@ -31,6 +31,7 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **Losses to −10%** moves from Trade health to the helper under Risk per trade: `= ₹10,000 at risk · 11 losses in a row = −10%`.
 - **"Book 50% at 1R, trail rest"** row is removed: today it is only a label shown when 1R·2R·3R is picked, and it changes no numbers.
 - **Reward at target** and **Risk : reward** tiles are added to the result card.
+- **Risk vs allocation line** under the quantity: two small boxes, "Risk allows N" (risk ÷ risk per lot/share) and "Allocation allows N" (max allocation ÷ capital per lot/share). The smaller is outlined and marked ✓ Used; when they are equal both are outlined. This replaces the "Limited by …" sentence. The "You chose N · your rules allow M" and 0-quantity sentences stay.
 - **Futures:** Leverage tile in the result card. Minimum capital and ideal capital in Trade health.
 - **Options:** the instrument chip shows `NIFTY 25,900 CE · 15 Dec · Premium ₹153.05 · Spot ₹25,860` (today it shows the premium as "NIFTY LTP"). The contract breakdown is folded into one summary line (moneyness, IV, delta, breakeven) that opens to the full grid.
 - **Compare lot sizes** (F&O, folded by default): loss at SL, margin/premium and status (Fits / Over risk / Over alloc.) for 1 to max+2 lots.

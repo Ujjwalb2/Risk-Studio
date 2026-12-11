@@ -89,6 +89,12 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .tile{background:#fafafa;border-radius:8px;padding:10px 12px}.tile .l{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .tile .v{font:700 18px/1.4 var(--font);margin-top:2px}.tile .s{font-size:12px;color:var(--muted)}
+.mn{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:6px;margin:10px 0 2px}
+.mn .c{border:1px solid var(--bd);border-radius:8px;padding:7px 10px;color:var(--muted);font:400 11px/15px var(--font)}
+.mn .c b{display:block;font:600 15px/22px var(--font);color:var(--muted)}
+.mn .c.use{border-color:var(--fg2);color:var(--fg)}.mn .c.use b{color:var(--fg)}
+.mn .mh{display:flex;justify-content:space-between;gap:4px;white-space:nowrap}.mn .mu{font-weight:600;color:var(--fg)}.mn .mf{font-size:10.5px;white-space:nowrap}
+.mn .o{align-self:center;font:500 11px var(--font);color:var(--muted)}
 .v.red{color:var(--red)}.v.grn{color:var(--green)}
 .alloc{margin-top:14px}.alloc .h{display:flex;justify-content:space-between;font-size:12px}.alloc .h b{font-weight:600}
 .bar{position:relative;height:8px;border-radius:999px;background:var(--sec);margin:8px 0 6px;overflow:visible}
@@ -373,7 +379,9 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  const qtxt=lotW?`${c.q} lot${c.q===1?'':'s'} <span style="font:500 16px var(--font);color:var(--muted)">(${c.q*c.lot})</span>`:`${c.q.toLocaleString('en-IN')} shares`;
  let why;if(c.q===0)why=c.qr===0?`1 ${lotW?'lot':'share'} risks ${inr(c.perUnit)}, above your ${inr(c.risk)}.`:`1 ${lotW?'lot':'share'} needs ${inr(c.need1)}, above your ${st.alloc}% allocation (${inr(st.cap*st.alloc/100)}).`;
  else if(lotW&&s.lots!=null&&s.lots!==c.auto)why=`You chose ${c.q} · your rules allow <b>${c.auto}</b>`;
- else why=c.qr===c.qc?`Your risk and max allocation both allow <b>${c.qr.toLocaleString('en-IN')}</b>`:c.limit==='alloc'?`Limited by max allocation · your risk alone allows <b>${c.qr.toLocaleString('en-IN')}</b>`:`Limited by your risk · allocation allows <b>${c.qc.toLocaleString('en-IN')}</b>`;
+ else why='';const unit=lotW?'lot':'share',pu=n=>`${n.toLocaleString('en-IN')} ${unit}${n===1?'':'s'}`,both=c.qr===c.qc;
+ const minLine=`<div class="mn"><div class="c ${c.qr<=c.qc?'use':''}"><div class="mh"><span>Risk allows</span>${c.qr<=c.qc&&!both?'<span class="mu">✓ Used</span>':''}</div><b>${pu(Math.max(0,c.qr))}</b><div class="mf">${inr(c.risk)} ÷ ${inr(c.perUnit)} per ${unit}</div></div><div class="o">vs</div><div class="c ${c.qc<=c.qr?'use':''}"><div class="mh"><span>Allocation allows</span>${c.qc<=c.qr&&!both?'<span class="mu">✓ Used</span>':''}</div><b>${pu(Math.max(0,c.qc))}</b><div class="mf">${inr(st.cap*st.alloc/100)} ÷ ${inr(c.need1)} per ${unit}</div></div></div>`;
+ if(false)why=c.qr===c.qc?`Your risk and max allocation both allow <b>${c.qr.toLocaleString('en-IN')}</b>`:c.limit==='alloc'?`Limited by max allocation · your risk alone allows <b>${c.qr.toLocaleString('en-IN')}</b>`:`Limited by your risk · allocation allows <b>${c.qc.toLocaleString('en-IN')}</b>`;
  const lim=st.cap*st.alloc/100,needPct=c.need/st.cap*100,lossPct=c.loss/st.cap*100,rp=c.risk/st.cap*100,noT=c.terr||c.tnone;
  const msgs=[];
  if(c.q===0)msgs.push(['e',c.qr===0?`<b>Too risky for your rule.</b> Widen your risk, move the stop closer${lotW?' or pick a smaller contract':''}.`:`<b>Not enough allocation.</b> Raise max allocation or add capital.`]);
@@ -387,7 +395,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  if(c.optShort&&c.q>0)msgs.push(['i','Selling options has open-ended risk. A gap can jump past your stop. Consider a hedge in Option Studio.']);
  const lvl=fut&&c.q>0?`<div class="lvl ${c.fut.level}"><b>${c.fut.level==='ok'?`Within your ${rp.toFixed(2).replace(/\.?0+$/,'')}%`:c.fut.level==='el'?`Above your ${rp.toFixed(2).replace(/\.?0+$/,'')}%`:'High risk'}</b>One stop-out costs ${c.fut.lp.toFixed(2)}% of capital.${c.fut.level==='ok'?'':c.fut.level==='el'?' Step down a lot to stay inside your rule.':' Most traders keep it at 2% or less.'}</div>`:'';
  $('result').innerHTML=`<div class="ql">${lblQ} <span class="info" title="The smaller of what your risk allows and what your max allocation allows.">i</span></div>
-  <div class="qv">${qtxt}</div><div class="qs">${why}</div>
+  <div class="qv">${qtxt}</div>${why?`<div class="qs">${why}</div>`:''}${minLine}
   <div class="tiles">
    <div class="tile"><div class="l">${fut||c.optShort?'Margin':opt?'Premium paid':'Capital deployed'}</div><div class="v">${inr(c.need)}</div><div class="s">${needPct.toFixed(1)}% of capital</div></div>
    <div class="tile"><div class="l">Max loss at SL <span class="info" title="${inr(c.q*c.dist*c.lot)} price + ${inr(c.charges)} charges">i</span></div><div class="v red">${inr(c.loss)}</div><div class="s">${lossPct.toFixed(2)}% of capital</div></div>
