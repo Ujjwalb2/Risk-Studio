@@ -232,9 +232,9 @@ function presetStop(k){const s=S(),e=s.e,d=s.dir,a=atrNow(),i=s.inst;
  if(['atr1','atr15','atr05'].includes(k)&&!(a>0))return null;if(k==='swing'&&!(d>0?i.swL:i.swH))return null;
  switch(k){case'atr1':return tick(e-d*a);case'atr15':return tick(e-d*a*1.5);case'atr05':return tick(e-d*a*.5);
   case'swing':return d>0?i.swL:i.swH;case'pct':return tick(e*(1-d*(st.seg==='equity'?.02:.005)));
-  case'p25':return tick(e*(1-d*.25));case'p33':return tick(e*(1-d/3));case'p50':return tick(e*(1-d*.5))}return s.s}
+  case'upct':return s.sPct>0?tick(e*(1-d*s.sPct/100)):null;case'p25':return tick(e*(1-d*.25));case'p33':return tick(e*(1-d/3));case'p50':return tick(e*(1-d*.5))}return s.s}
 function applyStop(){const s=S();if(s.stop!=='manual'&&s.e>0){const v=presetStop(s.stop);if(v>0)s.s=v;else s.stop='manual'}applyTarget()}
-function applyTarget(){const s=S();if(s.tgt&&s.e>0&&s.s!=null){const dist=(s.e-s.s)*s.dir;if(dist>0)s.t=tick(s.e+s.dir*s.tgt*dist)}}
+function applyTarget(){const s=S();if(s.tgt==='p'){if(s.e>0&&s.tPct>0)s.t=tick(s.e+s.dir*s.e*s.tPct/100);return}if(s.tgt&&s.e>0&&s.s!=null){const dist=(s.e-s.s)*s.dir;if(dist>0)s.t=tick(s.e+s.dir*s.tgt*dist)}}
 
 /* ===================== core sizing ===================== */
 function calc(){const s=S(),seg=st.seg,d=s.dir,e=s.e,lotW=isLot(),lot=lotW?s.lotSize:1,risk=R(),fut=seg==='futures',opt=seg==='options';
@@ -314,16 +314,16 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
  <div class="card"><div class="ch"><div class="ct"><span class="num">3</span>Trade</div></div>
   <div class="tsplit"><div class="tin">
    <div><div class="lbl">Entry price</div><input class="inp" id="e" inputmode="decimal"><div class="dist" id="eCap"></div></div>
-   <div><div class="lbl">Stop loss</div><input class="inp" id="s" inputmode="decimal"><div class="dist" id="sCap"></div></div>
+   <div><div class="lbl">Stop loss<span class="mini"><button data-sm="px" class="${(s.sm||'px')==='px'?'on':''}">₹</button><button data-sm="pct" class="${s.sm==='pct'?'on':''}">%</button></span></div><input class="inp" id="s" inputmode="decimal" placeholder="${s.sm==='pct'?(st.seg==='options'?'% of premium':'% from entry'):'Price'}"><div class="dist" id="sCap"></div></div>
    <div class="trow wrap" style="margin-top:-4px"><span class="tl">Stop at</span><span class="tc">${(()=>{const a=presets();return [...a.slice(1),a[0]]})().map(([k,l,dis])=>`<button class="chip ${s.stop===k?'on':''}" data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</span></div>
-   <div><div class="lbl">Target<span class="opt">Optional</span></div><input class="inp" id="t" inputmode="decimal"><div class="dist" id="tCap"></div></div>
-   <div class="trow wrap" style="margin-top:-4px"><span class="tl">Target at</span><span class="tc">${[1,2,3].map(r=>`<button class="chip ${s.tgt===r?'on':''}" data-tgt="${r}">${r}R</button>`).join('')}<button class="chip ${s.tgt==null?'on':''}" data-tgt="c">Custom</button></span></div>
+   <div><div class="lbl"><span>Target <span class="opt" style="margin-left:4px">Optional</span></span><span class="mini"><button data-tm="px" class="${(s.tm||'px')==='px'?'on':''}">₹</button><button data-tm="pct" class="${s.tm==='pct'?'on':''}">%</button></span></div><input class="inp" id="t" inputmode="decimal" placeholder="${s.tm==='pct'?(st.seg==='options'?'% of premium':'% from entry'):'Price'}"><div class="dist" id="tCap"></div></div>
+   <div class="trow wrap" style="margin-top:-4px"><span class="tl">Target at</span><span class="tc">${[1,2,3].map(r=>`<button class="chip ${s.tgt===r?'on':''}" data-tgt="${r}">${r}R</button>`).join('')}<button class="chip ${s.tgt==null||s.tgt==='p'?'on':''}" data-tgt="c">Custom</button></span></div>
    <div id="optFit"></div><div class="help" id="atrMsg" style="margin:0"></div></div>
    <div class="tplan"><div class="tph"><span>Trade plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div></div></div>
  </div>`;
  syncInputs(true);update()}
 
-function syncInputs(force){const s=S();[['e',s.e],['s',s.s],['t',s.t]].forEach(([k,v])=>{const el=$(k);if(el&&(force||document.activeElement!==el))el.value=v==null||v===''?'':(+v).toFixed(2)});
+function syncInputs(force){const s=S(),pc=v=>s.e>0&&v!=null?+(Math.abs(v-s.e)/s.e*100).toFixed(2):null;[['e',s.e],['s',s.sm==='pct'?(s.stop==='upct'?s.sPct:pc(s.s)):s.s],['t',s.tm==='pct'?(s.tgt==='p'?s.tPct:pc(s.t)):s.t]].forEach(([k,v])=>{const el=$(k);if(el&&(force||document.activeElement!==el))el.value=v==null||v===''?'':(+v).toFixed(2)});
  const c=$('cap');if(force||document.activeElement!==c)c.value=st.cap>0?st.cap.toLocaleString('en-IN'):''}
 
 /* ===================== render everything that depends on the numbers ===================== */
@@ -361,10 +361,10 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  const g=atrNow();
  $('eCap').innerHTML=SIM.noPrice?'<span class="dn">Live price unavailable. Type the entry.</span>':!i?'':s.e?(Math.abs(s.e-L)>1e-6?`Live ${opt?'premium':'price'} ₹${px(L)} · <a class="lnk" data-live>use</a>`:`Live ${opt?'premium':'price'}`):'';
  $('t').classList.toggle('bad',!!c.terr);
- if(c.dist>0&&!c.errors.length){const pct=c.dist/s.e*100;$('sCap').innerHTML=`<b>${s.dir>0?'−':'+'}${px(c.dist)} pts</b> · ${opt?pct.toFixed(0)+'% of premium':pct.toFixed(2)+'%'}${g?' · '+(c.dist/g).toFixed(2)+'× ATR':''}`}
+ if(c.dist>0&&!c.errors.length){const pct=c.dist/s.e*100;$('sCap').innerHTML=`${s.sm==='pct'?'<b>= ₹'+px(s.s)+'</b> · ':''}<b>${s.dir>0?'−':'+'}${px(c.dist)} pts</b>${s.sm==='pct'?'':' · '+(opt?pct.toFixed(0)+'% of premium':pct.toFixed(2)+'%')}${g?' · '+(c.dist/g).toFixed(2)+'× ATR':''}`}
  else{const se=c.errors?.find(m=>/^Stop-loss/.test(m));$('sCap').innerHTML=se?`<span class="dn">${se}</span>`:''}
- $('tCap').innerHTML=c.dist>0&&!c.terr&&!c.tnone?`<b>${s.dir>0?'+':'−'}${px(c.tdist)} pts</b> · ${opt?(c.tdist/s.e*100).toFixed(0)+'% of premium':(c.tdist/s.e*100).toFixed(2)+'%'} · ${c.rr.toFixed(1)}R`:c.terr?`<span class="dn">${c.terr}</span>`:c.tnone&&c.dist>0?'No target · sizing still works. Pick 1R–3R or type your own.':'';
- document.querySelectorAll('[data-tgt]').forEach(b=>b.classList.toggle('on',b.dataset.tgt==='c'?s.tgt==null:+b.dataset.tgt===s.tgt));
+ $('tCap').innerHTML=c.dist>0&&!c.terr&&!c.tnone?`${s.tm==='pct'?'<b>= ₹'+px(s.t)+'</b> · ':''}<b>${s.dir>0?'+':'−'}${px(c.tdist)} pts</b>${s.tm==='pct'?'':' · '+(opt?(c.tdist/s.e*100).toFixed(0)+'% of premium':(c.tdist/s.e*100).toFixed(2)+'%')} · ${c.rr.toFixed(1)}R`:c.terr?`<span class="dn">${c.terr}</span>`:c.tnone&&c.dist>0?'No target · sizing still works. Pick 1R–3R or type your own.':'';
+ document.querySelectorAll('[data-tgt]').forEach(b=>b.classList.toggle('on',b.dataset.tgt==='c'?(s.tgt==null||s.tgt==='p'):+b.dataset.tgt===s.tgt));
  document.querySelectorAll('[data-stop]').forEach(b=>b.classList.toggle('on',b.dataset.stop===s.stop));
  if(opt){const chg1=st.charges?CHG.opt(s.e||0,s.lotSize):0,fs=tick(s.e-s.dir*(R()-chg1)/s.lotSize);
   $('optFit').innerHTML=s.e>0?(s.dir>0?(fs>0?`<div class="help">1 lot uses your full ${inr(R())} at a stop of ₹${px(fs)}${st.charges?' (after charges)':''} · <a data-fs="${fs}">Use this stop</a></div>`:`<div class="help">Even losing the whole premium keeps 1 lot inside your ${inr(R())}.</div>`)+(s.e*s.lotSize>R()?`<div class="warn">One lot’s premium is ${inr(s.e*s.lotSize)}. Without this stop, max loss is the full premium.</div>`:'')
@@ -485,6 +485,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
  if(D.dir){const nd=+D.dir;if(nd!==s.dir){s.dir=nd;s.lots=null;if(s.stop==='manual'){s.s=tick(s.e-(s.s-s.e))}applyStop();buildLeft()}return}
  if(D.right){s.right=D.right;s.e=tick(optQuote().p);s.lots=null;applyStop();buildLeft();return}
  if(D.qr){st.riskMode='pct';st.riskPct=+D.qr;S().lots=null;buildLeft();return}
+ if(D.sm||D.tm){if(D.sm)s.sm=D.sm;else s.tm=D.tm;buildLeft();return}
  if(D.rm){if(D.rm!==st.riskMode){const r=R();st.riskMode=D.rm;st.riskRs=Math.round(r);st.riskPct=+(r/st.cap*100).toFixed(2);buildLeft()}return}
  if(D.stop){s.stop=D.stop;applyStop();syncInputs(true);update();return}
  if(D.tgt==='c'){s.tgt=null;update();const t=$('t');t.focus();t.select();return}
@@ -507,8 +508,8 @@ document.addEventListener('input',ev=>{const el=ev.target,id=el.id,v=parseFloat(
  if(id==='cap')st.cap=v;else if(id==='alloc')st.alloc=v;else if(id==='lev')st.lev=v;
  else if(id==='risk'){if(st.riskMode==='pct')st.riskPct=v;else st.riskRs=v}
  else if(id==='e'){s.e=isNaN(v)?null:v;if(s.stop!=='manual')s.s=presetStop(s.stop);applyTarget()}
- else if(id==='s'){s.s=isNaN(v)?null:v;s.stop='manual';applyTarget()}
- else if(id==='t'){s.t=isNaN(v)?null:v;s.tgt=null}
+ else if(id==='s'){if(s.sm==='pct'){if(isNaN(v)){s.s=null;s.stop='manual'}else{s.sPct=v;s.stop='upct';s.s=presetStop('upct')}}else{s.s=isNaN(v)?null:v;s.stop='manual'}applyTarget()}
+ else if(id==='t'){if(s.tm==='pct'&&!isNaN(v)){s.tPct=v;s.tgt='p';applyTarget()}else{s.t=isNaN(v)?null:v;s.tgt=null}}
  else if(id==='lots'){s.lots=isNaN(v)?null:v}
  else if(id==='lotSize'){s.lotSize=v;s.lots=null}
  else if(id==='smargin'){s.shortMargin=v}

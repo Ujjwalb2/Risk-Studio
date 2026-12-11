@@ -22,6 +22,7 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **Target input** added in the Trade card (Entry | Stop loss | Target). The read-only "SL distance" box is replaced by captions under each field:
   - Stop: `−60.60 pts · 2.28% · 0.76× ATR` (options: `% of premium`)
   - Target: `+121.20 pts · 4.56% · 2.0R`
+- **₹ / % toggle on Stop loss and Target** (same mini toggle as Risk per trade). In % mode you type the distance from entry (options: % of premium) and the caption shows the price it gives: `= ₹2,590.00 · −80.10 pts · 1.01× ATR`. A typed % stays fixed when entry changes (stop and target move with entry); switching back to ₹ shows the resulting price. The field keeps exactly the % you typed even though the price is rounded to the tick. Stop presets, R chips and dragging still work in either mode; a % target selects Custom.
 - **Stop presets move under the Stop loss field** ("Stop at 1× ATR · 1.5× ATR · Swing low · 2% below · Manual"), the same way "Target at 1R · 2R · 3R · Custom" sits under Target. They leave the Trade card header. Manual goes last, like Custom. Labels shortened ("2% below entry" → "2% below"). The inputs column is 260px so each row wraps to at most two lines.
 - **Target is optional** ("Optional" tag on the label). Blank target: sizing still works; reward, R:R and break-even show "—".
 - **Target at 1R / 2R / 3R / Custom** chips. Custom focuses the target box for your own price; typing or dragging a target selects Custom.
