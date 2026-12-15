@@ -13,7 +13,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 
 ## Kept from our prototype
 - Trade plan chart: 1R / 2R / 3R rows with price, % and profit after charges; drag entry, stop or target.
-- Stop and target presets as tags, not dropdowns. They sit in two full-width rows under Entry / Stop / Target ("Stop at", "Target at"), equal-width tags, one line each. ₹ / % entry on both. Target is optional.
+- Stop and target presets as tags, not dropdowns. Each set sits on the same row as its own field. ₹ / % entry on both. Target is optional.
 - "Risk allows" vs "Allocation allows" with the sums, allocation bar, free capital.
 - Charges switch (always visible), Save journal, lots and margin per lot, compare lot sizes, contract details, Option Studio link.
 - Every empty, error and warning state.
@@ -24,6 +24,14 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - The result card turns amber over the risk rule, and red over the allocation or capital.
 - Copy puts a plain-text plan on the clipboard. Save and Copy are disabled until the trade is valid.
 - Lot size and intraday leverage sit in Advanced Options, which opens by itself if either has an error.
+
+## Keep it uncluttered
+- Entry, Stop and Target are three rows: label, input, presets. Distance in points and % sits under the input.
+- One selected style for presets (soft blue) and one for unit switches (white on grey). No solid black blocks.
+- Result card: "Risk allows" and "Allocation allows" on one line. Hover shows the sum behind each.
+- Max loss, Reward and Risk : Reward share one card, split by thin lines.
+- Chart: name, price and % in fixed columns on the left, profit or loss on the right, and only lines and zones in the plot. The round handle shows what can be dragged; the whole row is draggable.
+- "N losses in a row = -10%" shows when hovering the risk amount.
 
 ## Left out of the designer's UI
 - Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns, the price-axis graph and the ⋮ menu.

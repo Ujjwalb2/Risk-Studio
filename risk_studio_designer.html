@@ -42,11 +42,13 @@ button,select,input{font-family:inherit}
 select.sel{width:100%;height:36px;border:1px solid var(--bd);border-radius:7px;padding:0 28px 0 11px;font:600 13.5px var(--font);color:var(--fg);cursor:pointer;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center}
 .seg{display:flex;align-self:stretch;background:#f1f5f9;border-right:1px solid var(--bd);flex:none}
 .seg button{border:0;background:transparent;font:600 12.5px var(--font);width:46px;color:var(--muted);cursor:pointer}.seg.s button{width:28px;font-size:12px}
-.seg button.on{background:var(--fg2);color:#fff;border-radius:5px;margin:2px}.seg button.on{width:42px}.seg.s button.on{width:24px}
-.chips{display:flex;gap:4px}.chip{height:20px;border:1px solid transparent;background:#f1f5f9;border-radius:5px;padding:0 6px;font:500 11.5px var(--font);cursor:pointer;color:#475569}
+.seg button.on{background:#fff;color:var(--fg);border-radius:5px;margin:3px;width:40px;box-shadow:0 1px 2px rgba(15,23,42,.16)}.seg.s button.on{width:22px}
+.chips{display:flex;gap:4px}.chip{height:20px;border:1px solid transparent;background:transparent;border-radius:5px;padding:0 6px;font:500 11.5px var(--font);cursor:pointer;color:#475569}
 .chip.on{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)}
-.prs{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin-bottom:18px;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.sgr{display:flex;background:#f1f5f9;border-radius:8px;padding:3px;gap:2px;min-width:0}.sgr button{flex:1 1 0;min-width:0;height:26px;border:0;border-radius:6px;background:transparent;font:500 12.5px var(--font);color:#475569;cursor:pointer;padding:0 4px;white-space:nowrap}.sgr button:hover:not(.on):not(:disabled){background:#e2e8f0}.sgr button.on{background:var(--fg2);color:#fff;font-weight:600}.sgr button:disabled{opacity:.4;cursor:not-allowed}
+.lvls{border-top:1px solid var(--bd);margin:0 0 16px;padding-top:6px}
+.lr{display:grid;grid-template-columns:54px 158px minmax(0,1fr);column-gap:12px;align-items:center;padding:8px 0 0}.lr>label{font:600 13.5px/17px var(--font)}.lr>label small{display:block;font:400 11px/13px var(--font);color:var(--muted)}
+.lr .dist{grid-column:2/-1;margin-top:4px}.lr .side{display:flex;align-items:center;gap:8px;min-width:0}.lr .side .dist{margin:0}
+.sgr{display:flex;justify-content:space-between;gap:2px;min-width:0}.sgr button{height:28px;border:0;border-radius:6px;background:transparent;font:500 12.5px var(--font);color:var(--muted);cursor:pointer;padding:0 7px;white-space:nowrap}.sgr.l{justify-content:flex-start;gap:4px}.sgr button:hover:not(.on):not(:disabled){background:#f1f5f9;color:var(--fg)}.sgr button.on{background:var(--blue-bg);color:var(--blue);font-weight:600}.sgr button:disabled{opacity:.4;cursor:not-allowed}
 .chip:disabled{opacity:.45;cursor:not-allowed}.chip:not(.on):not(:disabled):hover{border-color:#94a3b8}
 .ltp{border:0;background:transparent;color:var(--blue);font:600 12px var(--font);cursor:pointer;padding:2px 4px;border-radius:4px}.ltp:hover{background:var(--blue-bg)}
 .help,.dist{font-size:12px;line-height:17px;color:var(--muted);margin-top:5px}.dist{min-height:17px}.dist b,.help b{font-weight:600;color:#334155}
@@ -56,7 +58,7 @@ select.sel{width:100%;height:36px;border:1px solid var(--bd);border-radius:7px;p
 .dirs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
 .dirs button,.cp button{height:34px;border:1px solid var(--bd);border-radius:7px;background:var(--sec);font:600 13px var(--font);color:#475569;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
 .dirs button.on{color:#fff;background:var(--green);border-color:var(--green)}.dirs button.on.sh{background:var(--red);border-color:var(--red)}
-.cp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cp button{height:36px}.cp button.on{background:var(--fg2);border-color:var(--fg2);color:#fff}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cp button{height:36px}.cp button.on{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)}
 .sx{position:relative}.sx .box{overflow:visible}.sx svg.mg{margin-left:12px;flex:none}
 .strip{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap;padding-right:12px;pointer-events:none}.strip b{color:var(--fg);font-weight:600;font-size:13px}.strip i{font:600 10.5px/16px var(--font);background:#f1f5f9;border-radius:4px;padding:1px 6px;color:#475569}
 .dd{position:absolute;left:0;right:0;top:40px;background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.12);z-index:9;overflow:hidden}
@@ -84,12 +86,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .qrow{display:flex;align-items:center;gap:8px;margin-top:4px}.qv{font:700 28px/36px var(--font);letter-spacing:-.6px;color:var(--green);margin-right:4px}.qv small{font:500 15px var(--font);color:var(--muted);letter-spacing:0}.hero.a .qv{color:var(--amber)}.hero.x .qv{color:var(--red)}.hero.n .qv{color:var(--muted)}
 .dep{margin-left:auto;text-align:right;font-size:12px;line-height:17px;color:var(--muted)}.dep b{display:block;color:var(--fg);font-weight:600;font-size:14px}
 .qs{font-size:12.5px;line-height:18px;color:#475569;margin-top:2px}.qs b{font-weight:600;color:var(--fg)}
-.mn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.mn .c{border:1px solid var(--bd);border-radius:8px;padding:6px 10px;background:#fff;font-size:11.5px;line-height:16px;color:var(--muted)}
-.mn .c div{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.mn .c b{font-weight:600;font-size:13px;color:#475569}.mn .c.use{border-color:#6ee7b7;background:#f6fefb}.mn .c.use b{color:var(--fg)}.mn .mu{color:var(--green);font-weight:600}
-.alloc{margin-top:10px;font-size:12px;color:var(--muted)}.alloc .h{display:flex;justify-content:space-between}.alloc b{font-weight:600;color:#334155}
+.mn{display:flex;gap:24px;margin-top:12px;padding-top:11px;border-top:1px solid var(--bd);font-size:12.5px;line-height:18px;color:var(--muted)}.mn b{font-weight:600;color:#475569;margin-left:4px}.mn .use b{color:var(--fg)}.mn .mu{color:var(--green);font-weight:600;font-size:11.5px;margin-left:6px}
+.alloc{margin-top:9px;font-size:12.5px;color:var(--muted)}.alloc .h{display:flex;justify-content:space-between}.alloc b{font-weight:600;color:#334155}
 .bar{position:relative;height:6px;border-radius:99px;background:#e2e8f0;margin-bottom:6px}.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}.bar i.x{background:var(--red)}.bar em{position:absolute;top:-3px;width:2px;height:12px;background:#475569}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.tiles.f4{grid-template-columns:repeat(4,1fr)}
-.tile{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-width:0}.tile .l{font:600 11px/16px var(--font);letter-spacing:.3px;text-transform:uppercase;color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 0}.tiles.f4{grid-template-columns:repeat(4,1fr)}
+.tile{padding:0 16px;min-width:0}.f4 .tile{padding:0 12px}.tile+.tile{border-left:1px solid var(--bd)}.tile .l{font:500 12.5px/17px var(--font);color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap}
 .tile .v{font:700 17px/25px var(--font);margin-top:1px;white-space:nowrap}.tile .s{font-size:12px;line-height:16px;color:var(--muted)}.v.red{color:var(--red)}.v.grn{color:var(--green)}
 .msg{margin-top:10px;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:18px;border:1px solid}.msg.w{background:var(--amber-bg);color:#92400e;border-color:var(--amber-bd)}.msg.e{background:var(--red-bg);color:#9f1239;border-color:var(--red-bd)}.msg.i{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-bd)}.msg.ok{background:var(--green-bg);color:#047857;border-color:var(--green-bd)}
 .msg b{font-weight:600}.msg ul{margin:4px 0 0;padding-left:16px}.msg a{color:inherit}
@@ -97,15 +98,14 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .cmp{margin:10px 0 0}.ltab{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.ltab th{color:var(--muted);font-weight:500;text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)}.ltab td{text-align:right;padding:5px 6px;border-bottom:1px solid #f1f5f9}.ltab th:first-child,.ltab td:first-child{text-align:left}.ltab tr.cur td{background:#f1f5f9;font-weight:600}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
 /* graph */
-.gc{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px 12px;margin-top:12px;flex:1;display:flex;flex-direction:column}
-.gh{display:flex;justify-content:space-between;font:600 11.5px/18px var(--font);letter-spacing:.3px;margin-bottom:8px;color:#334155}.gh span:last-child{font-weight:500;letter-spacing:0;color:var(--muted)}
+.gc{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-top:12px;flex:1;display:flex;flex-direction:column}
+.gh{display:flex;justify-content:space-between;font:600 13px/18px var(--font);margin-bottom:8px;color:#334155}.gh span:last-child{font-weight:400;font-size:12px;color:var(--muted)}
 .plan{position:relative;flex:1;min-height:300px;background:#fff;user-select:none;overflow:hidden}
-.zone{position:absolute;left:0;right:0}.lv{position:absolute;left:0;right:0;height:0}.lv .ln{position:absolute;left:0;right:0;top:0;border-top:1px solid}.lv.k .ln{border-top-style:dashed}
-.lv .lab{position:absolute;left:10px;right:10px;top:0;transform:translateY(-50%);display:flex;align-items:center;gap:5px;pointer-events:none;white-space:nowrap;font-size:12.5px;line-height:18px}
-.lv .pr,.lv .pc,.lv .mo{background:#fff;border-radius:4px;padding:1px 6px;font-weight:600}.lv .pc{font-weight:500;color:var(--muted)}.lv .mo{margin-left:auto}
-.lv .tg{background:#fff;border:1px solid;border-radius:6px;padding:2px 8px;font-weight:600;display:inline-flex;align-items:center;gap:6px}.grip{width:6px;height:10px;background:radial-gradient(circle,currentColor 1px,transparent 1.2px) 0 0/3px 3px;opacity:.7}
-.lv.drag .tg{cursor:ns-resize;pointer-events:auto;touch-action:none}.lv.drag .hit{position:absolute;left:0;right:0;top:-11px;height:22px;cursor:ns-resize;touch-action:none}.lv.act{z-index:3}.lv.act .tg{box-shadow:0 0 0 3px rgba(37,99,235,.18)}
-.lv.k .tg{border-color:transparent;color:var(--green)!important;padding:2px 5px}.lv.k .pr,.lv.k .mo{font-weight:500;color:var(--muted)!important}
+.zone{position:absolute;left:212px;right:88px}.lv{position:absolute;left:0;right:0;height:0}.lv .ln{position:absolute;left:212px;right:88px;top:-.75px;border-top:1.5px solid}.lv.k .ln{top:-.5px;border-top:1px dashed}
+.lv .lab{position:absolute;inset:-10px 0 auto;height:20px;display:grid;grid-template-columns:62px 82px 1fr auto;align-items:center;pointer-events:none;white-space:nowrap;font-size:13px;line-height:20px}
+.lv .tg,.lv .pr,.lv .mo{font-weight:600}.lv .pc{color:var(--muted);font-size:12px}.lv .mo{grid-column:4;text-align:right}.lv.drag .tg,.lv.drag .hit{cursor:ns-resize;touch-action:none}.lv.drag .tg{pointer-events:auto}
+.lv.drag .hit{position:absolute;left:0;right:0;top:-12px;height:24px}.lv .hd{position:absolute;right:82px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid;pointer-events:none;transition:transform .12s}.lv.drag:hover .hd,.lv.act .hd{transform:scale(1.3)}.lv.act{z-index:3}
+.lv.k .lab{font-size:12px}.lv.k .tg,.lv.k .pr,.lv.k .mo{font-weight:400;color:var(--muted)!important}
 .gempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:30px}
 /* below */
 .plans{max-width:1352px;margin:0 auto;border:1px solid var(--bd);border-bottom:0;padding:18px 36px}.plans h3{font:600 14px var(--font);margin:0 0 6px}
@@ -118,6 +118,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .sim{position:fixed;left:16px;bottom:16px;z-index:40;font-size:12px}.sim>button{border:1px dashed #94a3b8;background:#fff;border-radius:99px;padding:6px 12px;font:500 12px var(--font);color:var(--muted);cursor:pointer}
 .sim .bx{margin-bottom:8px;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:12px;width:270px}.sim label{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
 .gate{position:fixed;inset:0;background:rgba(255,255,255,.93);z-index:30;display:flex;align-items:center;justify-content:center}.gate .in{text-align:center;max-width:420px}.gate h2{font:600 20px/1.4 var(--font);margin:0 0 6px}.gate p{color:var(--muted);margin:0 0 14px}.gate button{background:#d97706;color:#fff;border:0;border-radius:6px;height:34px;padding:0 16px;font:600 13px var(--font)}
+@media(max-width:1400px){.pane{padding-left:28px;padding-right:28px}.sgr button{padding:0 5px;font-size:12px}.lr{grid-template-columns:52px 146px minmax(0,1fr);column-gap:8px}}
 @media(max-width:1100px){.grid,.fg{grid-template-columns:1fr}.pane{padding:22px 20px}.top .subt{display:none}}
 </style></head><body>
 <div class="top"><span class="back">← Back</span><h1>Risk Studio</h1><span class="badge">Position sizer</span><span class="subt">Size every trade from what you are willing to lose.</span></div>
@@ -132,7 +133,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
    <div class="capw"><label for="cap">Trading Capital <span class="info" title="The account size you risk from. Used for Equity, Futures and Options.">?</span></label><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" autocomplete="off"></div><div class="ferr" id="capErr"></div></div></div><div id="left"></div><div id="health"></div><div id="adv"></div></div>
   <div class="pane r"><div class="ph"><h2>Your Results</h2><div class="pb"><button class="btn" data-reset>Reset</button><button class="btn" data-copy id="copyBtn">Copy</button><button class="btn p" data-save id="saveBtn">Save journal</button></div></div>
    <div id="result"></div>
-   <div class="gc"><div class="gh"><span>TRADE PLAN</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div><div class="help" id="planNote"></div></div></div>
+   <div class="gc"><div class="gh"><span>Trade Plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div><div class="help" id="planNote"></div></div></div>
  </div>
 </div>
 <div class="plans hide" id="plans"></div>
@@ -288,11 +289,10 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
   <div><div class="lbl"><span>Max Allocation ${tip('The most capital one position may use')}</span></div><div class="box"><input class="inp" id="alloc" inputmode="decimal" aria-label="Max allocation percent" value="${st.alloc||''}"><span class="u e">%</span></div><div class="help" id="allocHelp"></div></div></div>
  ${isLot()?`<div class="row ${fut?'r3':'r2'}">${fut?`<div><div class="lbl"><span>Expiry</span></div>${expSel(FUT_EXP)}</div>`:''}<div><div class="lbl"><span>Lots</span></div><div class="step"><button class="sb" data-qs="-1" aria-label="One lot fewer">−</button><div class="box"><input class="inp" id="lots" inputmode="numeric" aria-label="Lots"></div><button class="sb" data-qs="1" aria-label="One lot more">+</button></div><div class="help" id="lotHelp"></div></div>
   <div><div class="lbl"><span>${fut||short?'Margin per lot':'Premium per lot'}</span></div>${short?`<div class="box"><span class="u">₹</span><input class="inp" id="smargin" aria-label="Margin per lot" value="${s.shortMargin||''}"></div>`:`<div class="box ro"><input class="inp ro" id="perLot" aria-label="Per lot" readonly></div>`}<div class="help" id="perLotHelp"></div></div></div>`:''}
- <div class="row r3" style="margin-bottom:10px">
-  <div><div class="lbl"><span>Entry</span><button class="ltp" data-live title="Use the live price">LTP</button></div><div class="box"><span class="u">₹</span><input class="inp" id="e" inputmode="decimal" aria-label="Entry price"></div><div class="dist" id="eCap"></div></div>
-  <div><div class="lbl"><span>Stop</span></div><div class="box">${unit('sm',s.sm)}<input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}"></div><div class="dist" id="sCap"></div></div>
-  <div><div class="lbl"><span>Target <span class="opt">Optional</span></span></div><div class="box">${unit('tm',s.tm)}<input class="inp" id="t" inputmode="decimal" aria-label="Target" placeholder="${ph(s.tm)}"></div><div class="dist" id="tCap"></div></div></div>
- <div class="prs"><span>Stop at</span><div class="sgr" role="group">${[...ps.slice(1),ps[0]].map(([k,l,dis])=>`<button  data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</div><span>Target at</span><div class="sgr" role="group">${[1,2,3].map(r=>`<button  data-tgt="${r}">${r}R</button>`).join('')}<button  data-tgt="c">Custom</button></div></div>
+ <div class="lvls">
+  <div class="lr"><label for="e">Entry</label><div class="box"><span class="u">₹</span><input class="inp" id="e" inputmode="decimal" aria-label="Entry price"></div><div class="side"><button class="ltp" data-live title="Use the live price">LTP</button><div class="dist" id="eCap"></div></div></div>
+  <div class="lr"><label for="s">Stop</label><div class="box">${unit('sm',s.sm)}<input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}"></div><div class="sgr ${opt?'l':''}" role="group" aria-label="Stop presets">${[...ps.slice(1),ps[0]].map(([k,l,dis])=>`<button data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</div><div class="dist" id="sCap"></div></div>
+  <div class="lr"><label for="t">Target<small>Optional</small></label><div class="box">${unit('tm',s.tm)}<input class="inp" id="t" inputmode="decimal" aria-label="Target" placeholder="${ph(s.tm)}"></div><div class="sgr l" role="group" aria-label="Target presets">${[1,2,3].map(r=>`<button data-tgt="${r}">${r}R</button>`).join('')}<button data-tgt="c">Custom</button></div><div class="dist" id="tCap"></div></div></div>
  <div id="optFit"></div><div class="help" id="atrMsg"></div>`;
  $('adv').innerHTML=`<details class="adv" id="advd" ${advOpen?'open':''}><summary>${IC('M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4')}Advanced Options<em id="advSum"></em>${CHEV}</summary><div class="in">${seg==='equity'
   ?`<div class="box"><input class="inp" id="lev" inputmode="decimal" aria-label="Intraday leverage" value="${st.lev||''}"><span class="u e">×</span></div><div class="help">Intraday leverage for shorts. Shorts are MIS: they square off before close and use intraday charges.</div>`
@@ -319,8 +319,8 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
    <div><small>Max loss, no stop (${n} lot${n>1?'s':''})</small><b>${buy?inr(pl*n):'Unlimited'}</b></div><div><small>Max profit</small><b>${buy?'Unlimited':inr(pl*n)}</b></div><div><small>Days to expiry</small><b>${EXP[s.exp].days}</b></div></div>`}
  /* helpers */
  const capOk=st.cap>0,streak=Math.ceil(Math.log(.9)/Math.log(1-R()/st.cap)),stk=isFinite(streak)&&streak>0?` · ${streak} losses in a row = −10%`:'';
- $('riskHelp').textContent=!capOk||!(R()>0)?'':(st.riskMode==='pct'?`= ${inr(R())} at risk`:`= ${(R()/st.cap*100).toFixed(2)}% of capital`)+stk;
- $('allocHelp').textContent=capOk&&st.alloc>0?`= ${inr(st.cap*st.alloc/100)} max per position`:'';
+ $('riskHelp').textContent=!capOk||!(R()>0)?'':(st.riskMode==='pct'?`${inr(R())} at risk`:`${(R()/st.cap*100).toFixed(2)}% of capital`);$('riskHelp').title=stk.slice(3);
+ $('allocHelp').textContent=capOk&&st.alloc>0?`${inr(st.cap*st.alloc/100)} per position`:'';
  document.querySelectorAll('[data-qr]').forEach(b=>b.classList.toggle('on',st.riskMode==='pct'&&st.riskPct===+b.dataset.qr));
  /* field-level red states, exactly the fields the error is about */
  ['cap','risk','alloc','e','s','lots','lotSize','lev','smargin'].forEach(f=>{const el=$(f);if(el)el.classList.toggle('bad',!!c.bad?.[f==='smargin'?'margin':f])});
@@ -341,7 +341,7 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  const g=atrNow();
  $('eCap').innerHTML=SIM.noPrice&&seg==='equity'?'<span class="dn">Live price unavailable. Type the entry.</span>':!i||!s.e?'':Math.abs(s.e-L)>1e-6?`Live ${opt?'premium':'price'} ₹${px(L)}`:`Live ${opt?'premium':'price'}${g?' · ATR ₹'+px(g):''}`;
  $('t').classList.toggle('bad',!!c.terr);
- const away=(d,m)=>`<b>${d} pts</b>`+(m==='pct'?'':'');
+ const away=(d,m)=>`${d} pts`;
  if(c.dist>0&&sized){const pct=c.dist/s.e*100;$('sCap').innerHTML=(s.sm==='pct'?`<b>= ₹${px(s.s)}</b> · `:'')+away((s.dir>0?'−':'+')+px(c.dist))+(s.sm==='pct'?'':' · '+(opt?pct.toFixed(0):pct.toFixed(2))+'%')}
  else{const se=c.errors?.find(m=>/^Stop-loss/.test(m));$('sCap').innerHTML=se?`<span class="dn">${se}</span>`:''}
  $('tCap').innerHTML=c.dist>0&&!c.terr&&!c.tnone?(s.tm==='pct'?`<b>= ₹${px(s.t)}</b> · `:'')+away((s.dir>0?'+':'−')+px(c.tdist))+(s.tm==='pct'?'':' · '+(c.tdist/s.e*100).toFixed(opt?0:2)+'%')+(s.tgt>0?'':` · ${c.rr.toFixed(1)}R`):c.terr?`<span class="dn">${c.terr}</span>`:c.tnone&&c.dist>0?'No target. Sizing still works.':'';
@@ -358,7 +358,7 @@ function tiles(c){const ok=c&&c.q>0,noT=!ok||c.terr||c.tnone,fut=st.seg==='futur
  const t=(l,cl,v,sub,i='')=>`<div class="tile"><div class="l">${l}${i}</div><div class="v ${cl}">${v}</div><div class="s">${sub||'&nbsp;'}</div></div>`;
  return `<div class="tiles ${fut?'f4':''}">`+t('Max loss','red',ok?inr(-c.loss):'—',ok?(c.loss/st.cap*100).toFixed(2)+'% of capital':'at stop',ok?tip(`${inr(c.q*c.dist*c.lot)} price + ${inr(c.charges)} charges`):'')
   +t('Reward',noT||net>=0?'grn':'red',noT?'—':(net>=0?'+':'')+inr(net),ok&&c.tnone?'Set a target':'after charges')
-  +t('Risk : Reward','',noT?'—':'1 : '+c.rr.toFixed(1),noT?'':`1 : ${c.rrNet.toFixed(1)} after charges`)
+  +t('Risk : Reward','',noT?'—':'1 : '+c.rr.toFixed(1),noT?'':`${c.rrNet.toFixed(1)} after charges`)
   +(fut?t('Leverage','',ok?c.fut.lev.toFixed(1)+'×':'—',ok?`1% move ≈ ${c.fut.lev.toFixed(1)}%`:'',ok?tip(`Notional ${inr(c.fut.notional)} ÷ margin ${inr(c.need)}. A 1% price move is about ${c.fut.lev.toFixed(1)}% on your margin.`):''):'')+'</div>'}
 function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options',fut=seg==='futures';
  const verb=s.dir>0?'buy':(seg==='equity'?'short':'sell'),lblQ=lotW?`Lots to ${verb}`:`Quantity to ${verb}`;
@@ -377,7 +377,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  let why='';if(c.q===0)why=c.qr===0?`1 ${unit} risks ${inr(c.perUnit)}, above your ${inr(c.risk)}.`:`1 ${unit} needs ${inr(c.need1)}, above your ${st.alloc}% allocation (${inr(st.cap*st.alloc/100)}).`;
  else if(s.lots!=null&&s.lots!==c.auto)why=`You chose ${c.q.toLocaleString('en-IN')} · your rules allow <b>${c.auto.toLocaleString('en-IN')}</b>${back}`;
  const both=c.qr===c.qc,lim=st.cap*st.alloc/100,needPct=c.need/st.cap*100,lossPct=c.loss/st.cap*100;
- const lc=(t,n,use,a,b)=>`<div class="c ${use?'use':''}"><div><span>${t}</span>${use&&!both?'<span class="mu">✓ Limit</span>':''}</div><div><b>${pu(Math.max(0,n))}</b><span>${inr(a)} ÷ ${inr(b)}</span></div></div>`;
+ const lc=(t,n,use,a,b)=>`<span class="${use?'use':''}" title="${inr(a)} ÷ ${inr(b)} per ${unit}">${t} <b>${pu(Math.max(0,n))}</b>${use&&!both?'<span class="mu">✓ Limit</span>':''}</span>`;
  const msgs=[];
  if(c.q===0)msgs.push(['e',c.qr===0?`<b>Too risky for your rule.</b> Widen your risk, move the stop closer${lotW?' or pick a smaller contract':''}.`:`<b>Not enough allocation.</b> Raise max allocation or add capital.`]);
  if(c.overCap&&!fut)msgs.push(['e',`<b>Not enough capital.</b> ${pu(c.q)} need${c.q===1?'s':''} ${inr(c.need)}. You are short by ${inr(c.need-st.cap)}.`]);
@@ -395,7 +395,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
    <div class="dep"><b>${inr(c.need)}</b>${fut||c.optShort?'Margin':opt?'Premium paid':'Capital deployed'}</div></div>
   ${why?`<div class="qs">${why}</div>`:''}
   <div class="mn">${lc('Risk allows',c.qr,c.qr<=c.qc,c.risk,c.perUnit)}${lc('Allocation allows',c.qc,c.qc<=c.qr,lim,c.need1)}</div>
-  <div class="alloc"><div class="bar"><i class="${c.overCap||c.overAlloc?'x':''}" style="width:${Math.min(100,needPct)}%"></i><em style="left:${Math.min(99.6,st.alloc)}%"></em></div><div class="h"><span>Uses <b>${needPct.toFixed(1)}%</b> · limit ${st.alloc}%</span><span>Free ${inr(Math.max(0,st.cap-c.need))}</span></div></div></div>
+  <div class="alloc"><div class="bar"><i class="${c.overCap||c.overAlloc?'x':''}" style="width:${Math.min(100,needPct)}%"></i><em style="left:${Math.min(99.6,st.alloc)}%"></em></div><div class="h"><span><b>${needPct.toFixed(1)}%</b> of capital used · limit ${st.alloc}%</span><span>${inr(Math.max(0,st.cap-c.need))} free</span></div></div></div>
   ${tiles(c)}${msgs.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('')}${lotW?lotTable(c):''}`)}
 function lotTable(c){const n=Math.min(Math.max(c.auto+2,3),12),lim=st.cap*st.alloc/100;let rows='';
  for(let i=1;i<=n;i++){const L=i*c.perUnit,M=i*c.need1,oR=i>c.qr,oC=M>lim;
@@ -427,11 +427,11 @@ function drawPlan(c){const P=$('plan');if(!P)return;const s=S();$('planNote').te
  const z=(a,b,bg)=>`<div class="zone" style="top:${Math.min(a,b)}px;height:${Math.abs(a-b)}px;background:${bg}"></div>`;
  const net=g=>{const v=g-c.charges;return q?(v>=0?'+':'')+inr(v):'—'}; /* after charges, same as the result card */
  const pct=p=>{const v=(p-s.e)/s.e*100;return(v>0?'+':'−')+Math.abs(v).toFixed(2)+'%'};
- const lv=(k,y,col,tag,price,mo,drag)=>`<div class="lv ${drag?'drag':'k'} ${st.drag===k?'act':''}" data-lv="${k}" style="top:${y}px"><span class="ln" style="border-color:${col}"></span>${drag?'<span class="hit"></span>':''}<div class="lab"><span class="tg" style="color:${col}">${drag?'<span class="grip"></span>':''}${tag}</span><span class="pr">₹${px(price)}</span>${k==='e'?'':`<span class="pc">${pct(price)}</span>`}${mo?`<span class="mo" style="color:${col}">${mo}</span>`:''}</div></div>`;
+ const lv=(k,y,col,tag,price,mo,drag)=>`<div class="lv ${drag?'drag':'k'} ${st.drag===k?'act':''}" data-lv="${k}" style="top:${y}px"><span class="ln" style="border-color:${col}"></span>${drag?`<span class="hit"></span><span class="hd" style="border-color:${col}"></span>`:''}<div class="lab"><span class="tg" style="color:${col}">${tag}</span><span class="pr">₹${px(price)}</span><span class="pc">${k==='e'?'':pct(price)}</span><span class="mo" style="color:${k==='e'?'var(--muted)':col}">${mo}</span></div></div>`;
  let h=(yT!=null?z(yE,yT,'rgba(16,185,129,.10)'):'')+z(yE,yS,'rgba(244,63,94,.09)');
  [1,2,3].forEach(k=>{const p=s.e+d*k*c.dist;if(st.seg==='options'&&p<=0){zero=true;return}if(yT!=null&&Math.abs(yOf(p,sc)-yT)<20)return;h+=lv('r'+k,yOf(p,sc),'#cbd5e1',k+'R',p,net(q*k*c.dist*lot))});
- if(yT!=null)h+=lv('t',yT,'#059669',`Target · ${c.rr.toFixed(1)}R`,s.t,net(c.reward),true);
- h+=lv('e',yE,'#0f172a',`Entry · ${isLot()?q+' lot'+(q===1?'':'s'):q.toLocaleString('en-IN')+' sh'}`,s.e,'',true);
+ if(yT!=null)h+=lv('t',yT,'#059669','Target',s.t,net(c.reward),true);
+ h+=lv('e',yE,'#0f172a','Entry',s.e,isLot()?q+' lot'+(q===1?'':'s'):q.toLocaleString('en-IN')+' shares',true);
  h+=lv('s',yS,'#e11d48','Stop',s.s,q?inr(-c.loss):'—',true);
  P.innerHTML=h;
  if(zero)$('planNote').textContent=`A premium cannot fall below ₹0, so some R levels are out of reach. Max gain on this short is the premium received, ${inr(q*s.e*lot)}.`}
