@@ -90,9 +90,9 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .mn{display:flex;gap:24px;margin-top:12px;padding-top:11px;border-top:1px solid var(--bd);font-size:12.5px;line-height:18px;color:var(--muted)}.mn b{font-weight:600;color:#475569;margin-left:4px}.mn .use b{color:var(--fg)}.mn .mu{color:var(--green);font-weight:600;font-size:11.5px;margin-left:6px}
 .alloc{margin-top:9px;font-size:12.5px;color:var(--muted)}.alloc .h{display:flex;justify-content:space-between}.alloc b{font-weight:600;color:#334155}
 .bar{position:relative;height:6px;border-radius:99px;background:#e2e8f0;margin-bottom:6px}.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}.bar i.x{background:var(--red)}.bar em{position:absolute;top:-3px;width:2px;height:12px;background:#475569}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 0}.tiles.f4{grid-template-columns:repeat(4,1fr)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 0}.tiles.f4{grid-template-columns:1.34fr 1.34fr 1.06fr .8fr}
 .tile{padding:0 16px;min-width:0}.f4 .tile{padding:0 12px}.tile+.tile{border-left:1px solid var(--bd)}.tile .l{font:500 12.5px/17px var(--font);color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap}
-.tile .v{font:700 17px/25px var(--font);margin-top:1px;white-space:nowrap}.tile .s{font-size:12px;line-height:16px;color:var(--muted)}.v.red{color:var(--red)}.v.grn{color:var(--green)}
+.tile .v em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.85;margin-left:3px;white-space:nowrap;line-height:1}.f4 .tile .v em{font-size:11.5px;margin-left:0}.tile .v{font:700 17px/25px var(--font);margin-top:1px}.tile .s{font-size:12px;line-height:16px;color:var(--muted)}.v.red{color:var(--red)}.v.grn{color:var(--green)}
 .msg{margin-top:10px;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:18px;border:1px solid}.msg.w{background:var(--amber-bg);color:#92400e;border-color:var(--amber-bd)}.msg.e{background:var(--red-bg);color:#9f1239;border-color:var(--red-bd)}.msg.i{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-bd)}.msg.ok{background:var(--green-bg);color:#047857;border-color:var(--green-bd)}
 .msg b{font-weight:600}.msg ul{margin:4px 0 0;padding-left:16px}.msg a{color:inherit}
 .hl{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--bd);font-size:13px;color:var(--muted)}.hl b{color:var(--fg);font-weight:600}
@@ -103,7 +103,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .gh{display:flex;justify-content:space-between;font:600 13px/18px var(--font);margin-bottom:8px;color:#334155}.gh span:last-child{font-weight:400;font-size:12px;color:var(--muted)}
 .plan{position:relative;flex:1;min-height:216px;background:#fff;user-select:none;overflow:hidden}
 .zone{position:absolute;left:0;right:0;border-radius:8px}.zone.w{background:#d1fae5;color:#047857}.zone.l{background:#ffe4e6;color:#be123c}
-.zt{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 12.5px/15px var(--font);white-space:nowrap}.zt span{display:block}.zt em{font-style:normal;font-size:13px;font-weight:600;margin-left:5px;opacity:.85}.zt b{font:700 22px/24px var(--font);letter-spacing:-.4px}.zt.sm{display:flex;gap:8px;align-items:baseline}.zt.sm b{font-size:16px;line-height:20px}.zt.mut{color:var(--muted);font-size:12.5px}
+.zt{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 12.5px/15px var(--font);white-space:nowrap}.zt span{display:block}.zt b{font:700 22px/24px var(--font);letter-spacing:-.4px}.zt.sm{display:flex;gap:8px;align-items:baseline}.zt.sm b{font-size:16px;line-height:20px}.zt.mut{color:var(--muted);font-size:12.5px}
 .lv{position:absolute;left:0;right:0;height:0}.lv .ln{position:absolute;left:46%;right:0;top:-.75px;border-top:1.5px dashed #cbd5e1}.lv.in .ln{border-color:#fff}.lv .rl{position:absolute;right:16px;font:500 12px/16px var(--font);color:var(--muted);white-space:nowrap}.lv.in .rl{color:#047857}
 .lv .hit{position:absolute;left:0;right:0;top:-9px;height:18px;cursor:ns-resize;touch-action:none}.lv .tg{position:absolute;right:14px;height:26px;border-radius:99px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;color:#fff;font:600 12.5px/26px var(--font);white-space:nowrap;cursor:ns-resize;touch-action:none;transition:box-shadow .12s}.lv.drag:hover .tg{box-shadow:0 2px 8px rgba(15,23,42,.25)}.lv.act{z-index:3}.lv.act .tg{box-shadow:0 0 0 4px rgba(37,99,235,.22)}
 .grip{width:6px;height:10px;background:radial-gradient(circle,currentColor 1px,transparent 1.2px) 0 0/3px 3px;opacity:.8}
@@ -359,10 +359,11 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
 /* ===================== right panel ===================== */
 function tiles(c){const ok=c&&c.q>0,noT=!ok||c.terr||c.tnone,fut=st.seg==='futures',net=ok?c.reward-c.charges:0;
  const t=(l,cl,v,sub,i='')=>`<div class="tile"><div class="l">${l}${i}</div><div class="v ${cl}">${v}</div><div class="s">${sub||'&nbsp;'}</div></div>`;
- return `<div class="tiles ${fut?'f4':''}">`+t('Max loss','red',ok?inr(-c.loss):'—',ok?(c.loss/st.cap*100).toFixed(2)+'% of capital':'at stop',ok?tip(`${inr(c.q*c.dist*c.lot)} price + ${inr(c.charges)} charges`):'')
-  +t('Reward',noT||net>=0?'grn':'red',noT?'—':(net>=0?'+':'')+inr(net),ok&&c.tnone?'Set a target':'after charges')
+ const s=S(),mv=(p,w)=>{const x=(p-s.e)/s.e*100;return ` <em title="Price move from entry to ${w}">${x>0?'+':'−'}${Math.abs(x).toFixed(2)}%</em>`};
+ return `<div class="tiles ${fut?'f4':''}">`+t('Max loss','red',ok?inr(-c.loss)+mv(s.s,'stop'):'—',ok?(c.loss/st.cap*100).toFixed(2)+'% of capital':'at stop',ok?tip(`${inr(c.q*c.dist*c.lot)} price + ${inr(c.charges)} charges`):'')
+  +t('Reward',noT||net>=0?'grn':'red',noT?'—':(net>=0?'+':'')+inr(net)+mv(s.t,'target'),ok&&c.tnone?'Set a target':'after charges')
   +t('Risk : Reward','',noT?'—':'1 : '+c.rr.toFixed(1),noT?'':`${c.rrNet.toFixed(1)} after charges`)
-  +(fut?t('Leverage','',ok?c.fut.lev.toFixed(1)+'×':'—',ok?`1% move ≈ ${c.fut.lev.toFixed(1)}%`:'',ok?tip(`Notional ${inr(c.fut.notional)} ÷ margin ${inr(c.need)}. A 1% price move is about ${c.fut.lev.toFixed(1)}% on your margin.`):''):'')+'</div>'}
+  +(fut?t('Leverage','',ok?c.fut.lev.toFixed(1)+'×':'—',ok?'on margin':'',ok?tip(`Notional ${inr(c.fut.notional)} ÷ margin ${inr(c.need)}. A 1% price move is about ${c.fut.lev.toFixed(1)}% on your margin.`):''):'')+'</div>'}
 function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options',fut=seg==='futures';
  const verb=s.dir>0?'buy':(seg==='equity'?'short':'sell'),lblQ=lotW?`Lots to ${verb}`:`Quantity to ${verb}`;
  const open=$('cmp')?.open,out=h=>{$('result').innerHTML=h;if(open&&$('cmp'))$('cmp').open=true};
@@ -428,15 +429,13 @@ function drawPlan(c){const P=$('plan');if(!P)return;const s=S();$('planNote').te
  if(c.empty||c.errors.length){P.innerHTML='<div class="gempty">Your entry, stop and target show here once the trade is sized.</div>';return}
  const sc=scale(c),d=s.dir,lot=c.lot,q=c.q,yE=yOf(s.e,sc),yS=yOf(s.s,sc),yT=c.terr||c.tnone?null:yOf(s.t,sc);let zero=false;
  const net=g=>{const v=g-c.charges;return q?(v>=0?'+':'')+inr(v):'—'}; /* after charges, same as the result card */
- const pct=p=>{const v=(p-s.e)/s.e*100;return(v>0?'+':'−')+Math.abs(v).toFixed(2)+'%'};
- const tall=(a,b)=>Math.abs(a-b)>=24; /* a very thin block has no text, so its label carries the % */
- const zone=(a,b,k,t,v,m)=>{const H=Math.abs(a-b);return `<div class="zone ${k}" style="top:${Math.min(a,b)}px;height:${H}px">${tall(a,b)?`<div class="zt ${H<40?'sm':''}">${t} <span><b class="mo">${v}</b> <em title="Price move from entry">${m} move</em></span></div>`:''}</div>`};
+ const zone=(a,b,k,t,v)=>{const H=Math.abs(a-b);return `<div class="zone ${k}" style="top:${Math.min(a,b)}px;height:${H}px">${H>=24?`<div class="zt ${H<40?'sm':''}">${t} <span><b class="mo">${v}</b></span></div>`:''}</div>`};
  /* the three draggable labels never sit on each other, even when the stop is very close */
  const qty=isLot()?q+' lot'+(q===1?'':'s'):q.toLocaleString('en-IN')+' shares';
- const L=[['e',yE,'#0f172a',`Entry ₹${px(s.e)} · ${qty}`],['s',yS,'#e11d48',`Stop ₹${px(s.s)}`+(tall(yE,yS)?'':' · '+pct(s.s))]];if(yT!=null)L.push(['t',yT,'#059669',`Target ₹${px(s.t)}`+(tall(yE,yT)?'':' · '+pct(s.t))]);
+ const L=[['e',yE,'#0f172a',`Entry ₹${px(s.e)} · ${qty}`],['s',yS,'#e11d48',`Stop ₹${px(s.s)}`]];if(yT!=null)L.push(['t',yT,'#059669',`Target ₹${px(s.t)}`]);
  L.sort((a,b)=>a[1]-b[1]);L.forEach((x,i)=>x[4]=i?Math.max(x[1],L[i-1][4]+29):x[1]);for(let i=L.length-1,m=PH-14;i>=0;i--){L[i][4]=Math.min(L[i][4],m);m=L[i][4]-29}
  const busy=L.map(x=>[x[4]-14,x[4]+14]),win=net(c.reward),y3=yOf(s.e+d*2*c.dist,sc);
- let h=zone(yE,yS,'l','You lose',q?inr(-c.loss):'—',pct(s.s))+(yT!=null?zone(yE,yT,'w',c.reward>=c.charges?'You make':'After charges',win,pct(s.t)):`<div class="zt mut" style="top:${Math.max(16,Math.min(PH-16,y3))}px">Add a target to see what you make</div>`);
+ let h=zone(yE,yS,'l','You lose',q?inr(-c.loss):'—')+(yT!=null?zone(yE,yT,'w',c.reward>=c.charges?'You make':'After charges',win):`<div class="zt mut" style="top:${Math.max(16,Math.min(PH-16,y3))}px">Add a target to see what you make</div>`);
  [1,2,3].forEach(k=>{const p=s.e+d*k*c.dist;if(st.seg==='options'&&p<=0){zero=true;return}const y=yOf(p,sc);if(y<0||y>PH||yT!=null&&Math.abs(y-yT)<3)return;
   const at=[y-18,y+2].find(a=>a>=0&&a+16<=PH&&!busy.some(b=>a<b[1]&&a+16>b[0]));if(at==null)return;busy.push([at,at+16]);
   h+=`<div class="lv ${yT!=null&&(yT-y)*d<0?'in':''}" data-lv="r${k}" style="top:${y}px"><span class="ln"></span><span class="rl" style="top:${at-y}px">${k}R · ₹${px(p)} · ${net(q*k*c.dist*lot)}</span></div>`});

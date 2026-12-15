@@ -33,8 +33,8 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Typing or dragging a price is the custom value: no tag stays selected, and a custom target shows its R below the box. A caption appears only when needed (error, live price differs, price for a typed %).
 - One selected style for presets (soft blue) and one for unit switches (white on grey). No solid black blocks.
 - Result card: "Risk allows" and "Allocation allows" on one line. Hover shows the sum behind each.
-- Max loss, Reward and Risk : Reward share one card, split by thin lines.
-- Chart: a green "You make" block and a red "You lose" block, sized to price distance, amounts after charges, with the price move in % beside each amount. Labels on the block edges drag entry, stop and target.
+- Max loss, Reward and Risk : Reward share one card, split by thin lines. The price move in % sits beside the Max loss and Reward amounts.
+- Chart: a green "You make" block and a red "You lose" block, sized to price distance, amounts after charges. Labels on the block edges drag entry, stop and target.
 - The chart shows up to one R level beyond the target, so the blocks fill the space. Labels move apart when the stop is very close; an R row hides if it has no room. With no target, only the red block and the R levels show.
 - "N losses in a row = -10%" shows when hovering the risk amount.
 
