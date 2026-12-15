@@ -8,7 +8,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Full-width Long / Short (Buy / Sell) buttons; red when short or sell.
 - The search box shows name, exchange, price and change.
 - Result card with a large quantity, then three tiles (four for futures: Leverage).
-- Trade Health with Good / OK tags, coloured bars and "2/3 healthy".
+- Trade Health card: plain values with one line of explanation each. No Good / OK tags, bars or "2/3 healthy".
 - Copy button, FAQ as two columns of cards.
 
 ## Kept from our prototype
@@ -39,7 +39,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - "N losses in a row = -10%" shows when hovering the risk amount.
 
 ## Removed messages
-- "Above the 0.5–2% range most traders use" and "Risk per trade is above 5%" no longer show.
+- "Above the 0.5–2% range most traders use" and "Risk per trade is above 5%" no longer show, nor the Futures "High risk" version. "Over your risk rule" still shows when a chosen quantity goes past the user's own limit.
 
 ## Left out of the designer's UI
 - Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns and the price-axis graph.

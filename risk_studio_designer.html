@@ -73,10 +73,8 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 /* health */
 .hp{min-height:149px;border:1px solid var(--bd);border-radius:10px;background:var(--sec);padding:10px}
 .hh{display:flex;justify-content:space-between;align-items:center;padding:0 2px 9px}.hh>b{display:flex;align-items:center;gap:8px;font:600 13px var(--font)}
-.hh .r{display:flex;align-items:center;gap:8px}.hh u{display:inline-block;width:15px;height:6px;border-radius:9px;margin-left:3px}.hsum{font:500 12px/18px var(--font);border:1px solid var(--bd);background:#fff;border-radius:99px;padding:1px 9px;color:#334155}
 .hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .hc{border:1px solid var(--bd);border-radius:8px;padding:9px 10px;background:#fff}.hc .hk{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
-.tag{font:600 10.5px/15px var(--font);border:1px solid;border-radius:99px;padding:1px 7px}.g .tag{color:var(--green);background:var(--green-bg);border-color:var(--green-bd)}.a .tag{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-bd)}.r .tag{color:var(--red);background:var(--red-bg);border-color:var(--red-bd)}
 .hc .hv{font:700 17px/24px var(--font);margin:3px 0 1px}.hc .hs{font-size:11.5px;line-height:15px;color:var(--muted)}
 .mi{display:inline-flex;align-items:center;gap:5px;font:400 12px/18px var(--font);color:var(--muted);white-space:nowrap}.mi input{width:40px;height:20px;border:1px solid var(--bd);border-radius:5px;background:#fff;font:600 12px var(--font);color:var(--fg);text-align:center;padding:0;outline:0}.mi input:focus{border-color:#94a3b8;box-shadow:0 0 0 3px rgba(148,163,184,.22)}.mi input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,72,.12)}
 .levr{display:flex;justify-content:space-between;align-items:center;margin:-12px 0 20px;font-size:12px;line-height:18px;color:var(--muted)}
@@ -386,14 +384,13 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  if(c.q===0)msgs.push(['e',c.qr===0?`<b>Too risky for your rule.</b> Widen your risk, move the stop closer${lotW?' or pick a smaller contract':''}.`:`<b>Not enough allocation.</b> Raise max allocation or add capital.`]);
  if(c.overCap&&!fut)msgs.push(['e',`<b>Not enough capital.</b> ${pu(c.q)} need${c.q===1?'s':''} ${inr(c.need)}. You are short by ${inr(c.need-st.cap)}.`]);
  else if(c.overAlloc&&c.q>0)msgs.push(['e',`<b>Over your ${st.alloc}% allocation.</b> ${pu(c.q)} use${c.q===1?'s':''} ${needPct.toFixed(1)}% of capital.`]);
- if(fut&&c.fut.level==='hi')msgs.push(['e',`<b>High risk.</b> One stop-out costs ${lossPct.toFixed(2)}% of capital. Most traders keep it at 2% or less.`]);
- else if(c.overRisk&&c.q>0)msgs.push(['w',`<b>Over your risk rule.</b> A stop-out costs ${inr(c.loss)} (${lossPct.toFixed(2)}%), above your ${inr(c.risk)}.`]);
+ if(c.overRisk&&c.q>0)msgs.push(['w',`<b>Over your risk rule.</b> A stop-out costs ${inr(c.loss)} (${lossPct.toFixed(2)}%), above your ${inr(c.risk)}.`]);
  else if(fut&&c.q>0&&!c.overAlloc)msgs.push(['ok',`<b>Within your ${pctTxt(rp)}.</b> One stop-out costs ${lossPct.toFixed(2)}% of capital.`]);
  c.warns.filter(w=>!/^Risk budget is below/.test(w)||c.q>0).forEach(w=>msgs.push(['w',w]));
  if(c.terr)msgs.push(['e',c.terr]);
  if(c.intra&&c.q>0)msgs.push(['i',`Intraday short: P&L is on the full ${inr(c.q*s.e)} position. A gap can jump past your stop.`]);
  if(c.optShort&&c.q>0)msgs.push(['i','Selling options has open-ended risk. A gap can jump past your stop. Consider a hedge in <a href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener">Option Studio</a>.']);
- const tone=c.q===0||c.overCap||c.overAlloc||fut&&c.fut.level==='hi'?'x':c.overRisk?'a':'';
+ const tone=c.q===0||c.overCap||c.overAlloc?'x':c.overRisk?'a':'';
  out(`<div class="hero ${tone}"><div class="ql">${lblQ} ${tip('The smaller of what your risk allows and what your max allocation allows.')}</div>
   <div class="qrow"><div class="qv">${qtxt}</div><button class="sb" data-qs="-1" aria-label="One ${unit} fewer" ${c.q>1?'':'disabled'}>−</button><button class="sb" data-qs="1" aria-label="One ${unit} more">+</button>
    <div class="dep"><b>${inr(c.need)}</b>${fut||c.optShort?'Margin':opt?'Premium paid':'Capital deployed'}</div></div>
@@ -416,8 +413,7 @@ function renderHealth(c){const s=S(),fut=st.seg==='futures';
  const ch=c.charges,cp=c.loss>0?ch/c.loss*100:0;
  cells.push([!st.charges?'n':cp<5?'g':cp<15?'a':'r','Round-trip charges',inr(ch),!st.charges?'Not counted in your risk':`${cp.toFixed(1)}% of max loss`,!st.charges?'':cp<5?'Good':cp<15?'OK':'High']);
  if(fut){const ok=st.cap>=c.fut.ideal;cells.push([ok?'g':st.cap>=c.need1?'a':'r','Capital for 1 lot',lakh(c.need1),`${ok?'Ideal':'Needs'} ${lakh(c.fut.ideal)} at your ${pctTxt(c.risk/st.cap*100)}`,ok?'Good':'Low'])}
- const sc=cells.filter(x=>x[0]!=='n'),good=sc.filter(x=>x[0]==='g').length,col={g:'#10b981',a:'#fbbf24',r:'#f43f5e'};
- $('health').innerHTML=wrap(`<span>${sc.map(x=>`<u style="background:${col[x[0]]}"></u>`).join('')}</span><span class="hsum">${good}/${sc.length} healthy</span>`,`<div class="hg" ${fut?'style="grid-template-columns:1fr 1fr"':''}>${cells.map(([k,l,v,sub,t])=>`<div class="hc ${k}"><div class="hk"><span>${l}</span>${t?`<span class="tag">${t}</span>`:''}</div><div class="hv">${v}</div><div class="hs">${sub}</div></div>`).join('')}</div>`)}
+ $('health').innerHTML=wrap('',`<div class="hg" ${fut?'style="grid-template-columns:1fr 1fr"':''}>${cells.map(([,l,v,sub])=>`<div class="hc"><div class="hk"><span>${l}</span></div><div class="hv">${v}</div><div class="hs">${sub}</div></div>`).join('')}</div>`)}
 
 /* ===================== trade plan graph (drag entry, stop or target) ===================== */
 let PH=300;const PAD=22;
