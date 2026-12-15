@@ -107,8 +107,12 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .grip{width:6px;height:10px;background:radial-gradient(circle,currentColor 1px,transparent 1.2px) 0 0/3px 3px;opacity:.8}
 .gempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:30px}
 /* below */
-.plans{max-width:1352px;margin:0 auto;border:1px solid var(--bd);border-bottom:0;padding:18px 36px}.plans h3{font:600 14px var(--font);margin:0 0 6px}
-.plans .pl{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #f1f5f9;font-size:13px}.plans small{color:var(--muted);font-size:12px}.plans button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:17px}
+.jr{border:0;padding:0;border-radius:14px;width:min(960px,calc(100vw - 48px));max-height:min(680px,calc(100vh - 64px));box-shadow:0 24px 64px rgba(15,23,42,.28);color:var(--fg);overflow:hidden}.jr[open]{display:flex;flex-direction:column}.jr::backdrop{background:rgba(15,23,42,.42)}
+.jh{display:flex;align-items:center;gap:14px;padding:18px 24px 14px}.jh h2{font:700 19px/26px var(--font);margin:0;letter-spacing:-.3px}.jh .sgr{margin-left:6px}.jx{margin-left:auto;width:32px;height:32px;border:0;border-radius:8px;background:transparent;font-size:21px;line-height:1;color:var(--muted);cursor:pointer}.jx:hover{background:#f1f5f9;color:var(--fg)}
+.jb{overflow:auto;border-top:1px solid var(--bd)}.jt{width:100%;border-collapse:collapse;font-size:13px}.jt th{position:sticky;top:0;background:#f8fafc;font:500 12px/16px var(--font);color:var(--muted);text-align:right;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}.jt td{text-align:right;padding:11px 10px;border-bottom:1px solid #eef2f6;white-space:nowrap}.jt th:first-child,.jt td:first-child{text-align:left;padding-left:24px}.jt th:last-child,.jt td:last-child{padding-right:20px}.jt tbody tr:hover td{background:#fafcfe}
+.jt b{font-weight:600}.jt small{display:block;color:var(--muted);font-size:12px;line-height:16px}.jt i{font:600 11px/16px var(--font);border-radius:4px;padding:1px 6px;margin-right:4px;background:var(--green-bg);color:#047857}.jt i.s{background:var(--red-bg);color:#be123c}
+.jd{border:0;background:transparent;width:28px;height:28px;border-radius:6px;color:#94a3b8;font-size:17px;cursor:pointer;margin-left:4px}.jd:hover{background:var(--red-bg);color:var(--red)}.je{padding:56px 24px;text-align:center;color:var(--muted)}.je b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}.jf{padding:10px 24px;font-size:12px;color:var(--muted);border-top:1px solid var(--bd)}.jf button,.toast button{border:0;background:transparent;color:var(--blue);font:600 12.5px var(--font);cursor:pointer;padding:0 4px;margin-left:6px}
+.btn.dots{width:32px;padding:0;justify-content:center}
 .faq{max-width:1352px;margin:0 auto;border:1px solid var(--bd);background:var(--panel);padding:36px 36px 28px}.faq h2{font:700 24px/1.3 var(--font);letter-spacing:-.4px;text-align:center;margin:0}.faq>p{text-align:center;color:var(--muted);margin:4px 0 22px}
 .fg{max-width:1026px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-items:start}.fg details{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px}.fg summary{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:13.5px}.fg summary::after{content:"+";color:var(--blue);font:500 18px/18px var(--font)}.fg details[open] summary::after{content:"−"}.fg details p{margin:8px 0 0;color:#475569;font-size:13px}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin:26px auto 0;max-width:900px}
@@ -130,12 +134,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
  <div class="grid">
   <div class="pane"><div class="ph"><div><h2>Enter Details</h2></div>
    <div class="capw"><label for="cap">Trading Capital <span class="info" title="The account size you risk from. Used for Equity, Futures and Options.">?</span></label><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" autocomplete="off"></div><div class="ferr" id="capErr"></div></div></div><div id="left"></div><div id="health"></div><div id="adv"></div></div>
-  <div class="pane r"><div class="ph"><h2>Your Results</h2><div class="pb"><button class="btn" data-reset>Reset</button><button class="btn" data-copy id="copyBtn">Copy</button><button class="btn p" data-save id="saveBtn">Save journal</button></div></div>
+  <div class="pane r"><div class="ph"><h2>Your Results</h2><div class="pb"><button class="btn" data-reset>Reset</button><button class="btn" data-copy id="copyBtn">Copy</button><button class="btn p" data-save id="saveBtn">Save journal</button><button class="btn dots" id="jrBtn" data-jr aria-label="Saved journal" title="Saved journal"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div></div>
    <div class="resw"><div class="chgw"><span>Include charges in risk</span><span class="info" title="Brokerage, STT and exchange charges come out of your risk budget, so a stop-out costs at most what you set.">?</span><button class="sw" id="chg" aria-label="Include charges in risk"></button></div><div id="result"></div></div>
    <div class="gc"><div class="gh"><span>Trade Plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div><div class="help" id="planNote"></div></div></div>
  </div>
 </div>
-<div class="plans hide" id="plans"></div>
 <div class="faq"><h2>Position Size Calculator FAQ</h2><p>How Risk Studio sizes your trade</p><div class="fg">
  <details><summary>How is the quantity calculated?</summary><p>Risk budget is capital × risk % (or the ₹ amount you type). Risk per unit is |entry − stop| × lot size, plus estimated charges when the toggle is on. Quantity is the smaller of two limits: risk budget ÷ risk per unit, and (capital × max allocation %) ÷ capital needed per unit. Futures and options round down to whole lots.</p></details>
  <details><summary>Can I take more or fewer shares or lots?</summary><p>Yes. The − and + buttons start at the most your rules allow, for shares and lots. Step down freely. Step up and the result turns amber when you go over your risk rule and red when you go over your max allocation or capital.</p></details>
@@ -144,7 +147,8 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
  <details><summary>Why are charges inside the risk?</summary><p>With the toggle on, brokerage, STT and exchange charges come out of your risk budget, so a stop-out costs at most what you set. Turn it off to size on price alone; the max loss then shows charges on top.</p></details>
  <details><summary>What are 1R, 2R and 3R?</summary><p>R is the distance between entry and stop. A 2R target sits two stop-distances from entry in your favour. Pick one to set the target, type your own, or drag the target line on the graph.</p></details>
  <details><summary>Is the margin exact?</summary><p>No. Margin is an estimate on this platform and varies by broker and day. Futures and short-option losses can exceed it.</p></details>
- <details><summary>Where are saved plans stored?</summary><p>Only in this browser. They are not synced to your account, and clearing site data removes them.</p></details></div><div class="foot" id="foot"></div></div>
+ <details><summary>Where are saved plans stored?</summary><p>Press ⋮ next to Save journal to see them all. They are kept only in this browser. They are not synced to your account, and clearing site data removes them.</p></details></div><div class="foot" id="foot"></div></div>
+<dialog class="jr" id="jr" aria-labelledby="jrT"><div class="jh"><h2 id="jrT">Saved journal</h2><div class="sgr" id="jrF"></div><button class="jx" data-jclose aria-label="Close">×</button></div><div class="jb" id="jrB"></div><div class="jf" id="jrN"></div></dialog>
 <div class="toast hide" id="toast" role="status"></div>
 <div class="gate hide" id="gate"><div class="in"><h2>Risk Studio is for subscribers</h2><p>Size equity, futures, and options trades from your risk with live margins and option chains.</p><button>See plans</button></div></div>
 <div class="sim" id="sim"><div class="bx hide" id="simBox"><b>Prototype only · simulate</b>
@@ -451,8 +455,19 @@ function copyPlan(){const c=calc(),s=S(),i=s.inst,opt=st.seg==='options',fut=st.
 /* ===================== toasts, loading, saved plans ===================== */
 function toast(m,ok){const t=$('toast');t.classList.toggle('ok',!!ok);t.textContent=m;t.classList.remove('hide');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.add('hide'),3200)}
 function startLoad(){if(!SIM.slow&&st.seg!=='futures')return;st.loading=st.seg==='futures';clearTimeout(loadT);loadT=setTimeout(()=>{st.loading=false;update()},SIM.slow?1800:450)}
-function renderPlans(){const a=JSON.parse(localStorage.getItem('rs_plans')||'[]'),P=$('plans');P.classList.toggle('hide',!a.length);
- P.innerHTML=`<h3>Saved on this device</h3>`+a.slice().reverse().map((x,i)=>`<div class="pl"><span><b>${x.dir>0?'Buy':'Sell'} ${x.q} ${x.seg==='equity'?'sh':'lot'} ${x.sym}</b> @ ${px(x.e)} · SL ${px(x.s)}${x.t?' · TGT '+px(x.t):''} <small>· max loss ${inr(x.loss)} · ${new Date(x.at).toLocaleDateString('en-IN')}</small></span><button data-del="${a.length-1-i}" aria-label="Remove saved plan for ${x.sym}">×</button></div>`).join('')}
+/* saved journal: kept in this browser, newest first, shown in a pop-up */
+const J={f:'all',gone:null,get(){try{const a=JSON.parse(localStorage.getItem('rs_plans')||'[]');return Array.isArray(a)?a:[]}catch{return[]}},set(a){try{localStorage.setItem('rs_plans',JSON.stringify(a));return true}catch{toast('This browser is blocking storage, so the trade was not saved.');return false}}};
+function renderPlans(){const a=J.get(),cnt=k=>a.filter(x=>k==='all'||x.seg===k).length;if(J.f!=='all'&&!cnt(J.f))J.f='all';
+ $('jrF').innerHTML=a.length?[['all','All'],['equity','Equity'],['futures','Futures'],['options','Options']].filter(([k])=>cnt(k)).map(([k,l])=>`<button data-jf="${k}" class="${J.f===k?'on':''}">${l} ${cnt(k)}</button>`).join(''):'';
+ const rows=a.map((x,i)=>({x,i})).reverse().filter(({x})=>J.f==='all'||x.seg===J.f),un=x=>x.seg==='equity'?'share':'lot';
+ $('jrB').innerHTML=rows.length?`<table class="jt"><thead><tr><th>Trade</th><th>Quantity</th><th>Entry</th><th>Stop</th><th>Target</th><th>Max loss</th><th>Reward</th><th>Saved</th><th></th></tr></thead><tbody>${rows.map(({x,i})=>{const d=new Date(x.at),seg=x.seg[0].toUpperCase()+x.seg.slice(1);
+  return `<tr><td><i class="${x.dir>0?'':'s'}">${x.dir>0?'Buy':x.seg==='equity'?'Short':'Sell'}</i> <b>${x.sym}${x.strike?` ${x.strike} ${x.right}`:''}</b><small>${seg}${x.exp?' · '+x.exp:''}</small></td><td>${x.q.toLocaleString('en-IN')} ${un(x)}${x.q===1?'':'s'}</td><td>₹${px(x.e)}</td><td>₹${px(x.s)}</td><td>${x.t?'₹'+px(x.t):'—'}</td><td class="dn">${inr(-x.loss)}</td><td class="up">${x.rew!=null?(x.rew>=0?'+':'')+inr(x.rew):'—'}</td><td>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}<small>${d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}</small></td><td><button class="btn" data-jopen="${i}">Open</button><button class="jd" data-del="${i}" aria-label="Delete ${x.sym}" title="Delete">×</button></td></tr>`}).join('')}</tbody></table>`:'<div class="je"><b>No saved trades yet</b>Size a trade and press Save journal. It will show here.</div>';
+ $('jrN').innerHTML=J.gone?`${J.gone.x.sym} deleted.<button data-undo>Undo</button>`:'Saved in this browser only.'+(a.length?' Open puts the trade back in the calculator.':'');$('jrBtn').title=`Saved journal (${a.length})`}
+function openPlan(x){if(!x)return;const s=st.S[x.seg];let note='';st.seg=x.seg;
+ s.inst=(x.seg==='equity'?EQ:IDX).find(i=>i.sym===x.sym)||null;s.dir=x.dir;
+ if(x.seg!=='equity'){const L=x.seg==='futures'?FUT_EXP:EXP,n=L.findIndex(i=>i.d===x.exp);s.exp=Math.max(0,n);if(x.exp&&n<0)note=`${x.exp} has expired. Showing ${L[0].d}.`;if(x.lotSize)s.lotSize=x.lotSize;if(x.strike){s.strike=x.strike;s.right=x.right}else if(x.seg==='options'&&s.strike==null)s.strike=atmStrike(s.inst)}
+ Object.assign(s,{e:x.e,s:x.s,t:x.t??null,stop:'manual',tgt:null,sm:'px',tm:'px',lots:x.q});const c=calc();if(c.q===c.auto&&c.auto>0)s.lots=null;
+ $('jr').close();buildLeft();toast(note||`${x.sym} trade opened`,!note)}
 
 /* ===================== events ===================== */
 function setSeg(seg){st.seg=seg;const s=S();
@@ -466,7 +481,12 @@ function pickInst(sym){const s=S();
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(!ev.target.closest('.sx'))closeDD();if(!b)return;const s=S(),D=b.dataset;
  if(D.seg){setSeg(D.seg);return}
  if(b.id==='simBtn'){$('simBox').classList.toggle('hide');return}
- if(D.del!==undefined){const a=JSON.parse(localStorage.getItem('rs_plans')||'[]');a.splice(+D.del,1);localStorage.setItem('rs_plans',JSON.stringify(a));renderPlans();return}
+ if(D.jr!==undefined){J.gone=null;J.f='all';$('toast').classList.add('hide');renderPlans();$('jr').showModal();return}
+ if(D.jclose!==undefined){$('jr').close();return}
+ if(D.jf){J.f=D.jf;renderPlans();return}
+ if(D.jopen!==undefined){openPlan(J.get()[+D.jopen]);return}
+ if(D.undo!==undefined){const a=J.get();a.splice(J.gone.i,0,J.gone.x);if(J.set(a))J.gone=null;renderPlans();return}
+ if(D.del!==undefined){const a=J.get(),i=+D.del,[x]=a.splice(i,1);if(J.set(a))J.gone={x,i};renderPlans();return}
  if(b.id==='chg'){st.charges=!st.charges;b.classList.toggle('off',!st.charges);update();return}
  if(D.pick){pickInst(D.pick);return}
  if(D.dir){const nd=+D.dir;if(nd!==s.dir){s.dir=nd;s.lots=null;if(s.stop==='manual'){s.s=tick(s.e-(s.s-s.e))}applyStop();buildLeft()}return}
@@ -485,9 +505,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
    st.S[seg]=seg==='equity'?{inst:null,dir:1,e:null,s:null,t:null,stop:'manual',tgt:2,lots:null}:seg==='futures'?{inst:IDX[0],exp:0,lotSize:65,dir:1,e:null,s:null,t:null,stop:'atr05',tgt:2,lots:null}:{inst:IDX[0],exp:0,strike:null,right:'CE',dir:1,lotSize:65,shortMargin:150000,e:null,s:null,t:null,stop:'p33',tgt:2,lots:null};
    setSeg(seg);return}
  if(D.copy!==undefined){copyPlan();return}
- if(D.save!==undefined){const c=calc(),k='rs_plans',a=JSON.parse(localStorage.getItem(k)||'[]');
-   a.push({at:new Date().toISOString(),seg:st.seg,sym:s.inst.sym,dir:s.dir,e:s.e,s:s.s,t:s.t,q:c.q,loss:Math.round(c.loss)});localStorage.setItem(k,JSON.stringify(a));
-   toast(`Saved · ${a.length} plan${a.length>1?'s':''} on this device`,1);renderPlans();return}
+ if(D.save!==undefined){const c=calc(),a=J.get(),noT=c.terr||c.tnone,o=st.seg==='options';
+   a.push({at:new Date().toISOString(),seg:st.seg,sym:s.inst?s.inst.sym:'Custom',dir:s.dir,e:s.e,s:s.s,t:noT?null:s.t,q:c.q,loss:Math.round(c.loss),rew:noT?null:Math.round(c.reward-c.charges),...(isLot()?{lotSize:s.lotSize,exp:(o?EXP:FUT_EXP)[s.exp].d}:{}),...(o?{strike:s.strike,right:s.right}:{})});
+   if(J.set(a)){toast('Saved to journal',1);$('toast').insertAdjacentHTML('beforeend','<button data-jr>View</button>');renderPlans()}return}
 });
 document.addEventListener('input',ev=>{const el=ev.target,id=el.id,v=parseFloat(String(el.value).replace(/,/g,'')),s=S();
  if(id==='q'){openDD(el.value);return}
@@ -508,6 +528,7 @@ document.addEventListener('change',ev=>{const id=ev.target.id,s=S();
 document.addEventListener('focusin',ev=>{if(ev.target.id==='q'){ev.target.select();openDD('')}else if(!ev.target.closest('.sx'))closeDD()});
 document.addEventListener('keydown',ev=>{if(ev.target.id!=='q')return;if(ev.key==='Escape'){closeDD();ev.target.blur()}if(ev.key==='Enter'){const b=$('dd').querySelector('[data-pick]');if(b)pickInst(b.dataset.pick)}});
 document.addEventListener('focusout',ev=>{if(ev.target.id==='cap')setTimeout(()=>{if(st.cap>0)syncInputs(false)})});
+$('jr').addEventListener('click',ev=>{if(ev.target===$('jr'))$('jr').close()});
 window.addEventListener('resize',()=>drawPlan(calc()));document.fonts?.ready.then(()=>drawPlan(calc()));
 /* dragging */
 document.addEventListener('pointerdown',ev=>{const lv=ev.target.closest('.lv.drag');if(!lv)return;st.drag=lv.dataset.lv;st.frozen=scale(calc());ev.preventDefault();update()});

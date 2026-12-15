@@ -19,6 +19,9 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Every empty, error and warning state.
 
 ## New or changed
+- ⋮ beside Save journal opens the saved journal in a pop-up: every saved trade, newest first, with quantity, entry, stop, target, max loss, reward and time. Filter by segment. Open puts a trade back in the calculator with its saved quantity; x deletes it, with Undo. It replaces the list under the calculator.
+- Prototype stores the journal in the browser. In the app, save it to the user's AlphaPad account.
+- Edge cases covered: nothing saved, no target, expired contract (opens the nearest expiry and says so), blocked or damaged browser storage.
 - Trading capital sits at the top of Enter Details, beside the title. Both panel headers are one line of the same height, so the first field and the result card start level, and the chart stretches so both panels end level. Keep the tab strip darker than the results panel: when they share a colour, the right side looks like it starts lower. One value is shared by Equity, Futures and Options.
 - − / + beside the quantity works for shares as well as lots. After a change: "You chose 57 · your rules allow 56 · Use 56".
 - The result card turns amber over the risk rule, and red over the allocation or capital.
@@ -36,4 +39,4 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - "N losses in a row = -10%" shows when hovering the risk amount.
 
 ## Left out of the designer's UI
-- Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns, the price-axis graph and the ⋮ menu.
+- Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns and the price-axis graph.
