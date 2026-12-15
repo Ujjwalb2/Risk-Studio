@@ -16,7 +16,7 @@ button,select,input{font-family:inherit}
 .tabbar{display:flex;align-items:stretch;background:#e4ebf2;border-bottom:1px solid #cfd9e4}
 .tabs{display:flex}.tabs button{display:flex;align-items:center;gap:9px;border:0;border-right:1px solid #cfd9e4;background:transparent;font:500 14px var(--font);color:var(--muted);padding:0 25px;height:44px;cursor:pointer}
 .tabs button.on{background:#fff;color:var(--fg);font-weight:600;box-shadow:0 1px 0 #fff}.tabs button.on svg{color:#0ea5e9}
-.chgw{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:#334155;padding-right:36px}
+.resw{position:relative}.chgw{position:absolute;z-index:1;top:13px;right:16px;display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:18px;color:#475569}.chgw .sw{margin-left:2px}
 .sw{width:34px;height:20px;border-radius:999px;background:var(--green);position:relative;cursor:pointer;border:0;padding:0}
 .sw::after{content:"";position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
 .sw.off{background:#cbd5e1}.sw.off::after{left:2px}
@@ -82,7 +82,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .hero{border:1px solid var(--green-bd);border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,#ecfdf5 0,#fff 45%);box-shadow:0 1px 3px rgba(5,150,105,.08)}
 .hero.a{border-color:var(--amber-bd);background:linear-gradient(160deg,var(--amber-bg) 0,#fff 45%)}.hero.x{border-color:var(--red-bd);background:linear-gradient(160deg,var(--red-bg) 0,#fff 45%)}.hero.n{border-color:var(--bd);background:#fff}
 .ql{font:600 11.5px/16px var(--font);letter-spacing:.4px;text-transform:uppercase;color:#047857;display:flex;gap:6px;align-items:center}.hero.a .ql{color:var(--amber)}.hero.x .ql{color:var(--red)}.hero.n .ql{color:var(--muted)}
-.qrow{display:flex;align-items:center;gap:8px;margin-top:4px}.qv{font:700 28px/36px var(--font);letter-spacing:-.6px;color:var(--green);margin-right:4px}.qv small{font:500 15px var(--font);color:var(--muted);letter-spacing:0}.hero.a .qv{color:var(--amber)}.hero.x .qv{color:var(--red)}.hero.n .qv{color:var(--muted)}
+.qrow{display:flex;align-items:center;gap:8px;margin-top:10px}.qv{font:700 28px/36px var(--font);letter-spacing:-.6px;color:var(--green);margin-right:4px}.qv small{font:500 15px var(--font);color:var(--muted);letter-spacing:0}.hero.a .qv{color:var(--amber)}.hero.x .qv{color:var(--red)}.hero.n .qv{color:var(--muted)}
 .dep{margin-left:auto;text-align:right;font-size:12px;line-height:17px;color:var(--muted)}.dep b{display:block;color:var(--fg);font-weight:600;font-size:14px}
 .qs{font-size:12.5px;line-height:18px;color:#475569;margin-top:2px}.qs b{font-weight:600;color:var(--fg)}
 .mn{display:flex;gap:24px;margin-top:12px;padding-top:11px;border-top:1px solid var(--bd);font-size:12.5px;line-height:18px;color:var(--muted)}.mn b{font-weight:600;color:#475569;margin-left:4px}.mn .use b{color:var(--fg)}.mn .mu{color:var(--green);font-weight:600;font-size:11.5px;margin-left:6px}
@@ -99,7 +99,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 /* graph */
 .gc{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-top:12px;flex:1;display:flex;flex-direction:column}
 .gh{display:flex;justify-content:space-between;font:600 13px/18px var(--font);margin-bottom:8px;color:#334155}.gh span:last-child{font-weight:400;font-size:12px;color:var(--muted)}
-.plan{position:relative;flex:1;min-height:236px;background:#fff;user-select:none;overflow:hidden}
+.plan{position:relative;flex:1;min-height:230px;background:#fff;user-select:none;overflow:hidden}
 .zone{position:absolute;left:0;right:0;border-radius:8px}.zone.w{background:#d1fae5;color:#047857}.zone.l{background:#ffe4e6;color:#be123c}
 .zt{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 12.5px/16px var(--font);white-space:nowrap}.zt b{display:block;font:700 22px/26px var(--font);letter-spacing:-.4px}.zt.sm{display:flex;gap:8px;align-items:baseline}.zt.sm b{font-size:16px;line-height:20px}.zt.mut{color:var(--muted);font-size:12.5px}
 .lv{position:absolute;left:0;right:0;height:0}.lv .ln{position:absolute;left:46%;right:0;top:-.75px;border-top:1.5px dashed #cbd5e1}.lv.in .ln{border-color:#fff}.lv .rl{position:absolute;right:16px;font:500 12px/16px var(--font);color:var(--muted);white-space:nowrap}.lv.in .rl{color:#047857}
@@ -126,12 +126,12 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
   <button data-seg="equity"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>Equity</button>
   <button data-seg="futures"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16M9 16v-5M13 16V8M17 16v-3"/></svg>Futures</button>
   <button data-seg="options"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Options</button></div>
-  <div class="chgw"><span>Include charges in risk</span><span class="info" title="Brokerage, STT and exchange charges come out of your risk budget, so a stop-out costs at most what you set.">?</span><button class="sw" id="chg" aria-label="Include charges in risk"></button></div></div>
+  </div>
  <div class="grid">
   <div class="pane"><div class="ph"><div><h2>Enter Details</h2></div>
    <div class="capw"><label for="cap">Trading Capital <span class="info" title="The account size you risk from. Used for Equity, Futures and Options.">?</span></label><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" autocomplete="off"></div><div class="ferr" id="capErr"></div></div></div><div id="left"></div><div id="health"></div><div id="adv"></div></div>
   <div class="pane r"><div class="ph"><h2>Your Results</h2><div class="pb"><button class="btn" data-reset>Reset</button><button class="btn" data-copy id="copyBtn">Copy</button><button class="btn p" data-save id="saveBtn">Save journal</button></div></div>
-   <div id="result"></div>
+   <div class="resw"><div class="chgw"><span>Include charges in risk</span><span class="info" title="Brokerage, STT and exchange charges come out of your risk budget, so a stop-out costs at most what you set.">?</span><button class="sw" id="chg" aria-label="Include charges in risk"></button></div><div id="result"></div></div>
    <div class="gc"><div class="gh"><span>Trade Plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div><div class="help" id="planNote"></div></div></div>
  </div>
 </div>

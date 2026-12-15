@@ -15,7 +15,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Trade plan: 1R / 2R / 3R with price and profit after charges; drag entry, stop or target.
 - Stop and target presets as tags, not dropdowns. ₹ / % entry on both. Target is optional.
 - "Risk allows" vs "Allocation allows" with the sums, allocation bar, free capital.
-- Charges switch (always visible), Save journal, lots and margin per lot, compare lot sizes, contract details, Option Studio link.
+- Charges switch (always visible, on the top line of the result card, under Save journal), Save journal, lots and margin per lot, compare lot sizes, contract details, Option Studio link.
 - Every empty, error and warning state.
 
 ## New or changed
