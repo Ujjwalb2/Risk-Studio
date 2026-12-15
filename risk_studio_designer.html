@@ -94,7 +94,6 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .msg{margin-top:10px;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:18px;border:1px solid}.msg.w{background:var(--amber-bg);color:#92400e;border-color:var(--amber-bd)}.msg.e{background:var(--red-bg);color:#9f1239;border-color:var(--red-bd)}.msg.i{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-bd)}.msg.ok{background:var(--green-bg);color:#047857;border-color:var(--green-bd)}
 .msg b{font-weight:600}.msg ul{margin:4px 0 0;padding-left:16px}.msg a{color:inherit}
 .hl{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--bd);font-size:13px;color:var(--muted)}.hl b{color:var(--fg);font-weight:600}
-.cmp{margin:10px 0 0}.ltab{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.ltab th{color:var(--muted);font-weight:500;text-align:right;padding:4px 6px;border-bottom:1px solid var(--bd)}.ltab td{text-align:right;padding:5px 6px;border-bottom:1px solid #f1f5f9}.ltab th:first-child,.ltab td:first-child{text-align:left}.ltab tr.cur td{background:#f1f5f9;font-weight:600}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
 /* graph */
 .gc{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-top:12px;flex:1;display:flex;flex-direction:column}
@@ -365,7 +364,7 @@ function tiles(c){const ok=c&&c.q>0,noT=!ok||c.terr||c.tnone,fut=st.seg==='futur
   +(fut?t('Leverage','',ok?c.fut.lev.toFixed(1)+'×':'—',ok?'on margin':'',ok?tip(`Notional ${inr(c.fut.notional)} ÷ margin ${inr(c.need)}. A 1% price move is about ${c.fut.lev.toFixed(1)}% on your margin.`):''):'')+'</div>'}
 function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options',fut=seg==='futures';
  const verb=s.dir>0?'buy':(seg==='equity'?'short':'sell'),lblQ=lotW?`Lots to ${verb}`:`Quantity to ${verb}`;
- const open=$('cmp')?.open,out=h=>{$('result').innerHTML=h;if(open&&$('cmp'))$('cmp').open=true};
+ const out=h=>{$('result').innerHTML=h};
  const can=!c.empty&&!c.errors.length&&c.q>0&&!(fut&&!c.fut.enough);$('saveBtn').disabled=$('copyBtn').disabled=!can;
  const dash=box=>`<div class="hero n"><div class="ql">${lblQ}</div><div class="qrow"><div class="qv">—</div></div>${box}</div>${tiles(null)}`;
  if(c.empty){out(dash(`<div class="qs">${c.empty}</div>`));return}
@@ -397,11 +396,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
   ${why?`<div class="qs">${why}</div>`:''}
   <div class="mn">${lc('Risk allows',c.qr,c.qr<=c.qc,c.risk,c.perUnit)}${lc('Allocation allows',c.qc,c.qc<=c.qr,lim,c.need1)}</div>
   <div class="alloc"><div class="bar"><i class="${c.overCap||c.overAlloc?'x':''}" style="width:${Math.min(100,needPct)}%"></i><em style="left:${Math.min(99.6,st.alloc)}%"></em></div><div class="h"><span><b>${needPct.toFixed(1)}%</b> of capital used · limit ${st.alloc}%</span><span>${inr(Math.max(0,st.cap-c.need))} free</span></div></div></div>
-  ${tiles(c)}${msgs.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('')}${lotW?lotTable(c):''}`)}
-function lotTable(c){const n=Math.min(Math.max(c.auto+2,3),12),lim=st.cap*st.alloc/100;let rows='';
- for(let i=1;i<=n;i++){const L=i*c.perUnit,M=i*c.need1,oR=i>c.qr,oC=M>lim;
-  rows+=`<tr class="${i===c.q?'cur':''}"><td>${i} lot${i>1?'s':''}</td><td>${inr(i*(c.dist*c.lot+c.chg))}</td><td>${lakh(M)}</td><td><span class="dot" style="background:${oC?'var(--red)':oR?'#f59e0b':'var(--green)'}"></span>${oC&&oR?'Over both':oC?'Over allocation':oR?'Over risk':'Fits'}</td></tr>`}
- return `<details class="cdet cmp" id="cmp"><summary><span>Compare lot sizes</span>${CHEV}</summary><table class="ltab"><tr><th>Lots</th><th>Loss at stop</th><th>${st.seg==='futures'||c.optShort?'Margin':'Premium'}</th><th>Status</th></tr>${rows}</table></details>`}
+  ${tiles(c)}${msgs.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('')}`)}
 function renderHealth(c){const s=S(),fut=st.seg==='futures';
  const wrap=(r,b)=>`<div class="hp"><div class="hh"><b>${IC('M3 12h4l3-8 4 16 3-8h4')}Trade Health</b><span class="r">${r}</span></div>${b}</div>`;
  if(c.empty||c.errors.length||!c.q){$('health').innerHTML=wrap('','<div class="help" style="margin:0 2px 2px">Fills in once the trade is sized: break-even win rate, stop vs volatility and charges.</div>');return}

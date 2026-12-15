@@ -15,7 +15,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Trade plan: 1R / 2R / 3R with price and profit after charges; drag entry, stop or target.
 - Stop and target presets as tags, not dropdowns. ₹ / % entry on both. Target is optional.
 - "Risk allows" vs "Allocation allows" with the sums, allocation bar, free capital.
-- Charges switch (always visible, on the top line of the result card, under Save journal), Save journal, lots and margin per lot, compare lot sizes, contract details, Option Studio link.
+- Charges switch (always visible, on the top line of the result card, under Save journal), Save journal, lots and margin per lot, contract details, Option Studio link.
 - Every empty, error and warning state.
 
 ## New or changed
@@ -40,6 +40,9 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 
 ## Removed messages
 - "Above the 0.5–2% range most traders use" and "Risk per trade is above 5%" no longer show, nor the Futures "High risk" version. The green Futures line "Within your 1%. One stop-out costs…" is gone too: it repeated the figure under Max loss. "Over your risk rule" still shows when a chosen quantity goes past the user's own limit.
+
+## Removed from our earlier prototype
+- Compare lot sizes table (Futures and Options). The − / + buttons show the same effect one lot at a time.
 
 ## Left out of the designer's UI
 - Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns and the price-axis graph.
