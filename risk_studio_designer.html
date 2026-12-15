@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--fg:#0f172a;--fg2:#171717;--muted:#64748b;--bd:#e2e8f0;--sec:#f8fafc;--panel:#f1f6fa;--bg:#fff;--red:#e11d48;--red-bg:#fff1f2;--red-bd:#fecdd3;--green:#059669;--green-bg:#ecfdf5;--green-bd:#a7f3d0;
+:root{--fg:#0f172a;--fg2:#171717;--muted:#64748b;--bd:#d0d9e3;--ln:#aebbc9;--sec:#f8fafc;--panel:#f1f6fa;--bg:#fff;--red:#e11d48;--red-bg:#fff1f2;--red-bd:#fecdd3;--green:#059669;--green-bg:#ecfdf5;--green-bd:#a7f3d0;
 --amber:#b45309;--amber-bg:#fffbeb;--amber-bd:#fcd34d;--blue:#2563eb;--blue-bg:#eff6ff;--blue-bd:#bfdbfe;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.5 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,select,input{font-family:inherit}
@@ -13,7 +13,7 @@ button,select,input{font-family:inherit}
 .badge{font-size:11px;line-height:16px;background:#f1f5f9;border-radius:6px;padding:2px 7px;color:#334155}.top .subt{font-size:13px;color:var(--muted)}
 .shell{max-width:1352px;margin:0 auto;border:1px solid var(--bd);border-width:1px 1px 0}
 /* tab bar */
-.tabbar{display:flex;align-items:stretch;background:#e4ebf2;border-bottom:1px solid #cfd9e4}
+.tabbar{display:flex;align-items:stretch;background:#e4ebf2;border-bottom:1px solid var(--ln)}
 .tabs{display:flex}.tabs button{display:flex;align-items:center;gap:9px;border:0;border-right:1px solid #cfd9e4;background:transparent;font:500 14px var(--font);color:var(--muted);padding:0 25px;height:44px;cursor:pointer}
 .tabs button.on{background:#fff;color:var(--fg);font-weight:600;box-shadow:0 1px 0 #fff}.tabs button.on svg{color:#0ea5e9}
 .resw{position:relative}.chgw{position:absolute;z-index:1;top:13px;right:16px;display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:18px;color:#475569}.chgw .sw{margin-left:2px}
@@ -23,7 +23,7 @@ button,select,input{font-family:inherit}
 .info{display:inline-flex;width:14px;height:14px;border-radius:50%;border:1px solid #94a3b8;color:#64748b;font:500 9px/1 var(--font);align-items:center;justify-content:center;cursor:help;flex:none}
 /* panels */
 .grid{display:grid;grid-template-columns:1fr 1fr}
-.pane{padding:20px 36px 28px;min-width:0}.pane.r{background:#f6f9fc;border-left:1px solid var(--bd);display:flex;flex-direction:column}
+.pane{padding:20px 36px 28px;min-width:0}.pane.r{background:#f3f7fa;border-left:1px solid var(--ln);display:flex;flex-direction:column}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;min-height:36px}.ph .pb{padding-top:2px}.ph h2{font:700 22px/36px var(--font);letter-spacing:-.4px;margin:0}.ph p{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .capw{display:grid;grid-template-columns:auto 170px;column-gap:12px;align-items:center;flex:none}.capw label{display:flex;align-items:center;gap:6px;font:600 13px/18px var(--font)}.capw .inp{font-size:15px}.capw .ferr{grid-column:2}
 .pb{display:flex;gap:8px}
@@ -85,11 +85,11 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .qrow{display:flex;align-items:center;gap:8px;margin-top:10px}.qv{font:700 28px/36px var(--font);letter-spacing:-.6px;color:var(--green);margin-right:4px}.qv small{font:500 15px var(--font);color:var(--muted);letter-spacing:0}.hero.a .qv{color:var(--amber)}.hero.x .qv{color:var(--red)}.hero.n .qv{color:var(--muted)}
 .dep{margin-left:auto;text-align:right;font-size:12px;line-height:17px;color:var(--muted)}.dep b{display:block;color:var(--fg);font-weight:600;font-size:14px}
 .qs{font-size:12.5px;line-height:18px;color:#475569;margin-top:2px}.qs b{font-weight:600;color:var(--fg)}
-.mn{display:flex;gap:24px;margin-top:12px;padding-top:11px;border-top:1px solid var(--bd);font-size:12.5px;line-height:18px;color:var(--muted)}.mn b{font-weight:600;color:#475569;margin-left:4px}.mn .use b{color:var(--fg)}.mn .mu{color:var(--green);font-weight:600;font-size:11.5px;margin-left:6px}
+.mn{display:flex;gap:24px;margin-top:12px;padding-top:11px;border-top:1px solid var(--ln);font-size:12.5px;line-height:18px;color:var(--muted)}.mn b{font-weight:600;color:#475569;margin-left:4px}.mn .use b{color:var(--fg)}.mn .mu{color:var(--green);font-weight:600;font-size:11.5px;margin-left:6px}
 .alloc{margin-top:9px;font-size:12.5px;color:var(--muted)}.alloc .h{display:flex;justify-content:space-between}.alloc b{font-weight:600;color:#334155}
 .bar{position:relative;height:6px;border-radius:99px;background:#e2e8f0;margin-bottom:6px}.bar i{display:block;height:100%;border-radius:99px;background:var(--green)}.bar i.x{background:var(--red)}.bar em{position:absolute;top:-3px;width:2px;height:12px;background:#475569}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 0}.tiles.f4{grid-template-columns:1.34fr 1.34fr 1.06fr .8fr}
-.tile{padding:0 16px;min-width:0}.f4 .tile{padding:0 12px}.tile+.tile{border-left:1px solid var(--bd)}.tile .l{font:500 12.5px/17px var(--font);color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap}
+.tile{padding:0 16px;min-width:0}.f4 .tile{padding:0 12px}.tile+.tile{border-left:1px solid var(--ln)}.tile .l{font:500 12.5px/17px var(--font);color:var(--muted);display:flex;gap:5px;align-items:center;white-space:nowrap}
 .tile .v em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.85;margin-left:3px;white-space:nowrap;line-height:1}.f4 .tile .v em{font-size:11.5px;margin-left:0}.tile .v{font:700 17px/25px var(--font);margin-top:1px}.tile .s{font-size:12px;line-height:16px;color:var(--muted)}.v.red{color:var(--red)}.v.grn{color:var(--green)}
 .msg{margin-top:10px;border-radius:8px;padding:8px 12px;font-size:12.5px;line-height:18px;border:1px solid}.msg.w{background:var(--amber-bg);color:#92400e;border-color:var(--amber-bd)}.msg.e{background:var(--red-bg);color:#9f1239;border-color:var(--red-bd)}.msg.i{background:var(--blue-bg);color:#1e40af;border-color:var(--blue-bd)}.msg.ok{background:var(--green-bg);color:#047857;border-color:var(--green-bd)}
 .msg b{font-weight:600}.msg ul{margin:4px 0 0;padding-left:16px}.msg a{color:inherit}
@@ -106,6 +106,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .grip{width:6px;height:10px;background:radial-gradient(circle,currentColor 1px,transparent 1.2px) 0 0/3px 3px;opacity:.8}
 .hc.g{background:var(--green-bg);border-color:var(--green-bd)}.hc.a{background:var(--amber-bg);border-color:#fde08a}.hc.r{background:var(--red-bg);border-color:var(--red-bd)}.hc.g .hv{color:#047857}.hc.a .hv{color:var(--amber)}.hc.r .hv{color:#be123c}.hc.g .hk,.hc.a .hk,.hc.r .hk,.hc.g .hs,.hc.a .hs,.hc.r .hs{color:#475569}
 #left .box,#left select.sel,#left .step .sb,#left .cp button,#left .dirs button{height:40px}#left .lv3 .box{height:42px}#left .f,#left .row,#left .dirs,#left .prs{margin-bottom:26px}#left .levr{margin:-15px 0 22px}.hc{padding-top:11px;padding-bottom:11px}.hp{background:#fff;min-height:154px;display:flex;flex-direction:column}.hg{flex:1}
+#left .ms{margin-bottom:26px}#left .cdet{margin:-8px 0 14px}.dv{height:1px;background:var(--ln);margin:-8px 0 18px}
 .gempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:30px}
 /* below */
 .jr{border:0;padding:0;border-radius:14px;width:min(960px,calc(100vw - 48px));max-height:min(680px,calc(100vh - 64px));box-shadow:0 24px 64px rgba(15,23,42,.28);color:var(--fg);overflow:hidden}.jr[open]{display:flex;flex-direction:column}.jr::backdrop{background:rgba(15,23,42,.42)}
@@ -285,14 +286,16 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
    <input class="inp" id="q" autocomplete="off" aria-label="Search instrument" placeholder="${seg==='equity'?'RELIANCE, TCS, INFY':'NIFTY, BANKNIFTY'}" value="${instLabel()}"><div class="strip" id="strip"></div></div><div class="dd hide" id="dd"></div></div></div>
  <div class="dirs">${dirs.map((x,i)=>`<button class="${(i?-1:1)===s.dir?'on':''} ${i?'sh':''}" data-dir="${i?-1:1}">${IC(i?dn:up)}${x}</button>`).join('')}</div>
  ${seg==='equity'&&s.dir<0?`<div class="levr"><span>Intraday short (MIS), squared off before close</span><label class="mi">Leverage <input id="lev" inputmode="decimal" aria-label="Intraday leverage" value="${st.lev||''}">×</label></div>`:''}
- ${opt?`<div class="row r3"><div><div class="lbl"><span>Expiry</span></div>${expSel(EXP)}</div><div><div class="lbl"><span>Strike</span></div><select class="sel" id="strike">${strikes}</select></div><div><div class="lbl"><span>Call or put</span></div><div class="cp"><button class="${s.right==='CE'?'on':''}" data-right="CE">Call (CE)</button><button class="${s.right==='PE'?'on':''}" data-right="PE">Put (PE)</button></div></div></div>
+ ${opt?`<div class="dv"></div><div class="row r3"><div><div class="lbl"><span>Expiry</span></div>${expSel(EXP)}</div><div><div class="lbl"><span>Strike</span></div><select class="sel" id="strike">${strikes}</select></div><div><div class="lbl"><span>Call or put</span></div><div class="cp"><button class="${s.right==='CE'?'on':''}" data-right="CE">Call (CE)</button><button class="${s.right==='PE'?'on':''}" data-right="PE">Put (PE)</button></div></div></div>
   <details class="cdet" id="cdet"></details>
   <a class="ms" href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener"><span><b>Trading more than one leg?</b> Build spreads, straddles and condors in Option Studio.</span><span class="go">Open Option Studio →</span></a>`:''}
+ <div class="dv"></div>
  <div class="row rr"><div><div class="lbl"><span>Risk Per Trade ${tip('The most you are willing to lose if the stop is hit')}</span><span class="chips">${[0.5,1,1.5,2].map(v=>`<button class="chip" data-qr="${v}">${v}%</button>`).join('')}</span></div>
    <div class="box"><span class="seg"><button data-rm="pct" class="${st.riskMode==='pct'?'on':''}">%</button><button data-rm="rs" class="${st.riskMode==='rs'?'on':''}">₹</button></span><input class="inp" id="risk" inputmode="decimal" aria-label="Risk per trade" value="${(st.riskMode==='pct'?st.riskPct:st.riskRs)||''}"></div><div class="help" id="riskHelp"></div></div>
   <div><div class="lbl"><span>Max Allocation ${tip('The most capital one position may use')}</span></div><div class="box"><input class="inp" id="alloc" inputmode="decimal" aria-label="Max allocation percent" value="${st.alloc||''}"><span class="u e">%</span></div><div class="help" id="allocHelp"></div></div></div>
  ${isLot()?`<div class="row ${fut?'r3':'r2'}">${fut?`<div><div class="lbl"><span>Expiry</span></div>${expSel(FUT_EXP)}</div>`:''}<div><div class="lbl"><span>Lots</span><label class="mi" title="Set by the exchange for this expiry. You can edit it.">Lot size <input id="lotSize" inputmode="numeric" aria-label="Lot size" value="${s.lotSize||''}"></label></div><div class="step"><button class="sb" data-qs="-1" aria-label="One lot fewer">−</button><div class="box"><input class="inp" id="lots" inputmode="numeric" aria-label="Lots"></div><button class="sb" data-qs="1" aria-label="One lot more">+</button></div><div class="help" id="lotHelp"></div></div>
   <div><div class="lbl"><span>${fut||short?'Margin per lot':'Premium per lot'}</span></div>${short?`<div class="box"><span class="u">₹</span><input class="inp" id="smargin" aria-label="Margin per lot" value="${s.shortMargin||''}"></div>`:`<div class="box ro"><input class="inp ro" id="perLot" aria-label="Per lot" readonly></div>`}<div class="help" id="perLotHelp"></div></div></div>`:''}
+ <div class="dv"></div>
  <div class="lv3">
   <div><div class="lbl"><span>Entry</span><button class="ltp" data-live title="Use the live price">LTP</button></div><div class="box"><span class="u">₹</span><input class="inp" id="e" inputmode="decimal" aria-label="Entry price"></div><div class="dist" id="eCap"></div></div>
   <div><div class="lbl"><span>Stop</span></div><div class="box"><input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}">${unit('sm',s.sm)}</div><div class="dist" id="sCap"></div></div>

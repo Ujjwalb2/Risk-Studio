@@ -29,6 +29,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - No Advanced Options bar. Lot size sits beside "Lots" (set from the exchange, editable). Intraday leverage shows under Long / Short only when Short is selected in Equity.
 
 ## Keep it uncluttered
+- Sections are separated by clear lines (#aebbc9): instrument and direction, contract (Options), risk and size, trade levels. The same line splits the two panels and the figures in the result cards. Card and input borders are #d0d9e3.
 - Entry, Stop and Target are three columns. Points from entry show on hover over Stop and Target. All tags sit on one line below: stop on the left, target on the right.
 - Typing or dragging a price is the custom value: no tag stays selected, and a custom target shows its R below the box. A caption appears only when needed (error, live price differs, price for a typed %).
 - One selected style for presets (soft blue) and one for unit switches (white on grey). No solid black blocks.
