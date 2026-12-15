@@ -38,5 +38,8 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - The chart shows up to one R level beyond the target, so the blocks fill the space. Labels move apart when the stop is very close; an R row hides if it has no room. With no target, only the red block and the R levels show.
 - "N losses in a row = -10%" shows when hovering the risk amount.
 
+## Removed message
+- "Above the 0.5–2% range most traders use" no longer shows. The warning above 5% risk stays.
+
 ## Left out of the designer's UI
 - Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns and the price-axis graph.

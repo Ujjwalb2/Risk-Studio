@@ -258,7 +258,7 @@ function calc(){const s=S(),seg=st.seg,d=s.dir,e=s.e,lotW=isLot(),lot=lotW?s.lot
   limit:qc<qr?'alloc':'risk',overRisk:q>qr,overAlloc:q>qc,overCap:q>qcap});
  /* warnings (amber), same rules as live, plus ours */
  const rp=risk/st.cap*100;
- if(rp>5)o.warns.push('Risk per trade is above 5%');else if(rp>2)o.warns.push('Above the 0.5–2% range most traders use');
+ if(rp>5)o.warns.push('Risk per trade is above 5%');
  if(qr===0)o.warns.push(`Risk budget is below 1 ${lotW?'lot':'share'}. One ${lotW?'lot':'share'} risks ${inr(dist*lot+(st.charges?chg:0))}`);
  const posVal=q*e*lot;if(!fut&&!opt&&posVal>st.cap&&q<=qcap)o.warns.push('Position value is larger than trading capital');
  if(fut){o.fut={notional:q*e*lot,lev:e*lot/need1,minCap:need1,ideal:(dist*lot+chg)/(rp/100),enough:st.cap>=q*need1,short:Math.max(0,q*need1-st.cap)};
