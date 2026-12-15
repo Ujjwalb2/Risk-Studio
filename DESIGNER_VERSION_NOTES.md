@@ -6,7 +6,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 ## Taken from the designer's UI
 - Two equal panels: Enter Details (left), Your Results (right), with segment tabs on top.
 - Full-width Long / Short (Buy / Sell) buttons; red when short or sell.
-- Trading capital moves into the left panel. The search box shows name, exchange, price and change.
+- The search box shows name, exchange, price and change.
 - Result card with a large quantity, then three tiles (four for futures: Leverage).
 - Trade Health with Good / OK tags, coloured bars and "2/3 healthy".
 - Copy button, Advanced Options, FAQ as two columns of cards.
@@ -19,6 +19,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Every empty, error and warning state.
 
 ## New or changed
+- Trading capital sits at the top of Enter Details, beside the title. One value is shared by Equity, Futures and Options.
 - − / + beside the quantity works for shares as well as lots. After a change: "You chose 57 · your rules allow 56 · Use 56".
 - The result card turns amber over the risk rule, and red over the allocation or capital.
 - Copy puts a plain-text plan on the clipboard. Save and Copy are disabled until the trade is valid.

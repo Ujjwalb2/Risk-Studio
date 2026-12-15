@@ -25,6 +25,7 @@ button,select,input{font-family:inherit}
 .grid{display:grid;grid-template-columns:1fr 1fr}
 .pane{padding:28px 36px 32px;min-width:0}.pane.r{background:var(--panel);display:flex;flex-direction:column}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;min-height:50px}.ph h2{font:700 22px/28px var(--font);letter-spacing:-.4px;margin:0}.ph p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.capw{width:212px;flex:none}.capw label{display:flex;align-items:center;gap:6px;font:600 12.5px/16px var(--font);margin-bottom:5px}.capw .inp{font-size:15px}.pane:not(.r) .ph{gap:16px}
 .pb{display:flex;gap:8px}
 .btn{height:32px;border-radius:8px;border:1px solid var(--bd);background:#fff;font:600 12.5px var(--font);cursor:pointer;color:#334155;padding:0 12px;display:inline-flex;gap:6px;align-items:center}
 .btn:hover{border-color:#cbd5e1}.btn.p{background:var(--green);border-color:var(--green);color:#fff}.btn.p:hover{background:#047857}.btn:disabled{opacity:.45;cursor:default}
@@ -127,7 +128,8 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
   <button data-seg="options"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Options</button></div>
   <div class="chgw"><span>Include charges in risk</span><span class="info" title="Brokerage, STT and exchange charges come out of your risk budget, so a stop-out costs at most what you set.">?</span><button class="sw" id="chg" aria-label="Include charges in risk"></button></div></div>
  <div class="grid">
-  <div class="pane"><div class="ph"><div><h2>Enter Details</h2><p id="lead"></p></div></div><div id="left"></div><div id="health"></div><div id="adv"></div></div>
+  <div class="pane"><div class="ph"><div><h2>Enter Details</h2><p id="lead"></p></div>
+   <div class="capw"><label for="cap">Trading Capital <span class="info" title="The account size you risk from. Used for Equity, Futures and Options.">?</span></label><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" autocomplete="off"></div><div class="ferr" id="capErr"></div></div></div><div id="left"></div><div id="health"></div><div id="adv"></div></div>
   <div class="pane r"><div class="ph"><h2>Your Results</h2><div class="pb"><button class="btn" data-reset>Reset</button><button class="btn" data-copy id="copyBtn">Copy</button><button class="btn p" data-save id="saveBtn">Save journal</button></div></div>
    <div id="result"></div>
    <div class="gc"><div class="gh"><span>TRADE PLAN</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div><div class="help" id="planNote"></div></div></div>
@@ -281,7 +283,6 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
  ${opt?`<div class="row r3"><div><div class="lbl"><span>Expiry</span></div>${expSel(EXP)}</div><div><div class="lbl"><span>Strike</span></div><select class="sel" id="strike">${strikes}</select></div><div><div class="lbl"><span>Call or put</span></div><div class="cp"><button class="${s.right==='CE'?'on':''}" data-right="CE">Call (CE)</button><button class="${s.right==='PE'?'on':''}" data-right="PE">Put (PE)</button></div></div></div>
   <details class="cdet" id="cdet"></details>
   <a class="ms" href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener"><span><b>Trading more than one leg?</b> Build spreads, straddles and condors in Option Studio.</span><span class="go">Open Option Studio →</span></a>`:''}
- <div class="f"><div class="lbl"><span>Trading Capital ${tip('The account size you risk from')}</span></div><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" aria-label="Trading capital"></div><div class="ferr" id="capErr"></div></div>
  <div class="row rr"><div><div class="lbl"><span>Risk Per Trade ${tip('The most you are willing to lose if the stop is hit')}</span><span class="chips">${[0.5,1,1.5,2].map(v=>`<button class="chip" data-qr="${v}">${v}%</button>`).join('')}</span></div>
    <div class="box"><span class="seg"><button data-rm="pct" class="${st.riskMode==='pct'?'on':''}">%</button><button data-rm="rs" class="${st.riskMode==='rs'?'on':''}">₹</button></span><input class="inp" id="risk" inputmode="decimal" aria-label="Risk per trade" value="${(st.riskMode==='pct'?st.riskPct:st.riskRs)||''}"></div><div class="help" id="riskHelp"></div></div>
   <div><div class="lbl"><span>Max Allocation ${tip('The most capital one position may use')}</span></div><div class="box"><input class="inp" id="alloc" inputmode="decimal" aria-label="Max allocation percent" value="${st.alloc||''}"><span class="u e">%</span></div><div class="help" id="allocHelp"></div></div></div>
@@ -325,7 +326,7 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  ['cap','risk','alloc','e','s','lots','lotSize','lev','smargin'].forEach(f=>{const el=$(f);if(el)el.classList.toggle('bad',!!c.bad?.[f==='smargin'?'margin':f])});
  if(c.bad?.lotSize||c.bad?.lev)$('advd').open=true;
  $('advSum').textContent=seg==='equity'?(s.dir<0?`Short leverage ${st.lev||'—'}×`:''):`Lot size ${s.lotSize||'—'}`;
- $('capErr').textContent=c.bad?.cap?'Trading capital must be greater than 0':'';
+ $('capErr').textContent=c.bad?.cap?'Must be greater than 0':'';
  $('atrMsg').textContent=seg!=='equity'?'':!i?'Pick a stock to use ATR or swing stops.':!i.atr?'ATR is unavailable for this stock.':'';
  const sized=!c.empty&&!c.errors.length;
  document.querySelectorAll('#left [data-qs="-1"]').forEach(b=>b.disabled=!(c.q>1));
