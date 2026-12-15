@@ -9,7 +9,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - The search box shows name, exchange, price and change.
 - Result card with a large quantity, then three tiles (four for futures: Leverage).
 - Trade Health with Good / OK tags, coloured bars and "2/3 healthy".
-- Copy button, Advanced Options, FAQ as two columns of cards.
+- Copy button, FAQ as two columns of cards.
 
 ## Kept from our prototype
 - Trade plan: 1R / 2R / 3R with price and profit after charges; drag entry, stop or target.
@@ -26,15 +26,15 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - − / + beside the quantity works for shares as well as lots. After a change: "You chose 57 · your rules allow 56 · Use 56".
 - The result card turns amber over the risk rule, and red over the allocation or capital.
 - Copy puts a plain-text plan on the clipboard. Save and Copy are disabled until the trade is valid.
-- Lot size and intraday leverage sit in Advanced Options, which opens by itself if either has an error.
+- No Advanced Options bar. Lot size sits beside "Lots" (set from the exchange, editable). Intraday leverage shows under Long / Short only when Short is selected in Equity.
 
 ## Keep it uncluttered
-- Entry, Stop and Target are three columns. The % from entry sits in the label row (hover for points). All tags sit on one line below: stop on the left, target on the right.
+- Entry, Stop and Target are three columns. Points from entry show on hover over Stop and Target. All tags sit on one line below: stop on the left, target on the right.
 - Typing or dragging a price is the custom value: no tag stays selected, and a custom target shows its R below the box. A caption appears only when needed (error, live price differs, price for a typed %).
 - One selected style for presets (soft blue) and one for unit switches (white on grey). No solid black blocks.
 - Result card: "Risk allows" and "Allocation allows" on one line. Hover shows the sum behind each.
 - Max loss, Reward and Risk : Reward share one card, split by thin lines.
-- Chart: a green "You make" block and a red "You lose" block, sized to price distance, amounts after charges. Labels on the block edges drag entry, stop and target.
+- Chart: a green "You make" block and a red "You lose" block, sized to price distance, amounts after charges, with the price move in % beside each amount. Labels on the block edges drag entry, stop and target.
 - The chart shows up to one R level beyond the target, so the blocks fill the space. Labels move apart when the stop is very close; an R row hides if it has no room. With no target, only the red block and the R levels show.
 - "N losses in a row = -10%" shows when hovering the risk amount.
 

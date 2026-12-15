@@ -46,7 +46,7 @@ select.sel{width:100%;height:36px;border:1px solid var(--bd);border-radius:7px;p
 .chips{display:flex;gap:4px}.chip{height:20px;border:1px solid transparent;background:transparent;border-radius:5px;padding:0 6px;font:500 11.5px var(--font);cursor:pointer;color:#475569}
 .chip.on{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)}
 .lv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.lv3 .box{height:38px}.lv3 .inp{font-size:14.5px;font-weight:600}.lv3 .dist{min-height:0;margin-top:5px}.lv3 .dist:empty{display:none}
-.pcv{font:600 12px/18px var(--font)}.ut{display:inline-flex;background:#f1f5f9;border-radius:6px;padding:2px;margin-right:6px;flex:none}.ut button{width:24px;height:21px;border:0;border-radius:5px;background:transparent;font:600 12px var(--font);color:var(--muted);cursor:pointer;padding:0}.ut button.on{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(15,23,42,.18)}
+.ut{display:inline-flex;background:#f1f5f9;border-radius:6px;padding:2px;margin-right:6px;flex:none}.ut button{width:24px;height:21px;border:0;border-radius:5px;background:transparent;font:600 12px var(--font);color:var(--muted);cursor:pointer;padding:0}.ut button.on{background:#fff;color:var(--fg);box-shadow:0 1px 2px rgba(15,23,42,.18)}
 .prs{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 22px;font-size:12px;color:var(--muted)}.sgr{display:flex;align-items:center;gap:5px;white-space:nowrap}.sgr span{margin-right:3px}.sgr button{height:28px;border:1px solid var(--bd);border-radius:7px;background:#fff;font:500 12.5px var(--font);color:#475569;cursor:pointer;padding:0 8px}.sgr button:hover:not(.on):not(:disabled){border-color:#94a3b8}.sgr button.on{background:var(--blue-bg);border-color:#93c5fd;color:#1d4ed8;font-weight:600}.sgr button:disabled{opacity:.4;cursor:not-allowed}
 .prs{margin-top:10px;font-size:11.5px}.prs .sgr{gap:4px}.prs .sgr button{height:22px;border-radius:6px;padding:0 7px;font-size:11.5px}
 .chip:disabled{opacity:.45;cursor:not-allowed}.chip:not(.on):not(:disabled):hover{border-color:#94a3b8}
@@ -78,7 +78,8 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .hc{border:1px solid var(--bd);border-radius:8px;padding:9px 10px;background:#fff}.hc .hk{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
 .tag{font:600 10.5px/15px var(--font);border:1px solid;border-radius:99px;padding:1px 7px}.g .tag{color:var(--green);background:var(--green-bg);border-color:var(--green-bd)}.a .tag{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-bd)}.r .tag{color:var(--red);background:var(--red-bg);border-color:var(--red-bd)}
 .hc .hv{font:700 17px/24px var(--font);margin:3px 0 1px}.hc .hs{font-size:11.5px;line-height:15px;color:var(--muted)}
-.adv{border:1px solid var(--bd);border-radius:8px;background:var(--sec);margin-top:14px;font-size:13px}.adv summary{display:flex;align-items:center;gap:8px;padding:9px 12px;font-weight:500;color:#334155}.adv summary em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);font-weight:400}.adv .in{padding:2px 12px 12px;display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}.adv .in .help{margin:0}
+.mi{display:inline-flex;align-items:center;gap:5px;font:400 12px/18px var(--font);color:var(--muted);white-space:nowrap}.mi input{width:40px;height:20px;border:1px solid var(--bd);border-radius:5px;background:#fff;font:600 12px var(--font);color:var(--fg);text-align:center;padding:0;outline:0}.mi input:focus{border-color:#94a3b8;box-shadow:0 0 0 3px rgba(148,163,184,.22)}.mi input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,72,.12)}
+.levr{display:flex;justify-content:space-between;align-items:center;margin:-12px 0 20px;font-size:12px;line-height:18px;color:var(--muted)}
 /* result */
 .hero{border:1px solid var(--green-bd);border-radius:12px;padding:14px 16px;background:linear-gradient(160deg,#ecfdf5 0,#fff 45%);box-shadow:0 1px 3px rgba(5,150,105,.08)}
 .hero.a{border-color:var(--amber-bd);background:linear-gradient(160deg,var(--amber-bg) 0,#fff 45%)}.hero.x{border-color:var(--red-bd);background:linear-gradient(160deg,var(--red-bg) 0,#fff 45%)}.hero.n{border-color:var(--bd);background:#fff}
@@ -100,12 +101,13 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 /* graph */
 .gc{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin-top:12px;flex:1;display:flex;flex-direction:column}
 .gh{display:flex;justify-content:space-between;font:600 13px/18px var(--font);margin-bottom:8px;color:#334155}.gh span:last-child{font-weight:400;font-size:12px;color:var(--muted)}
-.plan{position:relative;flex:1;min-height:230px;background:#fff;user-select:none;overflow:hidden}
+.plan{position:relative;flex:1;min-height:216px;background:#fff;user-select:none;overflow:hidden}
 .zone{position:absolute;left:0;right:0;border-radius:8px}.zone.w{background:#d1fae5;color:#047857}.zone.l{background:#ffe4e6;color:#be123c}
-.zt{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 12.5px/16px var(--font);white-space:nowrap}.zt b{display:block;font:700 22px/26px var(--font);letter-spacing:-.4px}.zt.sm{display:flex;gap:8px;align-items:baseline}.zt.sm b{font-size:16px;line-height:20px}.zt.mut{color:var(--muted);font-size:12.5px}
+.zt{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:500 12.5px/15px var(--font);white-space:nowrap}.zt span{display:block}.zt em{font-style:normal;font-size:13px;font-weight:600;margin-left:5px;opacity:.85}.zt b{font:700 22px/24px var(--font);letter-spacing:-.4px}.zt.sm{display:flex;gap:8px;align-items:baseline}.zt.sm b{font-size:16px;line-height:20px}.zt.mut{color:var(--muted);font-size:12.5px}
 .lv{position:absolute;left:0;right:0;height:0}.lv .ln{position:absolute;left:46%;right:0;top:-.75px;border-top:1.5px dashed #cbd5e1}.lv.in .ln{border-color:#fff}.lv .rl{position:absolute;right:16px;font:500 12px/16px var(--font);color:var(--muted);white-space:nowrap}.lv.in .rl{color:#047857}
 .lv .hit{position:absolute;left:0;right:0;top:-9px;height:18px;cursor:ns-resize;touch-action:none}.lv .tg{position:absolute;right:14px;height:26px;border-radius:99px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;color:#fff;font:600 12.5px/26px var(--font);white-space:nowrap;cursor:ns-resize;touch-action:none;transition:box-shadow .12s}.lv.drag:hover .tg{box-shadow:0 2px 8px rgba(15,23,42,.25)}.lv.act{z-index:3}.lv.act .tg{box-shadow:0 0 0 4px rgba(37,99,235,.22)}
 .grip{width:6px;height:10px;background:radial-gradient(circle,currentColor 1px,transparent 1.2px) 0 0/3px 3px;opacity:.8}
+#left .box,#left select.sel,#left .step .sb,#left .cp button,#left .dirs button{height:40px}#left .lv3 .box{height:42px}#left .f,#left .row,#left .dirs,#left .prs{margin-bottom:26px}#left .levr{margin:-15px 0 22px}.hc{padding-top:11px;padding-bottom:11px}.hp{min-height:154px}
 .gempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:30px}
 /* below */
 .jr{border:0;padding:0;border-radius:14px;width:min(960px,calc(100vw - 48px));max-height:min(680px,calc(100vh - 64px));box-shadow:0 24px 64px rgba(15,23,42,.28);color:var(--fg);overflow:hidden}.jr[open]{display:flex;flex-direction:column}.jr::backdrop{background:rgba(15,23,42,.42)}
@@ -134,7 +136,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
   </div>
  <div class="grid">
   <div class="pane"><div class="ph"><div><h2>Enter Details</h2></div>
-   <div class="capw"><label for="cap">Trading Capital <span class="info" title="The account size you risk from. Used for Equity, Futures and Options.">?</span></label><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" autocomplete="off"></div><div class="ferr" id="capErr"></div></div></div><div id="left"></div><div id="health"></div><div id="adv"></div></div>
+   <div class="capw"><label for="cap">Trading Capital <span class="info" title="The account size you risk from. Used for Equity, Futures and Options.">?</span></label><div class="box"><span class="u">₹</span><input class="inp" id="cap" inputmode="numeric" autocomplete="off"></div><div class="ferr" id="capErr"></div></div></div><div id="left"></div><div id="health"></div></div>
   <div class="pane r"><div class="ph"><h2>Your Results</h2><div class="pb"><button class="btn" data-reset>Reset</button><button class="btn" data-copy id="copyBtn">Copy</button><button class="btn p" data-save id="saveBtn">Save journal</button><button class="btn dots" id="jrBtn" data-jr aria-label="Saved journal" title="Saved journal"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div></div>
    <div class="resw"><div class="chgw"><span>Include charges in risk</span><span class="info" title="Brokerage, STT and exchange charges come out of your risk budget, so a stop-out costs at most what you set.">?</span><button class="sw" id="chg" aria-label="Include charges in risk"></button></div><div id="result"></div></div>
    <div class="gc"><div class="gh"><span>Trade Plan</span><span>Drag entry, stop or target</span></div><div class="plan" id="plan"></div><div class="help" id="planNote"></div></div></div>
@@ -269,7 +271,7 @@ const CHEV=`<span class="chev">${IC('m6 9 6 6 6-6')}</span>`;
 const tip=t=>`<span class="info" title="${t}">?</span>`;
 const pctTxt=v=>v.toFixed(2).replace(/\.?0+$/,'')+'%';
 const instLabel=()=>{const i=S().inst;return i?i.sym+(i.name?' — '+i.name:''):''};
-function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futures',advOpen=$('advd')?.open;
+function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futures';
  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
  $('chg').classList.toggle('off',!st.charges);
  const up='m3 17 6-6 4 4 8-8M15 7h6v6',dn='m3 7 6 6 4-4 8 8M15 17h6v-6';
@@ -284,23 +286,21 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
   <div class="sx"><div class="box"><svg class="mg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
    <input class="inp" id="q" autocomplete="off" aria-label="Search instrument" placeholder="${seg==='equity'?'RELIANCE, TCS, INFY':'NIFTY, BANKNIFTY'}" value="${instLabel()}"><div class="strip" id="strip"></div></div><div class="dd hide" id="dd"></div></div></div>
  <div class="dirs">${dirs.map((x,i)=>`<button class="${(i?-1:1)===s.dir?'on':''} ${i?'sh':''}" data-dir="${i?-1:1}">${IC(i?dn:up)}${x}</button>`).join('')}</div>
+ ${seg==='equity'&&s.dir<0?`<div class="levr"><span>Intraday short (MIS), squared off before close</span><label class="mi">Leverage <input id="lev" inputmode="decimal" aria-label="Intraday leverage" value="${st.lev||''}">×</label></div>`:''}
  ${opt?`<div class="row r3"><div><div class="lbl"><span>Expiry</span></div>${expSel(EXP)}</div><div><div class="lbl"><span>Strike</span></div><select class="sel" id="strike">${strikes}</select></div><div><div class="lbl"><span>Call or put</span></div><div class="cp"><button class="${s.right==='CE'?'on':''}" data-right="CE">Call (CE)</button><button class="${s.right==='PE'?'on':''}" data-right="PE">Put (PE)</button></div></div></div>
   <details class="cdet" id="cdet"></details>
   <a class="ms" href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener"><span><b>Trading more than one leg?</b> Build spreads, straddles and condors in Option Studio.</span><span class="go">Open Option Studio →</span></a>`:''}
  <div class="row rr"><div><div class="lbl"><span>Risk Per Trade ${tip('The most you are willing to lose if the stop is hit')}</span><span class="chips">${[0.5,1,1.5,2].map(v=>`<button class="chip" data-qr="${v}">${v}%</button>`).join('')}</span></div>
    <div class="box"><span class="seg"><button data-rm="pct" class="${st.riskMode==='pct'?'on':''}">%</button><button data-rm="rs" class="${st.riskMode==='rs'?'on':''}">₹</button></span><input class="inp" id="risk" inputmode="decimal" aria-label="Risk per trade" value="${(st.riskMode==='pct'?st.riskPct:st.riskRs)||''}"></div><div class="help" id="riskHelp"></div></div>
   <div><div class="lbl"><span>Max Allocation ${tip('The most capital one position may use')}</span></div><div class="box"><input class="inp" id="alloc" inputmode="decimal" aria-label="Max allocation percent" value="${st.alloc||''}"><span class="u e">%</span></div><div class="help" id="allocHelp"></div></div></div>
- ${isLot()?`<div class="row ${fut?'r3':'r2'}">${fut?`<div><div class="lbl"><span>Expiry</span></div>${expSel(FUT_EXP)}</div>`:''}<div><div class="lbl"><span>Lots</span></div><div class="step"><button class="sb" data-qs="-1" aria-label="One lot fewer">−</button><div class="box"><input class="inp" id="lots" inputmode="numeric" aria-label="Lots"></div><button class="sb" data-qs="1" aria-label="One lot more">+</button></div><div class="help" id="lotHelp"></div></div>
+ ${isLot()?`<div class="row ${fut?'r3':'r2'}">${fut?`<div><div class="lbl"><span>Expiry</span></div>${expSel(FUT_EXP)}</div>`:''}<div><div class="lbl"><span>Lots</span><label class="mi" title="Set by the exchange for this expiry. You can edit it.">Lot size <input id="lotSize" inputmode="numeric" aria-label="Lot size" value="${s.lotSize||''}"></label></div><div class="step"><button class="sb" data-qs="-1" aria-label="One lot fewer">−</button><div class="box"><input class="inp" id="lots" inputmode="numeric" aria-label="Lots"></div><button class="sb" data-qs="1" aria-label="One lot more">+</button></div><div class="help" id="lotHelp"></div></div>
   <div><div class="lbl"><span>${fut||short?'Margin per lot':'Premium per lot'}</span></div>${short?`<div class="box"><span class="u">₹</span><input class="inp" id="smargin" aria-label="Margin per lot" value="${s.shortMargin||''}"></div>`:`<div class="box ro"><input class="inp ro" id="perLot" aria-label="Per lot" readonly></div>`}<div class="help" id="perLotHelp"></div></div></div>`:''}
  <div class="lv3">
   <div><div class="lbl"><span>Entry</span><button class="ltp" data-live title="Use the live price">LTP</button></div><div class="box"><span class="u">₹</span><input class="inp" id="e" inputmode="decimal" aria-label="Entry price"></div><div class="dist" id="eCap"></div></div>
-  <div><div class="lbl"><span>Stop</span><span class="pcv dn" id="sPc"></span></div><div class="box"><input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}">${unit('sm',s.sm)}</div><div class="dist" id="sCap"></div></div>
-  <div><div class="lbl"><span>Target <span class="opt">Optional</span></span><span class="pcv up" id="tPc"></span></div><div class="box"><input class="inp" id="t" inputmode="decimal" aria-label="Target, optional" placeholder="Optional">${unit('tm',s.tm)}</div><div class="dist" id="tCap"></div></div></div>
+  <div><div class="lbl"><span>Stop</span></div><div class="box"><input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}">${unit('sm',s.sm)}</div><div class="dist" id="sCap"></div></div>
+  <div><div class="lbl"><span>Target <span class="opt">Optional</span></span></div><div class="box"><input class="inp" id="t" inputmode="decimal" aria-label="Target, optional" placeholder="Optional">${unit('tm',s.tm)}</div><div class="dist" id="tCap"></div></div></div>
  <div class="prs"><div class="sgr" role="group" aria-label="Stop presets"><span>Stop</span>${ps.slice(1).map(([k,l,dis])=>`<button data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</div><div class="sgr" role="group" aria-label="Target presets"><span>Target</span>${[1,2,3].map(r=>`<button data-tgt="${r}">${r}R</button>`).join('')}</div></div>
  <div id="optFit"></div><div class="help" id="atrMsg"></div>`;
- $('adv').innerHTML=`<details class="adv" id="advd" ${advOpen?'open':''}><summary>${IC('M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4')}Advanced Options<em id="advSum"></em>${CHEV}</summary><div class="in">${seg==='equity'
-  ?`<div class="box"><input class="inp" id="lev" inputmode="decimal" aria-label="Intraday leverage" value="${st.lev||''}"><span class="u e">×</span></div><div class="help">Intraday leverage for shorts. Shorts are MIS: they square off before close and use intraday charges.</div>`
-  :`<div class="box"><input class="inp" id="lotSize" inputmode="numeric" aria-label="Lot size" value="${s.lotSize||''}"></div><div class="help">Lot size. Set from the exchange for this expiry; you can edit it.</div>`}</div></details>`;
  syncInputs(true);update()}
 
 function syncInputs(force){const s=S(),pc=v=>s.e>0&&v!=null?+(Math.abs(v-s.e)/s.e*100).toFixed(2):null;[['e',s.e],['s',s.sm==='pct'?(s.stop==='upct'?s.sPct:pc(s.s)):s.s],['t',s.tm==='pct'?(s.tgt==='p'?s.tPct:pc(s.t)):s.t]].forEach(([k,v])=>{const el=$(k);if(el&&(force||document.activeElement!==el))el.value=v==null||v===''?'':(+v).toFixed(2)});
@@ -328,8 +328,6 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  document.querySelectorAll('[data-qr]').forEach(b=>b.classList.toggle('on',st.riskMode==='pct'&&st.riskPct===+b.dataset.qr));
  /* field-level red states, exactly the fields the error is about */
  ['cap','risk','alloc','e','s','lots','lotSize','lev','smargin'].forEach(f=>{const el=$(f);if(el)el.classList.toggle('bad',!!c.bad?.[f==='smargin'?'margin':f])});
- if(c.bad?.lotSize||c.bad?.lev)$('advd').open=true;
- $('advSum').textContent=seg==='equity'?(s.dir<0?`Short leverage ${st.lev||'—'}×`:''):`Lot size ${s.lotSize||'—'}`;
  $('capErr').textContent=c.bad?.cap?'Must be greater than 0':'';
  $('atrMsg').textContent=seg!=='equity'?'':!i?'Pick a stock to use ATR or swing stops.':!i.atr?'ATR is unavailable for this stock.':'';
  const sized=!c.empty&&!c.errors.length;
@@ -346,9 +344,8 @@ function update(){const c=calc(),s=S(),seg=st.seg,opt=seg==='options',fut=seg===
  $('eCap').innerHTML=SIM.noPrice&&seg==='equity'?'<span class="dn">Live price unavailable. Type the entry.</span>':i&&s.e&&Math.abs(s.e-L)>1e-6?`Live ₹${px(L)}`:'';
  $('e').title=g?`ATR ₹${px(g)}`:'';
  $('t').classList.toggle('bad',!!c.terr);
- const sOk=c.dist>0&&sized,tOk=c.dist>0&&!c.terr&&!c.tnone,sg=(v,up)=>(up?'+':'−')+v,dp=opt?0:2;
- $('sPc').textContent=sOk?sg((c.dist/s.e*100).toFixed(dp)+'%',s.dir<0):'';$('tPc').textContent=tOk?sg((c.tdist/s.e*100).toFixed(dp)+'%',s.dir>0):'';
- $('sPc').title=sOk?`${px(c.dist)} points from entry`:'';$('tPc').title=tOk?`${px(c.tdist)} points from entry`:'';
+ const sOk=c.dist>0&&sized,tOk=c.dist>0&&!c.terr&&!c.tnone;
+ $('s').title=sOk?`${px(c.dist)} points from entry`:'';$('t').title=tOk?`${px(c.tdist)} points from entry`:'';
  if(sOk)$('sCap').innerHTML=s.sm==='pct'?`= ₹${px(s.s)}`:'';else{const se=c.errors?.find(m=>/^Stop-loss/.test(m));$('sCap').innerHTML=se?`<span class="dn">${se}</span>`:''}
  $('tCap').innerHTML=tOk?[s.tm==='pct'?`= ₹${px(s.t)}`:'',s.tgt>0?'':`${c.rr.toFixed(1)}R`].filter(Boolean).join(' · '):c.terr?`<span class="dn">${c.terr}</span>`:'';
  document.querySelectorAll('[data-stop]').forEach(b=>b.classList.toggle('on',b.dataset.stop===(s.stop==='upct'?'manual':s.stop)));
@@ -393,7 +390,7 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  else if(fut&&c.q>0&&!c.overAlloc)msgs.push(['ok',`<b>Within your ${pctTxt(rp)}.</b> One stop-out costs ${lossPct.toFixed(2)}% of capital.`]);
  c.warns.filter(w=>!/^Risk budget is below/.test(w)||c.q>0).forEach(w=>msgs.push(['w',w]));
  if(c.terr)msgs.push(['e',c.terr]);
- if(c.intra&&c.q>0)msgs.push(['i',`Intraday short at ${st.lev}× leverage. P&L is on the full ${inr(c.q*s.e)} position. A gap can fill beyond your stop, and the broker squares off before the close.`]);
+ if(c.intra&&c.q>0)msgs.push(['i',`Intraday short: P&L is on the full ${inr(c.q*s.e)} position. A gap can jump past your stop.`]);
  if(c.optShort&&c.q>0)msgs.push(['i','Selling options has open-ended risk. A gap can jump past your stop. Consider a hedge in <a href="https://dev.alphapad.in/option-studio" target="_blank" rel="noopener">Option Studio</a>.']);
  const tone=c.q===0||c.overCap||c.overAlloc||fut&&c.fut.level==='hi'?'x':c.overRisk?'a':'';
  out(`<div class="hero ${tone}"><div class="ql">${lblQ} ${tip('The smaller of what your risk allows and what your max allocation allows.')}</div>
@@ -432,13 +429,14 @@ function drawPlan(c){const P=$('plan');if(!P)return;const s=S();$('planNote').te
  const sc=scale(c),d=s.dir,lot=c.lot,q=c.q,yE=yOf(s.e,sc),yS=yOf(s.s,sc),yT=c.terr||c.tnone?null:yOf(s.t,sc);let zero=false;
  const net=g=>{const v=g-c.charges;return q?(v>=0?'+':'')+inr(v):'—'}; /* after charges, same as the result card */
  const pct=p=>{const v=(p-s.e)/s.e*100;return(v>0?'+':'−')+Math.abs(v).toFixed(2)+'%'};
- const zone=(a,b,k,t,v)=>{const H=Math.abs(a-b);return `<div class="zone ${k}" style="top:${Math.min(a,b)}px;height:${H}px">${H>=24?`<div class="zt ${H<44?'sm':''}">${t} <b class="mo">${v}</b></div>`:''}</div>`};
+ const tall=(a,b)=>Math.abs(a-b)>=24; /* a very thin block has no text, so its label carries the % */
+ const zone=(a,b,k,t,v,m)=>{const H=Math.abs(a-b);return `<div class="zone ${k}" style="top:${Math.min(a,b)}px;height:${H}px">${tall(a,b)?`<div class="zt ${H<40?'sm':''}">${t} <span><b class="mo">${v}</b> <em title="Price move from entry">${m} move</em></span></div>`:''}</div>`};
  /* the three draggable labels never sit on each other, even when the stop is very close */
  const qty=isLot()?q+' lot'+(q===1?'':'s'):q.toLocaleString('en-IN')+' shares';
- const L=[['e',yE,'#0f172a',`Entry ₹${px(s.e)} · ${qty}`],['s',yS,'#e11d48',`Stop ₹${px(s.s)} · ${pct(s.s)}`]];if(yT!=null)L.push(['t',yT,'#059669',`Target ₹${px(s.t)} · ${pct(s.t)}`]);
+ const L=[['e',yE,'#0f172a',`Entry ₹${px(s.e)} · ${qty}`],['s',yS,'#e11d48',`Stop ₹${px(s.s)}`+(tall(yE,yS)?'':' · '+pct(s.s))]];if(yT!=null)L.push(['t',yT,'#059669',`Target ₹${px(s.t)}`+(tall(yE,yT)?'':' · '+pct(s.t))]);
  L.sort((a,b)=>a[1]-b[1]);L.forEach((x,i)=>x[4]=i?Math.max(x[1],L[i-1][4]+29):x[1]);for(let i=L.length-1,m=PH-14;i>=0;i--){L[i][4]=Math.min(L[i][4],m);m=L[i][4]-29}
  const busy=L.map(x=>[x[4]-14,x[4]+14]),win=net(c.reward),y3=yOf(s.e+d*2*c.dist,sc);
- let h=zone(yE,yS,'l','You lose',q?inr(-c.loss):'—')+(yT!=null?zone(yE,yT,'w',c.reward>=c.charges?'You make':'After charges',win):`<div class="zt mut" style="top:${Math.max(16,Math.min(PH-16,y3))}px">Add a target to see what you make</div>`);
+ let h=zone(yE,yS,'l','You lose',q?inr(-c.loss):'—',pct(s.s))+(yT!=null?zone(yE,yT,'w',c.reward>=c.charges?'You make':'After charges',win,pct(s.t)):`<div class="zt mut" style="top:${Math.max(16,Math.min(PH-16,y3))}px">Add a target to see what you make</div>`);
  [1,2,3].forEach(k=>{const p=s.e+d*k*c.dist;if(st.seg==='options'&&p<=0){zero=true;return}const y=yOf(p,sc);if(y<0||y>PH||yT!=null&&Math.abs(y-yT)<3)return;
   const at=[y-18,y+2].find(a=>a>=0&&a+16<=PH&&!busy.some(b=>a<b[1]&&a+16>b[0]));if(at==null)return;busy.push([at,at+16]);
   h+=`<div class="lv ${yT!=null&&(yT-y)*d<0?'in':''}" data-lv="r${k}" style="top:${y}px"><span class="ln"></span><span class="rl" style="top:${at-y}px">${k}R · ₹${px(p)} · ${net(q*k*c.dist*lot)}</span></div>`});
