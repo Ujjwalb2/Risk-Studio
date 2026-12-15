@@ -30,7 +30,6 @@ button,select,input{font-family:inherit}
 .btn:hover{border-color:#cbd5e1}.btn.p{background:var(--green);border-color:var(--green);color:#fff}.btn.p:hover{background:#047857}.btn:disabled{opacity:.45;cursor:default}
 /* fields */
 .f{margin-bottom:18px}.row{display:grid;gap:16px;margin-bottom:18px;align-items:start}.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}.rr{grid-template-columns:1.43fr 1fr}
-.est{grid-template-columns:.78fr 1.22fr 1fr}
 .row>div{min-width:0}
 .lbl{font:600 13.5px/18px var(--font);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:20px;white-space:nowrap}
 .lbl>span:first-child{display:inline-flex;align-items:center;gap:6px}.opt{font:400 11px/14px var(--font);color:var(--muted)}
@@ -45,7 +44,9 @@ select.sel{width:100%;height:36px;border:1px solid var(--bd);border-radius:7px;p
 .seg button.on{background:var(--fg2);color:#fff;border-radius:5px;margin:2px}.seg button.on{width:42px}.seg.s button.on{width:24px}
 .chips{display:flex;gap:4px}.chip{height:20px;border:1px solid transparent;background:#f1f5f9;border-radius:5px;padding:0 6px;font:500 11.5px var(--font);cursor:pointer;color:#475569}
 .chip.on{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)}
-.chips.w{flex-wrap:wrap;gap:5px;margin-top:6px}.chips.w .chip{height:23px;border-radius:99px;border-color:var(--bd);background:#fff;padding:0 8px}.chips.w .chip.on{background:var(--fg2);border-color:var(--fg2);color:#fff}.chip:disabled{opacity:.45;cursor:not-allowed}.chip:not(.on):not(:disabled):hover{border-color:#94a3b8}
+.prs{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin-bottom:18px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.sgr{display:flex;background:#f1f5f9;border-radius:8px;padding:3px;gap:2px;min-width:0}.sgr button{flex:1 1 0;min-width:0;height:26px;border:0;border-radius:6px;background:transparent;font:500 12.5px var(--font);color:#475569;cursor:pointer;padding:0 4px;white-space:nowrap}.sgr button:hover:not(.on):not(:disabled){background:#e2e8f0}.sgr button.on{background:var(--fg2);color:#fff;font-weight:600}.sgr button:disabled{opacity:.4;cursor:not-allowed}
+.chip:disabled{opacity:.45;cursor:not-allowed}.chip:not(.on):not(:disabled):hover{border-color:#94a3b8}
 .ltp{border:0;background:transparent;color:var(--blue);font:600 12px var(--font);cursor:pointer;padding:2px 4px;border-radius:4px}.ltp:hover{background:var(--blue-bg)}
 .help,.dist{font-size:12px;line-height:17px;color:var(--muted);margin-top:5px}.dist{min-height:17px}.dist b,.help b{font-weight:600;color:#334155}
 .help a,.lnk,.qs a{color:var(--blue);text-decoration:underline;cursor:pointer;font-weight:500}
@@ -286,10 +287,11 @@ function buildLeft(){const s=S(),seg=st.seg,opt=seg==='options',fut=seg==='futur
   <div><div class="lbl"><span>Max Allocation ${tip('The most capital one position may use')}</span></div><div class="box"><input class="inp" id="alloc" inputmode="decimal" aria-label="Max allocation percent" value="${st.alloc||''}"><span class="u e">%</span></div><div class="help" id="allocHelp"></div></div></div>
  ${isLot()?`<div class="row ${fut?'r3':'r2'}">${fut?`<div><div class="lbl"><span>Expiry</span></div>${expSel(FUT_EXP)}</div>`:''}<div><div class="lbl"><span>Lots</span></div><div class="step"><button class="sb" data-qs="-1" aria-label="One lot fewer">−</button><div class="box"><input class="inp" id="lots" inputmode="numeric" aria-label="Lots"></div><button class="sb" data-qs="1" aria-label="One lot more">+</button></div><div class="help" id="lotHelp"></div></div>
   <div><div class="lbl"><span>${fut||short?'Margin per lot':'Premium per lot'}</span></div>${short?`<div class="box"><span class="u">₹</span><input class="inp" id="smargin" aria-label="Margin per lot" value="${s.shortMargin||''}"></div>`:`<div class="box ro"><input class="inp ro" id="perLot" aria-label="Per lot" readonly></div>`}<div class="help" id="perLotHelp"></div></div></div>`:''}
- <div class="row est">
+ <div class="row r3" style="margin-bottom:10px">
   <div><div class="lbl"><span>Entry</span><button class="ltp" data-live title="Use the live price">LTP</button></div><div class="box"><span class="u">₹</span><input class="inp" id="e" inputmode="decimal" aria-label="Entry price"></div><div class="dist" id="eCap"></div></div>
-  <div><div class="lbl"><span>Stop</span></div><div class="box">${unit('sm',s.sm)}<input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}"></div><div class="dist" id="sCap"></div><div class="chips w">${[...ps.slice(1),ps[0]].map(([k,l,dis])=>`<button class="chip" data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</div></div>
-  <div><div class="lbl"><span>Target <span class="opt">Optional</span></span></div><div class="box">${unit('tm',s.tm)}<input class="inp" id="t" inputmode="decimal" aria-label="Target" placeholder="${ph(s.tm)}"></div><div class="dist" id="tCap"></div><div class="chips w">${[1,2,3].map(r=>`<button class="chip" data-tgt="${r}">${r}R</button>`).join('')}<button class="chip" data-tgt="c">Custom</button></div></div></div>
+  <div><div class="lbl"><span>Stop</span></div><div class="box">${unit('sm',s.sm)}<input class="inp" id="s" inputmode="decimal" aria-label="Stop loss" placeholder="${ph(s.sm)}"></div><div class="dist" id="sCap"></div></div>
+  <div><div class="lbl"><span>Target <span class="opt">Optional</span></span></div><div class="box">${unit('tm',s.tm)}<input class="inp" id="t" inputmode="decimal" aria-label="Target" placeholder="${ph(s.tm)}"></div><div class="dist" id="tCap"></div></div></div>
+ <div class="prs"><span>Stop at</span><div class="sgr" role="group">${[...ps.slice(1),ps[0]].map(([k,l,dis])=>`<button  data-stop="${k}" ${dis?'disabled':''}>${l}</button>`).join('')}</div><span>Target at</span><div class="sgr" role="group">${[1,2,3].map(r=>`<button  data-tgt="${r}">${r}R</button>`).join('')}<button  data-tgt="c">Custom</button></div></div>
  <div id="optFit"></div><div class="help" id="atrMsg"></div>`;
  $('adv').innerHTML=`<details class="adv" id="advd" ${advOpen?'open':''}><summary>${IC('M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4')}Advanced Options<em id="advSum"></em>${CHEV}</summary><div class="in">${seg==='equity'
   ?`<div class="box"><input class="inp" id="lev" inputmode="decimal" aria-label="Intraday leverage" value="${st.lev||''}"><span class="u e">×</span></div><div class="help">Intraday leverage for shorts. Shorts are MIS: they square off before close and use intraday charges.</div>`
