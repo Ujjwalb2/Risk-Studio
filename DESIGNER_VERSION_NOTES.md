@@ -8,7 +8,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Full-width Long / Short (Buy / Sell) buttons; red when short or sell.
 - The search box shows name, exchange, price and change.
 - Result card with a large quantity, then three tiles (four for futures: Leverage).
-- Trade Health card: plain values with one line of explanation each. No Good / OK tags, bars or "2/3 healthy".
+- Trade Health card: each value is coloured green (good), amber (watch) or red (poor), with one line of explanation. Values that are not scored stay dark. No Good / OK tags, bars or "2/3 healthy".
 - Copy button, FAQ as two columns of cards.
 
 ## Kept from our prototype

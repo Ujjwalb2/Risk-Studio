@@ -105,7 +105,8 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 .lv{position:absolute;left:0;right:0;height:0}.lv .ln{position:absolute;left:46%;right:0;top:-.75px;border-top:1.5px dashed #cbd5e1}.lv.in .ln{border-color:#fff}.lv .rl{position:absolute;right:16px;font:500 12px/16px var(--font);color:var(--muted);white-space:nowrap}.lv.in .rl{color:#047857}
 .lv .hit{position:absolute;left:0;right:0;top:-9px;height:18px;cursor:ns-resize;touch-action:none}.lv .tg{position:absolute;right:14px;height:26px;border-radius:99px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;color:#fff;font:600 12.5px/26px var(--font);white-space:nowrap;cursor:ns-resize;touch-action:none;transition:box-shadow .12s}.lv.drag:hover .tg{box-shadow:0 2px 8px rgba(15,23,42,.25)}.lv.act{z-index:3}.lv.act .tg{box-shadow:0 0 0 4px rgba(37,99,235,.22)}
 .grip{width:6px;height:10px;background:radial-gradient(circle,currentColor 1px,transparent 1.2px) 0 0/3px 3px;opacity:.8}
-#left .box,#left select.sel,#left .step .sb,#left .cp button,#left .dirs button{height:40px}#left .lv3 .box{height:42px}#left .f,#left .row,#left .dirs,#left .prs{margin-bottom:26px}#left .levr{margin:-15px 0 22px}.hc{padding-top:11px;padding-bottom:11px}.hp{min-height:154px}
+.hc.g .hv{color:var(--green)}.hc.a .hv{color:#c2710c}.hc.r .hv{color:var(--red)}
+#left .box,#left select.sel,#left .step .sb,#left .cp button,#left .dirs button{height:40px}#left .lv3 .box{height:42px}#left .f,#left .row,#left .dirs,#left .prs{margin-bottom:26px}#left .levr{margin:-15px 0 22px}.hc{padding-top:11px;padding-bottom:11px}.hp{min-height:154px;display:flex;flex-direction:column}.hg{flex:1}
 .gempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:13px;padding:30px}
 /* below */
 .jr{border:0;padding:0;border-radius:14px;width:min(960px,calc(100vw - 48px));max-height:min(680px,calc(100vh - 64px));box-shadow:0 24px 64px rgba(15,23,42,.28);color:var(--fg);overflow:hidden}.jr[open]{display:flex;flex-direction:column}.jr::backdrop{background:rgba(15,23,42,.42)}
@@ -413,7 +414,7 @@ function renderHealth(c){const s=S(),fut=st.seg==='futures';
  const ch=c.charges,cp=c.loss>0?ch/c.loss*100:0;
  cells.push([!st.charges?'n':cp<5?'g':cp<15?'a':'r','Round-trip charges',inr(ch),!st.charges?'Not counted in your risk':`${cp.toFixed(1)}% of max loss`,!st.charges?'':cp<5?'Good':cp<15?'OK':'High']);
  if(fut){const ok=st.cap>=c.fut.ideal;cells.push([ok?'g':st.cap>=c.need1?'a':'r','Capital for 1 lot',lakh(c.need1),`${ok?'Ideal':'Needs'} ${lakh(c.fut.ideal)} at your ${pctTxt(c.risk/st.cap*100)}`,ok?'Good':'Low'])}
- $('health').innerHTML=wrap('',`<div class="hg" ${fut?'style="grid-template-columns:1fr 1fr"':''}>${cells.map(([,l,v,sub])=>`<div class="hc"><div class="hk"><span>${l}</span></div><div class="hv">${v}</div><div class="hs">${sub}</div></div>`).join('')}</div>`)}
+ $('health').innerHTML=wrap('',`<div class="hg" ${fut?'style="grid-template-columns:1fr 1fr"':''}>${cells.map(([k,l,v,sub])=>`<div class="hc ${k}"><div class="hk"><span>${l}</span></div><div class="hv">${v}</div><div class="hs">${sub}</div></div>`).join('')}</div>`)}
 
 /* ===================== trade plan graph (drag entry, stop or target) ===================== */
 let PH=300;const PAD=22;
