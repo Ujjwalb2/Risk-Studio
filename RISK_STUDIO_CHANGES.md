@@ -28,6 +28,7 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **Target at 1R / 2R / 3R / Custom** chips. Custom focuses the target box for your own price; typing or dragging a target selects Custom.
 - **Drag entry, stop or target** on the chart. Dragging entry with a preset stop (ATR, swing, %) moves the stop and an R target with it, the same as typing the entry. With a manual stop, entry can't cross the stop (or a custom target).
 - **% / ₹ toggle sits inside the label row** so the Risk per trade and Max allocation labels line up.
+- **Profit on the chart is after charges** (target, 1R, 2R, 3R), so the target line always equals the Reward at target tile. The stop line includes charges too.
 - **Reward at target can be negative after charges** (very tight stop): it shows as red −₹, never "+−₹".
 - **Trade plan becomes a chart inside the Trade card, beside the inputs** (inputs stacked on the left, chart on the right; the separate Trade plan card goes away). It has the same rows as today's list (3R, 2R, 1R, Entry, Stop), drawn to scale. **Stop and target lines can be dragged**, and everything recalculates. Remove the "CMP ₹0" row.
 - **Losses to −10%** moves from Trade health to the helper under Risk per trade: `= ₹10,000 at risk · 11 losses in a row = −10%`.
@@ -35,7 +36,7 @@ It keeps the live page's layout, tokens and components (shadcn neutral theme, 11
 - **Reward at target** and **Risk : reward** tiles are added to the result card.
 - **Risk vs allocation line** under the quantity: two small boxes, "Risk allows N" (risk ÷ risk per lot/share) and "Allocation allows N" (max allocation ÷ capital per lot/share). The smaller is outlined and marked ✓ Used; when they are equal both are outlined. This replaces the "Limited by …" sentence. The "You chose N · your rules allow M" and 0-quantity sentences stay.
 - **Trade health moves to the left column, under the Trade card**, so it sits beside the result instead of below the fold in the right column (both columns now end level). It becomes a row of check cards, each with a coloured top edge (green good, amber watch, red bad, grey n/a), a big value and a one-line verdict. The header sums it up: "2 of 3 look good" / "All checks look good".
-  - Break-even win rate (after charges): ≤40% Good, ≤55% OK, above that Hard. No target: "Set a target to see it".
+  - Break-even win rate (after charges): ≤40% Good, ≤55% OK, above that Hard. No target: "Set a target to see it". Wording uses the real number, "win 36 of 100 trades" (not "win 1 in 3", which is 33%).
   - Stop vs volatility: Normal (green) · Tight / Wide (amber), same live thresholds (<1×, 1–2×, >2× ATR; options use % of premium).
   - Round-trip charges as % of max loss: <5% Low, <15% OK, else High. Charges toggle off: "Not counted in your risk" (grey).
   - Futures only: Capital for this contract (1-lot margin), green if capital ≥ ideal capital at your risk %, amber if it covers 1 lot only, red if below 1 lot.
