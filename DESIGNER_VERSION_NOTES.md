@@ -12,8 +12,8 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Copy button, Advanced Options, FAQ as two columns of cards.
 
 ## Kept from our prototype
-- Trade plan chart: 1R / 2R / 3R rows with price, % and profit after charges; drag entry, stop or target.
-- Stop and target presets as tags, not dropdowns. Each set sits on the same row as its own field. ₹ / % entry on both. Target is optional.
+- Trade plan: 1R / 2R / 3R with price and profit after charges; drag entry, stop or target.
+- Stop and target presets as tags, not dropdowns. ₹ / % entry on both. Target is optional.
 - "Risk allows" vs "Allocation allows" with the sums, allocation bar, free capital.
 - Charges switch (always visible), Save journal, lots and margin per lot, compare lot sizes, contract details, Option Studio link.
 - Every empty, error and warning state.
@@ -26,11 +26,13 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Lot size and intraday leverage sit in Advanced Options, which opens by itself if either has an error.
 
 ## Keep it uncluttered
-- Entry, Stop and Target are three rows: label, input, presets. Distance in points and % sits under the input.
+- Entry, Stop and Target are three columns. The % from entry sits in the label row (hover for points). All tags sit on one line below: stop on the left, target on the right.
+- Typing or dragging a price is the custom value: no tag stays selected, and a custom target shows its R below the box. A caption appears only when needed (error, live price differs, price for a typed %).
 - One selected style for presets (soft blue) and one for unit switches (white on grey). No solid black blocks.
 - Result card: "Risk allows" and "Allocation allows" on one line. Hover shows the sum behind each.
 - Max loss, Reward and Risk : Reward share one card, split by thin lines.
-- Chart: name, price and % in fixed columns on the left, profit or loss on the right, and only lines and zones in the plot. The round handle shows what can be dragged; the whole row is draggable.
+- Chart: a green "You make" block and a red "You lose" block, sized to price distance, amounts after charges. Labels on the block edges drag entry, stop and target.
+- The chart shows up to one R level beyond the target, so the blocks fill the space. Labels move apart when the stop is very close; an R row hides if it has no room. With no target, only the red block and the R levels show.
 - "N losses in a row = -10%" shows when hovering the risk amount.
 
 ## Left out of the designer's UI
