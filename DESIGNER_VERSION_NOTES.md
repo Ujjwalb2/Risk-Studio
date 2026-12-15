@@ -39,7 +39,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - "N losses in a row = -10%" shows when hovering the risk amount.
 
 ## Removed messages
-- "Above the 0.5–2% range most traders use" and "Risk per trade is above 5%" no longer show, nor the Futures "High risk" version. "Over your risk rule" still shows when a chosen quantity goes past the user's own limit.
+- "Above the 0.5–2% range most traders use" and "Risk per trade is above 5%" no longer show, nor the Futures "High risk" version. The green Futures line "Within your 1%. One stop-out costs…" is gone too: it repeated the figure under Max loss. "Over your risk rule" still shows when a chosen quantity goes past the user's own limit.
 
 ## Left out of the designer's UI
 - Quick Examples (three cards), the "Recommended position size" label, the preset dropdowns and the price-axis graph.

@@ -386,7 +386,6 @@ function renderResult(c){const s=S(),seg=st.seg,lotW=isLot(),opt=seg==='options'
  if(c.overCap&&!fut)msgs.push(['e',`<b>Not enough capital.</b> ${pu(c.q)} need${c.q===1?'s':''} ${inr(c.need)}. You are short by ${inr(c.need-st.cap)}.`]);
  else if(c.overAlloc&&c.q>0)msgs.push(['e',`<b>Over your ${st.alloc}% allocation.</b> ${pu(c.q)} use${c.q===1?'s':''} ${needPct.toFixed(1)}% of capital.`]);
  if(c.overRisk&&c.q>0)msgs.push(['w',`<b>Over your risk rule.</b> A stop-out costs ${inr(c.loss)} (${lossPct.toFixed(2)}%), above your ${inr(c.risk)}.`]);
- else if(fut&&c.q>0&&!c.overAlloc)msgs.push(['ok',`<b>Within your ${pctTxt(rp)}.</b> One stop-out costs ${lossPct.toFixed(2)}% of capital.`]);
  c.warns.filter(w=>!/^Risk budget is below/.test(w)||c.q>0).forEach(w=>msgs.push(['w',w]));
  if(c.terr)msgs.push(['e',c.terr]);
  if(c.intra&&c.q>0)msgs.push(['i',`Intraday short: P&L is on the full ${inr(c.q*s.e)} position. A gap can jump past your stop.`]);
