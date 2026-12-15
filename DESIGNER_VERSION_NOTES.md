@@ -19,7 +19,7 @@ Sizing logic, checks and messages are the same as in `RISK_STUDIO_CHANGES.md`. T
 - Every empty, error and warning state.
 
 ## New or changed
-- Trading capital sits at the top of Enter Details, beside the title. Both panel headers are one line of the same height, so the first field and the result card start level, and the chart stretches so both panels end level. One value is shared by Equity, Futures and Options.
+- Trading capital sits at the top of Enter Details, beside the title. Both panel headers are one line of the same height, so the first field and the result card start level, and the chart stretches so both panels end level. Keep the tab strip darker than the results panel: when they share a colour, the right side looks like it starts lower. One value is shared by Equity, Futures and Options.
 - − / + beside the quantity works for shares as well as lots. After a change: "You chose 57 · your rules allow 56 · Use 56".
 - The result card turns amber over the risk rule, and red over the allocation or capital.
 - Copy puts a plain-text plan on the clipboard. Save and Copy are disabled until the trade is valid.
